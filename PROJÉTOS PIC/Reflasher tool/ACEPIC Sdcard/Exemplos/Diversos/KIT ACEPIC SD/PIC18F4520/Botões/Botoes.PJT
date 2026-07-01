@@ -1,0 +1,40 @@
+[PROJECT]
+Target=Botoes.HEX
+Development_Mode=2
+Processor=0x4520
+ToolSuite=CCS
+Processor_Text=PIC18F4520
+
+[Directories]
+Include=
+Library=
+LinkerScript=
+
+[Target Data]
+FileList=G:\CDS Kits ACEPIC\CD ACEPIC SD\Exemplos\PIC18F4520\Botões\Botoes.c
+BuildTool=C-COMPILER
+OptionString=+FH
+AdditionalOptionString=
+BuildRequired=1
+
+[Botoes.c]
+Type=4
+Path=
+FileList=
+BuildTool=
+OptionString=
+AdditionalOptionString=
+
+[mru-list]
+1=Botoes.c
+
+[Windows]
+0=0000 Botoes.c 0 0 796 451 3 0
+
+[Opened Files]
+1=G:\CDS Kits ACEPIC\CD ACEPIC SD\Exemplos\PIC18F4520\Botões\Botoes.c
+2=C:\Arquivos de programas\PICC\devices\18F4520.h
+3=
+[Units]
+Count=1
+1=Botoes.c (main)

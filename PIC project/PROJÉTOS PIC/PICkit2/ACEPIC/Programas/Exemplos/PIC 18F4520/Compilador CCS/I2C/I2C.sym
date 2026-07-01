@@ -1,0 +1,101 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004     @SCRATCH
+006     MAIN.rd
+007-008 write_ext_eeprom.address
+007-008 read_ext_eeprom.address
+007     lcd_ini.conta
+007     @PRINTF_X_66.P1
+007     MAIN.@SCRATCH1
+008     @PRINTF_X_66.P1
+009     read_ext_eeprom.output_d
+009     write_ext_eeprom.output_d
+009     lcd_escreve.c
+00A     @I2C_READ_1.P1
+00A.0   ext_eeprom_ready.ack
+00A     lcd_pos_xy.x
+00A     @delay_ms1.P1
+00A     write_ext_eeprom.@SCRATCH1
+00A     read_ext_eeprom.@SCRATCH1
+00B     lcd_pos_xy.y
+00B     @I2C_READ_1.@SCRATCH1
+00B     write_ext_eeprom.@SCRATCH2
+00B     read_ext_eeprom.@SCRATCH2
+00C     @I2C_WRITE_1.P1
+00C     lcd_pos_xy.endereco
+00C     @I2C_READ_1.@SCRATCH2
+00D     lcd_envia_byte.nivel
+00E     lcd_envia_byte.dado
+00F     lcd_cmd.cmd
+F83     PSP_DATA
+FB4.6   C1OUT
+FB4.7   C2OUT
+FBB     CCP_2_HIGH
+FBB     CCP_2
+FBB     CCP_2_LOW
+FBE     CCP_1_LOW
+FBE     CCP_1
+FBE     CCP_1_HIGH
+FE9-FEA @WRITE_PROGRAM_MEMORY.P1
+FE9-FEA @READ_PROGRAM_MEMORY.P2
+FF6-FF8 @READ_PROGRAM_MEMORY.P1
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+00A6  @delay_ms1
+00CC  lcd_cmd
+0132  lcd_envia_byte
+0158  lcd_pos_xy
+017A  lcd_escreve
+00DC  lcd_ini
+02BE  @I2C_READ_1
+01C0  @I2C_WRITE_1
+012A  init_ext_eeprom
+0210  ext_eeprom_ready
+0250  write_ext_eeprom
+030E  read_ext_eeprom
+040A  MAIN
+0004  @const86
+0024  @const87
+0046  @const88
+0068  @const89
+0084  @const90
+03CA  @PRINTF_X_66
+040A  @cinit
+
+
+User Memory space: 
+
+Project Directory:
+    D:\CDs Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4520\I2C\
+
+Project Files:
+    I2C.c
+    C:\Arquivos de programas\PICC\devices\18F4520.h
+    LCD8B.c
+    2404.c
+
+Units:
+    D:\CDs Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4520\I2C\I2C.c (main)
+
+Compiler Settings:
+    Processor:      PIC18F4520
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    Errors:      I2C.err
+    Ext Symbols: I2C.esym
+    INHX32:      I2C.hex
+    Symbols:     I2C.sym
+    List:        I2C.lst
+    Debug/COFF:  I2C.cof
+    Project:     I2C.PJT
+    Call Tree:   I2C.tre
+    Statistics:  I2C.sta

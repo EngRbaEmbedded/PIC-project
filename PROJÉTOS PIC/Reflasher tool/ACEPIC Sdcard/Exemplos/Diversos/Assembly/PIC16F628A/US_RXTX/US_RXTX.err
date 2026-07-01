@@ -1,0 +1,5 @@
+Warning[205] D:\CURSO PIC B·SICO ASM\PROJETOS\US_RXTX\US_RXTX.ASM 5 : Found directive in column 1. (CBLOCK)
+Message[302] D:\CURSO PIC B·SICO ASM\PROJETOS\US_RXTX\US_RXTX.ASM 19 : Register in operand not in bank 0.  Ensure that bank bits are correct.
+Message[302] D:\CURSO PIC B·SICO ASM\PROJETOS\US_RXTX\US_RXTX.ASM 22 : Register in operand not in bank 0.  Ensure that bank bits are correct.
+Message[302] D:\CURSO PIC B·SICO ASM\PROJETOS\US_RXTX\US_RXTX.ASM 25 : Register in operand not in bank 0.  Ensure that bank bits are correct.
+Message[302] D:\CURSO PIC B·SICO ASM\PROJETOS\US_RXTX\US_RXTX.ASM 46 : Register in operand not in bank 0.  Ensure that bank bits are correct.

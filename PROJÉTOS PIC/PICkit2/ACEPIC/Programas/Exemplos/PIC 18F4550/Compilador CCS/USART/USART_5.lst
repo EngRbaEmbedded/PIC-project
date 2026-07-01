@@ -1,0 +1,221 @@
+CCS PCH C Compiler, Version 4.104, 41302               26-jun-10 22:51
+
+               Filename: D:\CDs Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4550\USART\USART_5.lst
+
+               ROM used: 516 bytes (2%)
+                         Largest free fragment is 32252
+               RAM used: 13 (1%) at main() level
+                         20 (1%) worst case
+               Stack:    2 locations
+
+*
+0000:  GOTO   015E
+.................... /******************************************************************************* 
+.................... *                     Kit de desenvolvimento ACEPIC PRO V2.0                   * 
+.................... *                      ACEPIC Tecnologia e Treinamento LTDA                    * 
+.................... *                               www.acepic.com.br                              *  
+.................... *                                                                              * 
+.................... *Objetivo: Teste Serial                                                        * 
+.................... *Obs.:     Ligar chave 1 do DIP DP1                                            * 
+.................... ********************************************************************************/ 
+.................... #include<18F4550.h>  
+.................... //////// Standard Header file for the PIC18F4550 device //////////////// 
+.................... #device PIC18F4550 
+.................... #list 
+....................  
+.................... #device ADC = 10 
+.................... #use delay (clock=8000000)         
+*
+0010:  CLRF   FEA
+0012:  MOVLW  0B
+0014:  MOVWF  FE9
+0016:  MOVF   FEF,W
+0018:  BZ    0034
+001A:  MOVLW  02
+001C:  MOVWF  01
+001E:  CLRF   00
+0020:  DECFSZ 00,F
+0022:  BRA    0020
+0024:  DECFSZ 01,F
+0026:  BRA    001E
+0028:  MOVLW  97
+002A:  MOVWF  00
+002C:  DECFSZ 00,F
+002E:  BRA    002C
+0030:  DECFSZ FEF,F
+0032:  BRA    001A
+0034:  GOTO   011C (RETURN)
+.................... #fuses HS, NOWDT, PUT, BROWNOUT, NOLVP, CPUDIV1  
+.................... #use RS232 (Baud=4800, xmit = PIN_C6, rcv = PIN_C7) 
+....................  
+.................... char rec[4];            //Variável que receberá os caracteres vindos da serial 
+.................... int i=0;               //Variável de controle para contagem dos caracteres 
+.................... int16 ad; 
+....................  
+.................... void trata_serial() 
+.................... { 
+.................... if ((rec[0]=='A') && (rec[1] == 'D') && (rec[2] == 'C')) 
+*
+0100:  MOVF   04,W
+0102:  SUBLW  41
+0104:  BNZ   015A
+0106:  MOVF   05,W
+0108:  SUBLW  44
+010A:  BNZ   015A
+010C:  MOVF   06,W
+010E:  SUBLW  43
+0110:  BNZ   015A
+....................    { 
+....................     OUTPUT_BIT(PIN_D0,1); 
+0112:  BSF    F8C.0
+0114:  BCF    F95.0
+....................     delay_ms(100);    
+0116:  MOVLW  64
+0118:  MOVWF  0B
+011A:  BRA    0010
+....................     ad =    READ_ADC(); 
+011C:  BSF    FC2.1
+011E:  BTFSC  FC2.1
+0120:  BRA    011E
+0122:  MOVFF  FC3,09
+0126:  MOVFF  FC4,0A
+....................     OUTPUT_BIT(PIN_D0,0); 
+012A:  BCF    F8C.0
+012C:  BCF    F95.0
+....................     printf("ADC = %lu\r\n",ad); 
+012E:  MOVLW  04
+0130:  MOVWF  FF6
+0132:  MOVLW  00
+0134:  MOVWF  FF7
+0136:  MOVLW  06
+0138:  MOVWF  0B
+013A:  BRA    0038
+013C:  MOVLW  10
+013E:  MOVWF  FE9
+0140:  MOVFF  0A,0C
+0144:  MOVFF  09,0B
+0148:  BRA    005A
+014A:  MOVLW  0D
+014C:  BTFSS  F9E.4
+014E:  BRA    014C
+0150:  MOVWF  FAD
+0152:  MOVLW  0A
+0154:  BTFSS  F9E.4
+0156:  BRA    0154
+0158:  MOVWF  FAD
+....................    }    
+....................  
+.................... } 
+015A:  GOTO   01FE (RETURN)
+....................  
+....................  
+.................... void main() 
+.................... { 
+015E:  CLRF   FF8
+0160:  BCF    FD0.7
+0162:  CLRF   FEA
+0164:  CLRF   FE9
+0166:  BSF    FB8.3
+0168:  MOVLW  A0
+016A:  MOVWF  FAF
+016C:  MOVLW  01
+016E:  MOVWF  FB0
+0170:  MOVLW  A6
+0172:  MOVWF  FAC
+0174:  MOVLW  90
+0176:  MOVWF  FAB
+0178:  CLRF   08
+017A:  MOVF   FC1,W
+017C:  ANDLW  C0
+017E:  IORLW  0F
+0180:  MOVWF  FC1
+0182:  MOVLW  07
+0184:  MOVWF  FB4
+.................... SETUP_ADC_PORTS(AN0);       //Configurada a entrada analógica, somente a entrada RA0 
+0186:  MOVF   FC1,W
+0188:  ANDLW  C0
+018A:  IORLW  0E
+018C:  MOVWF  FC1
+.................... SETUP_ADC(ADC_CLOCK_INTERNAL);    //Configurado o conversor AD interno    
+018E:  BSF    FC0.0
+0190:  BSF    FC0.1
+0192:  BSF    FC0.2
+0194:  BSF    FC0.7
+0196:  BSF    FC2.0
+.................... SET_ADC_CHANNEL(0);            //Configurado o canal de leitura 0    
+0198:  MOVLW  00
+019A:  MOVWF  01
+019C:  MOVF   FC2,W
+019E:  ANDLW  C3
+01A0:  IORWF  01,W
+01A2:  MOVWF  FC2
+....................  
+.................... while(true) 
+....................         { 
+....................             rec[i] = getc();         /*Espera o caractere e quando deste, coloca na matriz rec na  
+01A4:  CLRF   03
+01A6:  MOVF   08,W
+01A8:  ADDLW  04
+01AA:  MOVWF  FE9
+01AC:  MOVLW  00
+01AE:  ADDWFC 03,W
+01B0:  MOVWF  FEA
+01B2:  BTFSS  F9E.5
+01B4:  BRA    01B2
+01B6:  MOVFF  FAE,FEF
+....................                    posição i*/    
+....................             printf("%c",rec[i]);      //Retorna o caractere pela serial 
+01BA:  CLRF   03
+01BC:  MOVF   08,W
+01BE:  ADDLW  04
+01C0:  MOVWF  FE9
+01C2:  MOVLW  00
+01C4:  ADDWFC 03,W
+01C6:  MOVWF  FEA
+01C8:  MOVFF  FEF,0B
+01CC:  MOVF   0B,W
+01CE:  BTFSS  F9E.4
+01D0:  BRA    01CE
+01D2:  MOVWF  FAD
+....................             i++;            //Incrementa a variável de controle 
+01D4:  INCF   08,F
+....................             if (rec[i-1] == 0x0d)      //Verifica 1 posição na matriz anterior à variável i 
+01D6:  MOVLW  01
+01D8:  SUBWF  08,W
+01DA:  CLRF   03
+01DC:  ADDLW  04
+01DE:  MOVWF  FE9
+01E0:  MOVLW  00
+01E2:  ADDWFC 03,W
+01E4:  MOVWF  FEA
+01E6:  MOVF   FEF,W
+01E8:  SUBLW  0D
+01EA:  BNZ   0200
+....................                {            //Se o caractere recebido for equivalente ao ‘enter’ 
+....................                 printf("\r\n"); 
+01EC:  MOVLW  0D
+01EE:  BTFSS  F9E.4
+01F0:  BRA    01EE
+01F2:  MOVWF  FAD
+01F4:  MOVLW  0A
+01F6:  BTFSS  F9E.4
+01F8:  BRA    01F6
+01FA:  MOVWF  FAD
+....................                 trata_serial();      //chama a função trata_serial() 
+01FC:  BRA    0100
+....................                 i=0;            //zera a variável i 
+01FE:  CLRF   08
+....................                }   
+....................         } 
+0200:  BRA    01A4
+.................... } 
+0202:  SLEEP 
+
+Configuration Fuses:
+   Word  1: CC27   IESO FCMEN HS PLL12 CPUDIV1 USBDIV
+   Word  2: 1E3E   BROWNOUT NOWDT BORV20 PUT WDT32768 VREGEN
+   Word  3: 8700   PBADEN CCP2C1 MCLR LPT1OSC
+   Word  4: 0081   STVREN NODEBUG NOLVP NOXINST NOICPRT
+   Word  5: C00F   NOPROTECT NOCPD NOCPB
+   Word  6: E00F   NOWRT NOWRTD NOWRTC NOWRTB
+   Word  7: 400F   NOEBTR NOEBTRB

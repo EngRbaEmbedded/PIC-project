@@ -1,0 +1,207 @@
+CCS PCH C Compiler, Version 4.057, 38218               12-fev-08 14:22
+
+               Filename: F:\ACE PIC 40\CD KIT\Exemplos\18F452\DISPLAY 7 SEG\display.lst
+
+               ROM used: 258 bytes (1%)
+                         Largest free fragment is 32510
+               RAM used: 6 (0%) at main() level
+                         7 (0%) worst case
+               Stack:    1 locations
+
+*
+0000:  GOTO   002A
+.................... /////////////////////////////////////////////////////////////////////////////// 
+.................... //                                                                           //  
+.................... //                    Placa de desenvolvimento ACE PIC 40                    //  
+.................... //                                                                           // 
+.................... // Projeto:    Fazer com que os Displays de 7 segmentos funcionem            // 
+.................... // Obs.:       Fechar os Jumpers DSP1, DSP2 DSP3 e DSP4                      // 
+.................... // Compilador: CCS C                                                         // 
+.................... //                                                                           // 
+.................... /////////////////////////////////////////////////////////////////////////////// 
+....................  
+.................... #include <18F452.H> 
+.................... //////// Standard Header file for the PIC18F452 device //////////////// 
+.................... #device PIC18F452 
+.................... #list 
+....................  
+.................... #use delay(clock=8000000) 
+0004:  CLRF   FEA
+0006:  MOVLW  07
+0008:  MOVWF  FE9
+000A:  MOVF   FEF,W
+000C:  BZ    0028
+000E:  MOVLW  02
+0010:  MOVWF  01
+0012:  CLRF   00
+0014:  DECFSZ 00,F
+0016:  BRA    0014
+0018:  DECFSZ 01,F
+001A:  BRA    0012
+001C:  MOVLW  97
+001E:  MOVWF  00
+0020:  DECFSZ 00,F
+0022:  BRA    0020
+0024:  DECFSZ FEF,F
+0026:  BRA    000E
+0028:  RETLW  00
+.................... #fuses HS,NOWDT,PUT,NOBROWNOUT,NOLVP 
+....................  
+.................... void main(void) 
+.................... { 
+002A:  CLRF   FF8
+002C:  BCF    FD0.7
+002E:  CLRF   FEA
+0030:  CLRF   FE9
+0032:  BSF    FC1.0
+0034:  BSF    FC1.1
+0036:  BSF    FC1.2
+0038:  BCF    FC1.3
+.................... Set_Tris_A(0x00); 
+003A:  MOVLW  00
+003C:  MOVWF  F92
+....................  
+.................... Output_D(0xFF); 
+003E:  CLRF   F95
+0040:  MOVLW  FF
+0042:  MOVWF  F8C
+....................            Output_low(PIN_A5); 
+0044:  BCF    F92.5
+0046:  BCF    F89.5
+....................            Output_High(PIN_A2); 
+0048:  BCF    F92.2
+004A:  BSF    F89.2
+....................            delay_ms(500); 
+004C:  MOVLW  02
+004E:  MOVWF  06
+0050:  MOVLW  FA
+0052:  MOVWF  07
+0054:  RCALL  0004
+0056:  DECFSZ 06,F
+0058:  BRA    0050
+....................            Output_D(0xFF); 
+005A:  CLRF   F95
+005C:  MOVLW  FF
+005E:  MOVWF  F8C
+....................            Output_low(PIN_A2); 
+0060:  BCF    F92.2
+0062:  BCF    F89.2
+....................            Output_High(PIN_A3); 
+0064:  BCF    F92.3
+0066:  BSF    F89.3
+....................            delay_ms(500); 
+0068:  MOVLW  02
+006A:  MOVWF  06
+006C:  MOVLW  FA
+006E:  MOVWF  07
+0070:  RCALL  0004
+0072:  DECFSZ 06,F
+0074:  BRA    006C
+....................            Output_D(0xFF); 
+0076:  CLRF   F95
+0078:  MOVLW  FF
+007A:  MOVWF  F8C
+....................            Output_low(PIN_A3); 
+007C:  BCF    F92.3
+007E:  BCF    F89.3
+....................            Output_high(PIN_A4); 
+0080:  BCF    F92.4
+0082:  BSF    F89.4
+....................            delay_ms(500); 
+0084:  MOVLW  02
+0086:  MOVWF  06
+0088:  MOVLW  FA
+008A:  MOVWF  07
+008C:  RCALL  0004
+008E:  DECFSZ 06,F
+0090:  BRA    0088
+....................            Output_D(0xFF); 
+0092:  CLRF   F95
+0094:  MOVLW  FF
+0096:  MOVWF  F8C
+....................            Output_low(PIN_A4); 
+0098:  BCF    F92.4
+009A:  BCF    F89.4
+....................            Output_high(PIN_A5); 
+009C:  BCF    F92.5
+009E:  BSF    F89.5
+....................            delay_ms(500); 
+00A0:  MOVLW  02
+00A2:  MOVWF  06
+00A4:  MOVLW  FA
+00A6:  MOVWF  07
+00A8:  RCALL  0004
+00AA:  DECFSZ 06,F
+00AC:  BRA    00A4
+....................  
+.................... while(true) 
+....................            { 
+....................            Output_D(0xFF); 
+00AE:  CLRF   F95
+00B0:  MOVLW  FF
+00B2:  MOVWF  F8C
+....................            Output_low(PIN_A5); 
+00B4:  BCF    F92.5
+00B6:  BCF    F89.5
+....................            Output_High(PIN_A2); 
+00B8:  BCF    F92.2
+00BA:  BSF    F89.2
+....................            delay_ms(5); 
+00BC:  MOVLW  05
+00BE:  MOVWF  07
+00C0:  RCALL  0004
+....................            Output_D(0xFF); 
+00C2:  CLRF   F95
+00C4:  MOVLW  FF
+00C6:  MOVWF  F8C
+....................            Output_low(PIN_A2); 
+00C8:  BCF    F92.2
+00CA:  BCF    F89.2
+....................            Output_High(PIN_A3); 
+00CC:  BCF    F92.3
+00CE:  BSF    F89.3
+....................            delay_ms(5); 
+00D0:  MOVLW  05
+00D2:  MOVWF  07
+00D4:  RCALL  0004
+....................            Output_D(0xFF); 
+00D6:  CLRF   F95
+00D8:  MOVLW  FF
+00DA:  MOVWF  F8C
+....................            Output_low(PIN_A3); 
+00DC:  BCF    F92.3
+00DE:  BCF    F89.3
+....................            Output_high(PIN_A4); 
+00E0:  BCF    F92.4
+00E2:  BSF    F89.4
+....................            delay_ms(5); 
+00E4:  MOVLW  05
+00E6:  MOVWF  07
+00E8:  RCALL  0004
+....................            Output_D(0xFF); 
+00EA:  CLRF   F95
+00EC:  MOVLW  FF
+00EE:  MOVWF  F8C
+....................            Output_low(PIN_A4); 
+00F0:  BCF    F92.4
+00F2:  BCF    F89.4
+....................            Output_high(PIN_A5); 
+00F4:  BCF    F92.5
+00F6:  BSF    F89.5
+....................            delay_ms(5); 
+00F8:  MOVLW  05
+00FA:  MOVWF  07
+00FC:  RCALL  0004
+....................            } 
+00FE:  BRA    00AE
+.................... } 
+0100:  SLEEP 
+
+Configuration Fuses:
+   Word  1: 2200   HS NOOSCSEN
+   Word  2: 0E0C   NOBROWNOUT WDT128 NOWDT BORV20 PUT
+   Word  3: 0100   CCP2C1
+   Word  4: 0081   STVREN NODEBUG NOLVP
+   Word  5: C00F   NOPROTECT NOCPD NOCPB
+   Word  6: E00F   NOWRT NOWRTD NOWRTB NOWRTC
+   Word  7: 400F   NOEBTR NOEBTRB

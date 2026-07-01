@@ -1,0 +1,7 @@
+ÀÄUSART_5
+   ÀÄMAIN  0/80  Ram=2
+      ÃÄ??0??
+      ÀÄtrata_serial  0/168  Ram=1
+         ÃÄ@delay_ms1  (Inline)  Ram=1
+         ÃÄ@const64  0/16  Ram=0
+         ÀÄ@PRINTF_LU_4800_62_63  (Inline)  Ram=9

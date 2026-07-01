@@ -1,0 +1,65 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004     leds
+005     main.@SCRATCH1
+006     @delay_ms1.P1
+F83     PSP_DATA
+F9E.0   TIMER1IF
+FB4.6   C1OUT
+FB4.7   C2OUT
+FBB     CCP_2_LOW
+FBB     CCP_2
+FBC     CCP_2_HIGH
+FBE     CCP_1_LOW
+FBE     CCP_1
+FBF     CCP_1_HIGH
+FE1-FE2 @READ_PACKED_MEMORY.P1
+FE1-FE2 @WRITE_PACKED_MEMORY.P2
+FE9-FEA @WRITE_PACKED_MEMORY.P1
+FE9-FEA @READ_PACKED_MEMORY.P2
+FE9-FEA @READ_PROGRAM_MEMORY.P3
+FE9-FEA @WRITE_PROGRAM_MEMORY.P4
+FF6-FF8 @READ_PROGRAM_MEMORY.P1
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+0004  @delay_ms1
+002C  main
+002C  @cinit
+
+
+User Memory space: 
+
+User Memory space: 
+
+Project Directory:
+    D:\CDs Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4550\timer1_ext\
+
+Project Files:
+    Timer1_ext.c
+    C:\Arquivos de programas\PICC\devices\18F4550.h
+
+Units:
+    D:\CDs Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4550\timer1_ext\Timer1_ext (main)
+
+Compiler Settings:
+    Processor:      PIC18F4550
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    Errors:      Timer1_ext.err
+    Ext Symbols: Timer1_ext.esym
+    INHX32:      Timer1_ext.hex
+    Symbols:     Timer1_ext.sym
+    List:        Timer1_ext.lst
+    Debug/COFF:  Timer1_ext.cof
+    Project:     Timer1_ext.PJT
+    Call Tree:   Timer1_ext.tre
+    Statistics:  Timer1_ext.sta

@@ -1,0 +1,13 @@
+Line	MessageNo	File Name
+0	1	mikroCPIC1618.exe -MSF -DBG -pP18F4520 -DL -O11111114 -fo8 -N"F:\Pen Drive 02\ACEPIC\Curso MikroC Pro\Projetos MikroC\Define\button_def.mcppi" -SP"C:\Arquivos de programas\Mikroelektronika\mikroC PRO for PIC\defs\" -SP"C:\Arquivos de programas\Mikroelektronika\mikroC PRO for PIC\uses\P18\" -SP"F:\Pen Drive 02\ACEPIC\Curso MikroC Pro\Projetos MikroC\Define\" "button_def.c" "__Lib_Math.mcl" "__Lib_MathDouble.mcl" "__Lib_System.mcl" "__Lib_Delays.mcl" "__Lib_Button.mcl"	 
+hint: 0	1139	Available RAM: 1515 [bytes], Available ROM: 32768 [bytes]	 
+diagnostics: 0	126	All files Preprocessed in 1 ms	 
+diagnostics: 0	122	Compilation Started	button_def.c
+diagnostics: 16	123	Compiled Successfully	button_def.c
+diagnostics: 0	127	All files Compiled in 94 ms	 
+hint: 0	1144	Used RAM (bytes): 7 (1%)  Free RAM (bytes): 1508 (99%)	Used RAM (bytes): 7 (1%)  Free RAM (bytes): 1508 (99%)
+hint: 0	1144	Used ROM (bytes): 210 (1%)  Free ROM (bytes): 32558 (99%)	Used ROM (bytes): 210 (1%)  Free ROM (bytes): 32558 (99%)
+diagnostics: 0	125	Project Linked Successfully	button_def.mcppi
+diagnostics: 0	128	Linked in 422 ms	 
+diagnostics: 0	129	Project 'button_def.mcppi' completed: 766 ms	 
+diagnostics: 0	103	Finished successfully: 23 jul 2010, 14:59:17	button_def.mcppi

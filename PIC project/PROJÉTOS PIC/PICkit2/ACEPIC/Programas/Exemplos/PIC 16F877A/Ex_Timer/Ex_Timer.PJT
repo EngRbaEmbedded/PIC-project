@@ -1,0 +1,36 @@
+[PROJECT]
+Target=Ex_Timer.HEX
+Development_Mode=2
+Processor=0x877A
+Processor_Text=PIC16F877A
+ToolSuite=CCS
+
+[Directories]
+Include=
+Library=
+LinkerScript=
+
+[Target Data]
+FileList=Ex_Timer.c;
+BuildTool=C-COMPILER
+OptionString=+FM
+AdditionalOptionString=
+BuildRequired=1
+
+[Ex_Timer.c]
+Type=4
+Path=
+FileList=
+BuildTool=
+OptionString=
+AdditionalOptionString=
+
+[mru-list]
+1=Ex_Timer.c
+
+[Windows]
+0=0000 Ex_Timer.c 0 0 796 451 3 0
+
+[Units]
+Count=1
+1=Ex_Timer.c (main)

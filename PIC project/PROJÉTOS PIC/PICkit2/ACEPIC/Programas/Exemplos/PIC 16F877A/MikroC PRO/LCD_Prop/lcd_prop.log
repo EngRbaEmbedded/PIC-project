@@ -1,0 +1,12 @@
+Line	MessageNo	File Name
+0	1	mikroCPIC1618.exe -MSF -DBG -pP16F877A -DL -O11111114 -fo8 -N"D:\Curso MikroC Novo\ACEPIC PRO\LCD_Prop\lcd_prop.mcppi" -SP"C:\Arquivos de programas\Mikroelektronika\mikroC PRO for PIC\defs\" -SP"C:\Arquivos de programas\Mikroelektronika\mikroC PRO for PIC\Uses\P16\" -SP"D:\Curso MikroC Novo\ACEPIC PRO\LCD_Prop\" "lcd_prop.c" "__Lib_Math.mcl" "__Lib_MathDouble.mcl" "__Lib_System.mcl" "__Lib_Delays.mcl"	 
+diagnostics: 0	125	All files Preprocessed in 15 ms	 
+diagnostics: 0	121	Compilation Started	lcd8.c
+diagnostics: 15	122	Compiled Successfully	lcd_prop.c
+diagnostics: 0	126	All files Compiled in 110 ms	 
+hint: 0	1140	Used RAM (bytes): 32 (9%)  Free RAM (bytes): 320 (91%)	Used RAM (bytes): 32 (9%)  Free RAM (bytes): 320 (91%)
+hint: 0	1140	Used ROM (program words): 234 (3%)  Free ROM (program words): 7958 (97%)	Used ROM (program words): 234 (3%)  Free ROM (program words): 7958 (97%)
+diagnostics: 0	124	Project Linked Successfully	lcd_prop.mcppi
+diagnostics: 0	127	Linked in 234 ms	 
+diagnostics: 0	128	Project 'lcd_prop.mcppi' completed: 515 ms	 
+diagnostics: 0	103	Finished successfully: 24 jun 2009, 14:54:54	lcd_prop.mcppi

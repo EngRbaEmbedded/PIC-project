@@ -1,0 +1,25 @@
+main
+	__CC2DW
+	I2C1_Init
+	UART1_Init
+	UART1_Write_Text
+		UART1_Write
+	Button
+		Delay_500us
+	Le_mem
+		I2C1_Start
+			I2C1_Is_Idle
+		I2C1_Wr
+		I2C1_Repeated_Start
+		I2C1_Rd
+		I2C1_Stop
+	UART1_Data_Ready
+	UART1_Read
+	trata_serial
+		Escreve_mem
+			I2C1_Start
+				I2C1_Is_Idle
+			I2C1_Wr
+			I2C1_Stop
+		UART1_Write_Text
+			UART1_Write

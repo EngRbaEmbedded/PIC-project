@@ -1,0 +1,53 @@
+
+ROM used: 802 (2%)
+          802 (2%) including unused fragments
+
+          2 Average locations per line
+          14 Average locations per statement
+
+RAM used: 10 (1%) at main() level
+          26 (2%) worst case
+
+Stack used: 5 worst case (out of 31 total available)
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   55    20  36  adc_lcd.c
+  332     0   0  C:\Arquivos de programas\PICC\devices\18F452.h
+   77    36  64  LCD_8B.c
+----- -----
+  464    56 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     38   2   1             @delay_ms1
+0     16   1   1    59  1.2  lcd_cmd
+0     38   2   2   127  1.8  lcd_envia_byte
+0     32   2   3   173  5.0  lcd_pos_xy
+0     72   4   1   290  4.1  lcd_escreve
+0     78   5   1   325  3.3  lcd_ini
+0    254  16   5   567  2.8  MAIN
+0     34   2   0             @const63
+0     28   2   0             @const65
+0    178  11   9             @PRINTF_LU_55
+0     30   2   0             @const68
+
+Program metrics:
+    Functions               6
+    Statements              56
+    Comments                119
+    Volume (V)              2268
+    Difficilty (D)          17.5
+    Effort to implement (E) 39599
+    Time to implement (T)   37 minutes
+    Est Delivered Bugs (B)  0
+    Cyclomatic Complexity   7
+    Maintainability (MI)    133
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-07FFE   798  31966  
+
+
+

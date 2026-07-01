@@ -1,0 +1,28 @@
+[PROJECT]
+Target=C:\Documents and Settings\antonio\Desktop\modulo hora para pic\HORA.hex
+Development_Mode=
+Processor_Text=PIC16F877A
+ToolSuite=CCS
+Processor=0x877A
+[C:\Documents and Settings\antonio\Desktop\modulo hora para pic\HORA]
+Type=4
+Path=
+FileList=
+BuildTool=
+OptionString=
+AdditionalOptionString=
+[mru-list]
+1=C:\Documents and Settings\antonio\Desktop\modulo hora para pic\HORA.c
+[Windows]
+0=0000 %S 0 0 796 451 3 0
+[Opened Files]
+1=C:\Documents and Settings\antonio\Desktop\modulo hora para pic\HORA.c
+2=HORA.h
+3=..\..\..\..\Program Files\PICC\drivers\lcd.c
+4=
+[Target Data]
+OptionString=-p +FM
+FileList=HORA.c
+[Units]
+Count=1
+1=HORA.c (main)

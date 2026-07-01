@@ -1,0 +1,102 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004     @SCRATCH
+005     @INTERRUPT_AREA
+006     @INTERRUPT_AREA
+007     @INTERRUPT_AREA
+008     @INTERRUPT_AREA
+009     @INTERRUPT_AREA
+00A     @INTERRUPT_AREA
+00B     @INTERRUPT_AREA
+00C     @INTERRUPT_AREA
+00D     @INTERRUPT_AREA
+00E     @INTERRUPT_AREA
+00F     @INTERRUPT_AREA
+010     @INTERRUPT_AREA
+011     @INTERRUPT_AREA
+012     @INTERRUPT_AREA
+013     @INTERRUPT_AREA
+014     @INTERRUPT_AREA
+015     @INTERRUPT_AREA
+016     @INTERRUPT_AREA
+017     @INTERRUPT_AREA
+018     sec
+019     min
+01A     hour
+01B.0   tck
+01C     lcd_ini.conta
+01C     MAIN.@SCRATCH1
+01D     @PRINTF_U_66.P1
+01E     @PRINTF_U_66.P1
+01F     @DIV88.P1
+01F     lcd_escreve.c
+020     lcd_pos_xy.x
+020     @DIV88.P1
+020     @delay_ms1.P2
+021     lcd_pos_xy.y
+021     @DIV88.@SCRATCH1
+022     lcd_pos_xy.endereco
+023     lcd_envia_byte.nivel
+024     lcd_envia_byte.dado
+025     lcd_cmd.cmd
+F83     PSP_DATA
+FB4.6   C1OUT
+FB4.7   C2OUT
+FBB-FBC CCP_2
+FBB     CCP_2_LOW
+FBC     CCP_2_HIGH
+FBE     CCP_1_LOW
+FBE-FBF CCP_1
+FBF     CCP_1_HIGH
+FE9-FEA @READ_PROGRAM_MEMORY.P1
+FE9-FEA @WRITE_PROGRAM_MEMORY.P2
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P1
+FF6-FF8 @READ_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+0106  @delay_ms1
+012C  lcd_cmd
+018A  lcd_envia_byte
+01B0  lcd_pos_xy
+01D2  lcd_escreve
+013C  lcd_ini
+00F8  TIMER1_isr
+02A6  MAIN
+009E  @const77
+00C8  @const78
+0218  @DIV88
+0240  @PRINTF_U_66
+02A6  @cinit
+
+Project Directory:
+    E:\ACEPIC\CDS Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4520\Compilador CCS\RTC_T1\
+
+Project Files:
+    RTC.c
+    C:\Program Files\PICC\devices\18F4520.h
+    LCD8B.c
+
+Units:
+    E:\ACEPIC\CDS Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4520\Compilador CCS\RTC_T1\RTC.c (main)
+
+Compiler Settings:
+    Processor:      PIC18F4520
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    Errors:      RTC.err
+    Ext Symbols: RTC.esym
+    INHX32:      RTC.hex
+    Symbols:     RTC.sym
+    List:        RTC.lst
+    Debug/COFF:  RTC.cof
+    Project:     RTC.PJT
+    Call Tree:   RTC.tre
+    Statistics:  RTC.sta

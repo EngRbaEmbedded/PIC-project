@@ -1,0 +1,28 @@
+#line 1 "F:/Curso MikroC/ACEPIC 40/EEPROM/EEPROM_1.c"
+void main()
+{
+OPTION_REG.F7 = 0;
+ADCON1 = 7;
+
+TRISB = 0x0F;
+
+PORTB = 0x00;
+#line 13 "F:/Curso MikroC/ACEPIC 40/EEPROM/EEPROM_1.c"
+Lcd8_Config(&PORTE,&PORTD,0,1,2,7,6,5,4,3,2,1,0);
+Lcd8_Cmd(Lcd_Clear);
+Lcd8_Cmd(Lcd_CURSOR_OFF);
+
+Lcd8_Out(1,2,"Leitura EEPROM");
+
+EEPROM_Write(0x10,'A');
+
+
+while(1) {
+ if (button(&PORTB,0,100,0))
+ {
+ LCD8_Out(2,1,"Endereco 0x10:");
+#line 29 "F:/Curso MikroC/ACEPIC 40/EEPROM/EEPROM_1.c"
+ Lcd8_Chr(2,16, EEPROM_Read(0x10));
+ }
+ }
+}

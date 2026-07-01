@@ -1,0 +1,41 @@
+[PROJECT]
+Target=RTC.HEX
+Development_Mode=2
+Processor=0x4520
+Processor_Text=PIC18F4520
+ToolSuite=CCS
+
+[Directories]
+Include=
+Library=
+LinkerScript=
+
+[Target Data]
+FileList=G:\ACEPIC\CDS Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4520\Compilador CCS\RTC_T1\RTC.c
+BuildTool=C-COMPILER
+OptionString=+FH
+AdditionalOptionString=
+BuildRequired=1
+
+[RTC.c]
+Type=4
+Path=
+FileList=
+BuildTool=
+OptionString=
+AdditionalOptionString=
+
+[mru-list]
+1=RTC.c
+
+[Windows]
+0=0000 RTC.c 0 0 796 451 3 0
+
+[Units]
+Count=1
+1=RTC (main)
+[Opened Files]
+1=E:\ACEPIC\Curso CCS\Exemplos\Ex14\Ex14.c
+2=
+3=C:\Program Files\PICC\Examples\EX_RTCLK.C
+4=

@@ -1,0 +1,63 @@
+Version:0.9
+StartHTML:0000000105
+EndHTML:0000007499
+StartFragment:0000001210
+EndFragment:0000007483
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>mikroIDE</title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<meta name="generator" content="SynEdit HTML exporter" />
+<style type="text/css">
+<!--
+body { color: #000000; background-color: #FFFFFF; }
+body { font-family: Courier New; font-size: 14pt; }
+.cpp1-assembler { color: #FF0000; }
+.cpp1-binary { color: #800000; }
+.cpp1-character { color: #808000; }
+.cpp1-comment { color: #008000; font-style: italic; }
+.cpp1-float { color: #800000; }
+.cpp1-hexadecimal { color: #008000; }
+.cpp1-identifier { color: #000000; }
+.cpp1-illegalchar { }
+.cpp1-number { color: #008000; }
+.cpp1-octal { }
+.cpp1-preprocessor { color: #8000FF; font-style: italic; }
+.cpp1-reservedword { color: #000000; font-weight: bold; }
+.cpp1-space { color: #ECE9D8; }
+.cpp1-string { color: #0000FF; }
+.cpp1-symbol { color: #000000; }
+-->
+</style>
+</head>
+<body>
+<!--StartFragment--><pre><code><span class="cpp1-reservedword">void</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-identifier">main()
+{
+</span><span class="cpp1-space">&nbsp;&nbsp;</span><span class="cpp1-identifier">PORTD</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-number">0</span><span class="cpp1-symbol">;</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	</span><span class="cpp1-comment">//Limpa&nbsp;a&nbsp;porta&nbsp;D
+</span><span class="cpp1-space">&nbsp;&nbsp;</span><span class="cpp1-identifier">TRISD</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-number">0</span><span class="cpp1-symbol">;</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	</span><span class="cpp1-comment">//Direciona&nbsp;a&nbsp;porta&nbsp;D&nbsp;como&nbsp;saída.
+
+</span><span class="cpp1-space">&nbsp;&nbsp;</span><span class="cpp1-identifier">I2C1_Init(</span><span class="cpp1-number">100000</span><span class="cpp1-symbol">);</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	</span><span class="cpp1-comment">//Inicializa&nbsp;a&nbsp;I2C&nbsp;com&nbsp;100KHz
+</span><span class="cpp1-space">&nbsp;&nbsp;</span><span class="cpp1-identifier">I2C1_Start();</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	</span><span class="cpp1-comment">//Envia&nbsp;sinal&nbsp;de&nbsp;'start'&nbsp;ao&nbsp;barramento&nbsp;I2C
+</span><span class="cpp1-space">&nbsp;&nbsp;</span><span class="cpp1-identifier">I2C1_Wr(</span><span class="cpp1-hexadecimal">0xA0</span><span class="cpp1-symbol">);</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	</span><span class="cpp1-comment">//Envia&nbsp;byte&nbsp;de&nbsp;escrita&nbsp;na&nbsp;EEPROM
+</span><span class="cpp1-space">&nbsp;&nbsp;</span><span class="cpp1-identifier">I2C1_Wr(</span><span class="cpp1-number">2</span><span class="cpp1-symbol">);</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	</span><span class="cpp1-comment">//Envia&nbsp;byte&nbsp;com&nbsp;endereço&nbsp;de&nbsp;escrita&nbsp;na&nbsp;EEPROM
+</span><span class="cpp1-space">&nbsp;&nbsp;</span><span class="cpp1-identifier">I2C1_Wr(</span><span class="cpp1-hexadecimal">0xAA</span><span class="cpp1-symbol">);</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	</span><span class="cpp1-comment">//Envia&nbsp;o&nbsp;dado&nbsp;a&nbsp;ser&nbsp;escrito&nbsp;no&nbsp;endereço&nbsp;acima
+</span><span class="cpp1-space">&nbsp;&nbsp;</span><span class="cpp1-identifier">I2C1_Stop();</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	</span><span class="cpp1-comment">//Finaliza&nbsp;a&nbsp;comunicação
+
+</span><span class="cpp1-space">&nbsp;&nbsp;</span><span class="cpp1-identifier">Delay_ms(</span><span class="cpp1-number">100</span><span class="cpp1-symbol">);</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	</span><span class="cpp1-comment">//Atraso&nbsp;de&nbsp;100ms
+
+</span><span class="cpp1-space">&nbsp;&nbsp;</span><span class="cpp1-identifier">I2C1_Start();</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	</span><span class="cpp1-comment">//Envia&nbsp;sinal&nbsp;de&nbsp;'start'&nbsp;ao&nbsp;barramento&nbsp;I2C
+</span><span class="cpp1-space">&nbsp;&nbsp;</span><span class="cpp1-identifier">I2C1_Wr(</span><span class="cpp1-hexadecimal">0xA0</span><span class="cpp1-symbol">);</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	</span><span class="cpp1-comment">//Envia&nbsp;byte&nbsp;de&nbsp;escrita&nbsp;na&nbsp;EEPROM
+</span><span class="cpp1-space">&nbsp;&nbsp;</span><span class="cpp1-identifier">I2C1_Wr(</span><span class="cpp1-number">2</span><span class="cpp1-symbol">);</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	</span><span class="cpp1-comment">//Envia&nbsp;byte&nbsp;com&nbsp;endereço&nbsp;de&nbsp;escrita&nbsp;na&nbsp;EEPROM
+</span><span class="cpp1-space">&nbsp;&nbsp;</span><span class="cpp1-identifier">I2C1_Repeated_Start();</span><span class="cpp1-space">&nbsp;&nbsp;	</span><span class="cpp1-comment">//Envia&nbsp;um&nbsp;sinal&nbsp;para&nbsp;repetição&nbsp;do&nbsp;'start'
+</span><span class="cpp1-space">&nbsp;&nbsp;</span><span class="cpp1-identifier">I2C1_Wr(</span><span class="cpp1-hexadecimal">0xA1</span><span class="cpp1-symbol">);</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	</span><span class="cpp1-comment">//Envia&nbsp;byte&nbsp;de&nbsp;leitura&nbsp;na&nbsp;EEPROM
+</span><span class="cpp1-space">&nbsp;&nbsp;</span><span class="cpp1-identifier">PORTD</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-identifier">I2C1_Rd(</span><span class="cpp1-number">0u</span><span class="cpp1-symbol">);</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;	</span><span class="cpp1-comment">/*Faz&nbsp;a&nbsp;leitura&nbsp;no&nbsp;endereço&nbsp;enviado&nbsp;acima&nbsp;(sem&nbsp;ACK)&nbsp;e
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	...envia&nbsp;o&nbsp;dado&nbsp;lido&nbsp;para&nbsp;a&nbsp;porta&nbsp;D.*/
+</span><span class="cpp1-space">&nbsp;&nbsp;</span><span class="cpp1-identifier">I2C1_Stop();</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	</span><span class="cpp1-comment">//Finaliza&nbsp;a&nbsp;comunicação
+</span><span class="cpp1-space">&nbsp;&nbsp;
+</span><span class="cpp1-reservedword">while</span><span class="cpp1-symbol">(</span><span class="cpp1-number">1</span><span class="cpp1-symbol">);
+}
+
+</span></code></pre><!--EndFragment--></body>
+</html>

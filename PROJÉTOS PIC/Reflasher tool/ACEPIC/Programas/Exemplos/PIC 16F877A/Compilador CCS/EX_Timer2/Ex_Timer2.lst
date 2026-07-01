@@ -1,0 +1,190 @@
+CCS PCM C Compiler, Version 4.084, 41302               26-dez-09 11:28
+
+               Filename: D:\CDs Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 16F877A\EX_Timer2\Ex_Timer2.lst
+
+               ROM used: 118 words (1%)
+                         Largest free fragment is 2048
+               RAM used: 18 (5%) at main() level
+                         18 (5%) worst case
+               Stack:    1 worst case (0 in main + 1 for interrupts)
+
+*
+0000:  MOVLW  00
+0001:  MOVWF  0A
+0002:  GOTO   059
+0003:  NOP
+0004:  MOVWF  7F
+0005:  SWAPF  03,W
+0006:  CLRF   03
+0007:  MOVWF  21
+0008:  MOVF   0A,W
+0009:  MOVWF  20
+000A:  CLRF   0A
+000B:  MOVF   04,W
+000C:  MOVWF  22
+000D:  MOVF   77,W
+000E:  MOVWF  23
+000F:  MOVF   78,W
+0010:  MOVWF  24
+0011:  MOVF   79,W
+0012:  MOVWF  25
+0013:  MOVF   7A,W
+0014:  MOVWF  26
+0015:  MOVF   7B,W
+0016:  MOVWF  27
+0017:  BCF    03.7
+0018:  BCF    03.5
+0019:  BTFSS  0B.5
+001A:  GOTO   01D
+001B:  BTFSC  0B.2
+001C:  GOTO   030
+001D:  MOVF   22,W
+001E:  MOVWF  04
+001F:  MOVF   23,W
+0020:  MOVWF  77
+0021:  MOVF   24,W
+0022:  MOVWF  78
+0023:  MOVF   25,W
+0024:  MOVWF  79
+0025:  MOVF   26,W
+0026:  MOVWF  7A
+0027:  MOVF   27,W
+0028:  MOVWF  7B
+0029:  MOVF   20,W
+002A:  MOVWF  0A
+002B:  SWAPF  21,W
+002C:  MOVWF  03
+002D:  SWAPF  7F,F
+002E:  SWAPF  7F,W
+002F:  RETFIE
+0030:  BCF    0A.3
+0031:  BCF    0A.4
+0032:  GOTO   033
+.................... /******************************************************************************* 
+.................... *                     Kit de desenvolvimento ACEPIC PRO V2.0                   * 
+.................... *                      ACEPIC Tecnologia e Treinamento LTDA                    * 
+.................... *                               www.acepic.com.br                              *  
+.................... *                                                                              * 
+.................... *Objetivo: Timer 0                                                             * 
+.................... *Obs.:     Ligar a chave 2 do DIP DP2                                          * 
+.................... ********************************************************************************/ 
+.................... #include<16F877A.h>  
+.................... //////// Standard Header file for the PIC16F877A device //////////////// 
+.................... #device PIC16F877A 
+.................... #list 
+....................  
+.................... #use delay (clock=8000000)         
+.................... #fuses HS, NOWDT, PUT, BROWNOUT, NOLVP  
+....................  
+.................... int conta_500, conta_1000, led_l, led_h;     //Variáveis de controle de tempo e para os leds 
+....................  
+.................... #INT_TIMER0                    //Identificação da interrupção do Timer 0 
+.................... void trata_t0()                        //Função de tratamento da interrupção do Timer 0 
+.................... { 
+.................... conta_500++;                         /*Incrementa a variável conta_500. O programa entra aqui a cada  25ms*/ 
+0033:  INCF   28,F
+.................... if (conta_500>=20)                 //Se conta_500 >= 20, ou seja, 20 x 25ms = 500ms 
+0034:  MOVF   28,W
+0035:  SUBLW  13
+0036:  BTFSC  03.0
+0037:  GOTO   053
+....................    { 
+....................     led_l = ~led_l;                      //Inverte o estado da variável led_l 
+0038:  COMF   2A,F
+....................     OUTPUT_BIT(PIN_D0,led_l);    //Coloca o valor de led_l no pino 0 da porta D 
+0039:  MOVF   2A,F
+003A:  BTFSS  03.2
+003B:  GOTO   03E
+003C:  BCF    08.0
+003D:  GOTO   03F
+003E:  BSF    08.0
+003F:  BSF    03.5
+0040:  BCF    08.0
+....................     conta_500 = 0;                    //Zera a variável conta_500 
+0041:  BCF    03.5
+0042:  CLRF   28
+....................     conta_1000++; 
+0043:  INCF   29,F
+....................     if (conta_1000>=2) 
+0044:  MOVF   29,W
+0045:  SUBLW  01
+0046:  BTFSC  03.0
+0047:  GOTO   053
+....................        { 
+....................        led_h = ~led_h;  
+0048:  COMF   2B,F
+....................        conta_1000 = 0; 
+0049:  CLRF   29
+....................     OUTPUT_BIT(PIN_D1,led_h); 
+004A:  MOVF   2B,F
+004B:  BTFSS  03.2
+004C:  GOTO   04F
+004D:  BCF    08.1
+004E:  GOTO   050
+004F:  BSF    08.1
+0050:  BSF    03.5
+0051:  BCF    08.1
+0052:  BCF    03.5
+....................        }  
+....................    } 
+.................... SET_TIMER0(61);                  //Reinicia o valor do Timer 0 
+0053:  MOVLW  3D
+0054:  MOVWF  01
+.................... } 
+....................   
+....................  
+0055:  BCF    0B.2
+0056:  BCF    0A.3
+0057:  BCF    0A.4
+0058:  GOTO   01D
+.................... void main()                                        //Função principal 
+.................... { 
+0059:  CLRF   04
+005A:  BCF    03.7
+005B:  MOVLW  1F
+005C:  ANDWF  03,F
+005D:  BSF    03.5
+005E:  BSF    1F.0
+005F:  BSF    1F.1
+0060:  BSF    1F.2
+0061:  BCF    1F.3
+0062:  MOVLW  07
+0063:  MOVWF  1C
+.................... conta_500 = 0;                          //Inicializa a variável conta_500 com o valor 0 
+0064:  BCF    03.5
+0065:  CLRF   28
+.................... conta_1000 = 0;                     //Inicializa a variável conta_1000 com o valor 0 
+0066:  CLRF   29
+.................... led_l = 0;                         //Inicializa a variável led_l com o valor 0 
+0067:  CLRF   2A
+.................... led_h = 0;                         //Inicializa a variável led_h com o valor 0 
+0068:  CLRF   2B
+.................... ENABLE_INTERRUPTS(GLOBAL);         //Habilita a interrupção global 
+0069:  MOVLW  C0
+006A:  IORWF  0B,F
+.................... ENABLE_INTERRUPTS(INT_TIMER0);  //Habilita a interrupção do Timer 0 
+006B:  BSF    0B.5
+.................... SETUP_TIMER_0(RTCC_INTERNAL | RTCC_DIV_256 | RTCC_8_BIT);       /*Ajusta o Timer 0 para contagem 
+006C:  BSF    03.5
+006D:  MOVF   01,W
+006E:  ANDLW  C0
+006F:  IORLW  07
+0070:  MOVWF  01
+....................                                                                                através do clock interno e com 
+....................                                                                               prescaler de 1:256*/ 
+.................... SET_TIMER0(61);                               //Inicializa o Timer 0 com o valor 61 
+0071:  MOVLW  3D
+0072:  BCF    03.5
+0073:  MOVWF  01
+....................  
+.................... while(true)                                        //Loop principal 
+....................      { 
+....................  
+....................      } 
+0074:  GOTO   074
+.................... } 
+....................  
+0075:  SLEEP
+
+Configuration Fuses:
+   Word  1: 3F72   HS NOWDT PUT NODEBUG NOPROTECT BROWNOUT NOLVP NOCPD NOWRT

@@ -1,0 +1,104 @@
+CCS PCH C Compiler, Version 4.104, 41302               26-jun-10 22:48
+
+               Filename: D:\CDs Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4550\PWM\PWM.lst
+
+               ROM used: 106 bytes (0%)
+                         Largest free fragment is 32662
+               RAM used: 5 (0%) at main() level
+                         6 (0%) worst case
+               Stack:    1 locations
+
+*
+0000:  GOTO   002C
+.................... /******************************************************************************* 
+.................... *                     Kit de desenvolvimento ACEPIC PRO V2.0                   * 
+.................... *                      ACEPIC Tecnologia e Treinamento LTDA                    * 
+.................... *                               www.acepic.com.br                              *  
+.................... *                                                                              * 
+.................... *Objetivo: Teste PWM                                                           * 
+.................... *Obs.:     Ligar chave 7 do DIP DP1 para Ventilador                            * 
+.................... *          Ligar chave 8 do DIP DP1 para Buzzer                                * 
+.................... *          Ligar chave 8 do DIP DP2 para LED PWM1                              * 
+.................... ********************************************************************************/ 
+.................... #include<18F4550.h>  
+.................... //////// Standard Header file for the PIC18F4550 device //////////////// 
+.................... #device PIC18F4550 
+.................... #list 
+....................  
+.................... #use delay (clock=8000000)         
+0004:  CLRF   FEA
+0006:  MOVLW  05
+0008:  MOVWF  FE9
+000A:  MOVF   FEF,W
+000C:  BZ    0028
+000E:  MOVLW  02
+0010:  MOVWF  01
+0012:  CLRF   00
+0014:  DECFSZ 00,F
+0016:  BRA    0014
+0018:  DECFSZ 01,F
+001A:  BRA    0012
+001C:  MOVLW  97
+001E:  MOVWF  00
+0020:  DECFSZ 00,F
+0022:  BRA    0020
+0024:  DECFSZ FEF,F
+0026:  BRA    000E
+0028:  GOTO   0066 (RETURN)
+.................... #fuses HS, NOWDT, PUT, BROWNOUT, NOLVP, CPUDIV1  
+....................  
+.................... unsigned int ciclo=0; 
+....................  
+.................... void main() 
+.................... { 
+002C:  CLRF   FF8
+002E:  BCF    FD0.7
+0030:  CLRF   FEA
+0032:  CLRF   FE9
+0034:  CLRF   04
+0036:  MOVF   FC1,W
+0038:  ANDLW  C0
+003A:  IORLW  0F
+003C:  MOVWF  FC1
+003E:  MOVLW  07
+0040:  MOVWF  FB4
+.................... setup_timer_2(T2_DIV_BY_1, 250, 1); 
+0042:  MOVLW  00
+0044:  IORLW  04
+0046:  MOVWF  FCA
+0048:  MOVLW  FA
+004A:  MOVWF  FCB
+.................... setup_ccp1(CCP_PWM); 
+004C:  BCF    F94.2
+004E:  BCF    F8B.2
+0050:  BCF    F96.6
+0052:  MOVLW  0C
+0054:  MOVWF  FBD
+0056:  CLRF   FB7
+0058:  CLRF   FB6
+....................  
+.................... while(true) 
+....................         { 
+....................         set_pwm1_duty(ciclo); 
+005A:  MOVFF  04,FBE
+....................         ciclo++; 
+005E:  INCF   04,F
+....................         delay_ms(100); 
+0060:  MOVLW  64
+0062:  MOVWF  05
+0064:  BRA    0004
+....................         } 
+0066:  BRA    005A
+.................... }  
+....................  
+....................  
+0068:  SLEEP 
+
+Configuration Fuses:
+   Word  1: CC27   IESO FCMEN HS PLL12 CPUDIV1 USBDIV
+   Word  2: 1E3E   BROWNOUT NOWDT BORV20 PUT WDT32768 VREGEN
+   Word  3: 8700   PBADEN CCP2C1 MCLR LPT1OSC
+   Word  4: 0081   STVREN NODEBUG NOLVP NOXINST NOICPRT
+   Word  5: C00F   NOPROTECT NOCPD NOCPB
+   Word  6: E00F   NOWRT NOWRTD NOWRTC NOWRTB
+   Word  7: 400F   NOEBTR NOEBTRB

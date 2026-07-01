@@ -1,0 +1,39 @@
+[PROJECT]
+Target=ex_fat.HEX
+Development_Mode=2
+Processor=0x4550
+ToolSuite=CCS
+Processor_Text=PIC18F4550
+
+[Directories]
+Include=
+Library=
+LinkerScript=
+
+[Target Data]
+FileList=C:\Documents and Settings\antonio\Desktop\Reflasher tool\PROJ\ex_fat.c
+BuildTool=C-COMPILER
+OptionString=+FH
+AdditionalOptionString=
+BuildRequired=1
+
+[ex_fat.c]
+Type=4
+Path=
+FileList=
+BuildTool=
+OptionString=
+AdditionalOptionString=
+
+[mru-list]
+1=ex_fat.c
+
+[Windows]
+0=0000 ex_fat.c 0 0 796 451 3 0
+
+[Opened Files]
+1=C:\Documents and Settings\antonio\Desktop\Reflasher tool\PROJ\ex_fat.c
+2=
+[Units]
+Count=1
+1=ex_fat.c (main)

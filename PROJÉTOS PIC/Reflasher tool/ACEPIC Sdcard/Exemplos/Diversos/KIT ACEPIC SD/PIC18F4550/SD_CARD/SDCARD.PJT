@@ -1,0 +1,40 @@
+[PROJECT]
+Target=SDCARD.HEX
+Development_Mode=2
+Processor=0x4550
+ToolSuite=CCS
+Processor_Text=PIC18F4550
+
+[Directories]
+Include=
+Library=
+LinkerScript=
+
+[Target Data]
+FileList=C:\Documents and Settings\antonio\Desktop\Reflasher tool\ACEPIC Sdcard\Exemplos\Diversos\KIT ACEPIC SD\PIC18F4550\SD_CARD\SDCARD.c
+BuildTool=C-COMPILER
+OptionString=+FH
+AdditionalOptionString=
+BuildRequired=1
+
+[SDCARD.c]
+Type=4
+Path=
+FileList=
+BuildTool=
+OptionString=
+AdditionalOptionString=
+
+[mru-list]
+1=SDCARD.c
+
+[Windows]
+0=0000 SDCARD.c 0 0 796 451 3 0
+
+[Opened Files]
+1=C:\Documents and Settings\antonio\Desktop\Reflasher tool\ACEPIC Sdcard\Exemplos\Diversos\KIT ACEPIC SD\PIC18F4550\SD_CARD\SDCARD.c
+2=..\..\..\..\..\..\..\..\..\..\Program Files\PICC\drivers\mmcsd.c
+3=
+[Units]
+Count=1
+1=SDCARD.c (main)

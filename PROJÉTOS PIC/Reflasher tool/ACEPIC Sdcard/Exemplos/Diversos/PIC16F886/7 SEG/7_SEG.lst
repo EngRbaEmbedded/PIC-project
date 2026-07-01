@@ -1,0 +1,348 @@
+CCS PCM C Compiler, Version 4.084, 36728               09-nov-09 16:54
+
+               Filename: D:\CDS Kits ACEPIC\CD ACEPIC 18_28\PIC16F886\7 SEG\7_SEG.lst
+
+               ROM used: 270 words (3%)
+                         Largest free fragment is 2048
+               RAM used: 33 (9%) at main() level
+                         37 (10%) worst case
+               Stack:    2 worst case (1 in main + 1 for interrupts)
+
+*
+0000:  MOVLW  00
+0001:  MOVWF  0A
+0002:  GOTO   0B0
+0003:  NOP
+0004:  MOVWF  7F
+0005:  SWAPF  03,W
+0006:  CLRF   03
+0007:  MOVWF  21
+0008:  MOVF   0A,W
+0009:  MOVWF  20
+000A:  CLRF   0A
+000B:  MOVF   04,W
+000C:  MOVWF  22
+000D:  MOVF   77,W
+000E:  MOVWF  23
+000F:  MOVF   78,W
+0010:  MOVWF  24
+0011:  MOVF   79,W
+0012:  MOVWF  25
+0013:  MOVF   7A,W
+0014:  MOVWF  26
+0015:  MOVF   7B,W
+0016:  MOVWF  27
+0017:  BCF    03.7
+0018:  BCF    03.5
+0019:  BTFSS  0B.5
+001A:  GOTO   01D
+001B:  BTFSC  0B.2
+001C:  GOTO   030
+001D:  MOVF   22,W
+001E:  MOVWF  04
+001F:  MOVF   23,W
+0020:  MOVWF  77
+0021:  MOVF   24,W
+0022:  MOVWF  78
+0023:  MOVF   25,W
+0024:  MOVWF  79
+0025:  MOVF   26,W
+0026:  MOVWF  7A
+0027:  MOVF   27,W
+0028:  MOVWF  7B
+0029:  MOVF   20,W
+002A:  MOVWF  0A
+002B:  SWAPF  21,W
+002C:  MOVWF  03
+002D:  SWAPF  7F,F
+002E:  SWAPF  7F,W
+002F:  RETFIE
+0030:  BCF    0A.3
+0031:  BCF    0A.4
+0032:  GOTO   033
+.................... //****************************************************************************** 
+.................... //Kit de desenvolvimento ACEPIC 18_28 
+.................... //Projeto: Usart.c 
+.................... //Descrição: recebe um caracter pela serial e o envia novamente 
+.................... //Desenvolvimento: Eng.: Carlos Eduardo Sandrini Luz 
+.................... //                 ACEPIC Tecnologia e Treinamento LTDA 
+.................... // 
+.................... //Obs.: Colocar em ON a chave 6 (MCL1-MCLR) do DIP SW2 e 
+.................... //      as chaves 3 (RA1-DSP1), 5 (RA2-DSP2) e 6 (RA3-DSP3) do DIP SW1 
+.................... //****************************************************************************** 
+....................  
+.................... #include <16F886.h> 
+.................... //////// Standard Header file for the PIC16F886 device //////////////// 
+.................... #device PIC16F886 
+.................... #list 
+....................  
+.................... #use delay(clock=4000000) 
+0099:  MOVLW  3B
+009A:  MOVWF  04
+009B:  BCF    03.7
+009C:  MOVF   00,W
+009D:  BTFSC  03.2
+009E:  GOTO   0AD
+009F:  MOVLW  01
+00A0:  MOVWF  78
+00A1:  CLRF   77
+00A2:  DECFSZ 77,F
+00A3:  GOTO   0A2
+00A4:  DECFSZ 78,F
+00A5:  GOTO   0A1
+00A6:  MOVLW  4A
+00A7:  MOVWF  77
+00A8:  DECFSZ 77,F
+00A9:  GOTO   0A8
+00AA:  GOTO   0AB
+00AB:  DECFSZ 00,F
+00AC:  GOTO   09F
+00AD:  BCF    0A.3
+00AE:  BCF    0A.4
+00AF:  GOTO   10A (RETURN)
+.................... #fuses INTRC_IO,NOWDT,PUT,NOBROWNOUT,NOLVP,MCLR 
+....................  
+....................  
+.................... int conta=0; 
+*
+00C3:  BCF    03.6
+00C4:  CLRF   28
+.................... int i; 
+.................... int16 d1, d2, d3; 
+....................  
+.................... /*Matriz de 10 posições contendo o valor a ser enviado para a porta D a fim de 
+....................    mostrar o dígito referente nos displays */ 
+.................... int digito[10] = 
+....................                {0b00111111,    //Dígito 0 
+....................                 0b00000110,    //Dígito 1 
+....................                 0b01011011,    //Dígito 2 
+....................                 0b01001111,    //Dígito 3 
+....................                 0b01100110,    //Dígito 4 
+....................                 0b01101101,    //Dígito 5 
+....................                 0b01111101,    //Dígito 6 
+....................                 0b00000111,    //Dígito 7 
+....................                 0b01111111,    //Dígito 8 
+....................                 0b01101111     //Dígito 9 
+....................                }; 
+00C5:  MOVLW  3F
+00C6:  MOVWF  30
+00C7:  MOVLW  06
+00C8:  MOVWF  31
+00C9:  MOVLW  5B
+00CA:  MOVWF  32
+00CB:  MOVLW  4F
+00CC:  MOVWF  33
+00CD:  MOVLW  66
+00CE:  MOVWF  34
+00CF:  MOVLW  6D
+00D0:  MOVWF  35
+00D1:  MOVLW  7D
+00D2:  MOVWF  36
+00D3:  MOVLW  07
+00D4:  MOVWF  37
+00D5:  MOVLW  7F
+00D6:  MOVWF  38
+00D7:  MOVLW  6F
+00D8:  MOVWF  39
+....................  
+.................... #INT_TIMER0 
+.................... void trata_t0() 
+.................... { 
+.................... conta++; 
+*
+0033:  INCF   28,F
+.................... if (conta>3) conta = 1; 
+0034:  MOVF   28,W
+0035:  SUBLW  03
+0036:  BTFSC  03.0
+0037:  GOTO   03A
+0038:  MOVLW  01
+0039:  MOVWF  28
+....................  
+.................... switch(conta) 
+....................           { 
+003A:  MOVF   28,W
+003B:  XORLW  01
+003C:  BTFSC  03.2
+003D:  GOTO   045
+003E:  XORLW  03
+003F:  BTFSC  03.2
+0040:  GOTO   058
+0041:  XORLW  01
+0042:  BTFSC  03.2
+0043:  GOTO   06B
+0044:  GOTO   07E
+....................          case 1: OUTPUT_B(digito[d1]); 
+0045:  MOVLW  30
+0046:  ADDWF  2A,W
+0047:  MOVWF  04
+0048:  BCF    03.7
+0049:  BTFSC  2B.0
+004A:  BSF    03.7
+004B:  MOVF   00,W
+004C:  MOVWF  3E
+004D:  BSF    03.5
+004E:  CLRF   06
+004F:  BCF    03.5
+0050:  MOVF   3E,W
+0051:  MOVWF  06
+....................                  OUTPUT_A(0X02); 
+0052:  BSF    03.5
+0053:  CLRF   05
+0054:  MOVLW  02
+0055:  BCF    03.5
+0056:  MOVWF  05
+....................                        break;  
+0057:  GOTO   07E
+....................          case 2: OUTPUT_B(digito[d2]); 
+0058:  MOVLW  30
+0059:  ADDWF  2C,W
+005A:  MOVWF  04
+005B:  BCF    03.7
+005C:  BTFSC  2D.0
+005D:  BSF    03.7
+005E:  MOVF   00,W
+005F:  MOVWF  3E
+0060:  BSF    03.5
+0061:  CLRF   06
+0062:  BCF    03.5
+0063:  MOVF   3E,W
+0064:  MOVWF  06
+....................                  OUTPUT_A(0X04); 
+0065:  BSF    03.5
+0066:  CLRF   05
+0067:  MOVLW  04
+0068:  BCF    03.5
+0069:  MOVWF  05
+....................                        break;  
+006A:  GOTO   07E
+....................          case 3: OUTPUT_B(digito[d3]); 
+006B:  MOVLW  30
+006C:  ADDWF  2E,W
+006D:  MOVWF  04
+006E:  BCF    03.7
+006F:  BTFSC  2F.0
+0070:  BSF    03.7
+0071:  MOVF   00,W
+0072:  MOVWF  3E
+0073:  BSF    03.5
+0074:  CLRF   06
+0075:  BCF    03.5
+0076:  MOVF   3E,W
+0077:  MOVWF  06
+....................                  OUTPUT_A(0X08); 
+0078:  BSF    03.5
+0079:  CLRF   05
+007A:  MOVLW  08
+007B:  BCF    03.5
+007C:  MOVWF  05
+....................                        break;  
+007D:  GOTO   07E
+....................          }  
+....................  
+.................... SET_TIMER0(100);  
+007E:  MOVLW  64
+007F:  MOVWF  01
+.................... } 
+....................  
+....................  
+0080:  BCF    0B.2
+0081:  BCF    0A.3
+0082:  BCF    0A.4
+0083:  GOTO   01D
+.................... void main() 
+.................... { 
+*
+00B0:  CLRF   04
+00B1:  BCF    03.7
+00B2:  MOVLW  1F
+00B3:  ANDWF  03,F
+00B4:  BSF    03.5
+00B5:  BSF    03.6
+00B6:  MOVF   09,W
+00B7:  ANDLW  C0
+00B8:  MOVWF  09
+00B9:  BCF    03.6
+00BA:  BCF    1F.4
+00BB:  BCF    1F.5
+00BC:  MOVLW  00
+00BD:  BSF    03.6
+00BE:  MOVWF  08
+00BF:  BCF    03.5
+00C0:  CLRF   07
+00C1:  CLRF   08
+00C2:  CLRF   09
+.................... ENABLE_INTERRUPTS(GLOBAL | INT_TIMER0); 
+*
+00D9:  MOVLW  E0
+00DA:  IORWF  0B,F
+.................... SETUP_TIMER_0(RTCC_INTERNAL | RTCC_DIV_16); 
+00DB:  BSF    03.5
+00DC:  MOVF   01,W
+00DD:  ANDLW  C0
+00DE:  IORLW  03
+00DF:  MOVWF  01
+.................... SET_TIMER0(100); 
+00E0:  MOVLW  64
+00E1:  BCF    03.5
+00E2:  MOVWF  01
+....................  
+.................... while(true) 
+....................      { 
+....................      i++; 
+00E3:  INCF   29,F
+....................      if (i>100) i = 0; 
+00E4:  MOVF   29,W
+00E5:  SUBLW  64
+00E6:  BTFSS  03.0
+00E7:  CLRF   29
+....................       
+....................      d1 = i/100; 
+00E8:  MOVF   29,W
+00E9:  MOVWF  3B
+00EA:  MOVLW  64
+00EB:  MOVWF  3C
+00EC:  CALL   084
+00ED:  CLRF   2B
+00EE:  MOVF   78,W
+00EF:  MOVWF  2A
+....................      d2 = (i/10) % 10; 
+00F0:  MOVF   29,W
+00F1:  MOVWF  3B
+00F2:  MOVLW  0A
+00F3:  MOVWF  3C
+00F4:  CALL   084
+00F5:  MOVF   78,W
+00F6:  MOVWF  3B
+00F7:  MOVLW  0A
+00F8:  MOVWF  3C
+00F9:  CALL   084
+00FA:  CLRF   2D
+00FB:  MOVF   77,W
+00FC:  MOVWF  2C
+....................      d3 = (i/1) % 10; 
+00FD:  MOVF   29,W
+00FE:  MOVWF  3B
+00FF:  MOVLW  0A
+0100:  MOVWF  3C
+0101:  CALL   084
+0102:  CLRF   2F
+0103:  MOVF   77,W
+0104:  MOVWF  2E
+....................       
+....................      delay_ms(500);     
+0105:  MOVLW  02
+0106:  MOVWF  3A
+0107:  MOVLW  FA
+0108:  MOVWF  3B
+0109:  GOTO   099
+010A:  DECFSZ 3A,F
+010B:  GOTO   107
+....................      } 
+010C:  GOTO   0E3
+.................... } 
+010D:  SLEEP
+
+Configuration Fuses:
+   Word  1: 2CE4   INTRC_IO NOWDT PUT MCLR NOPROTECT NOCPD NOBROWNOUT IESO FCMEN NOLVP NODEBUG
+   Word  2: 3FFF   NOWRT BORV40

@@ -1,0 +1,39 @@
+[PROJECT]
+Target=Botao.HEX
+Development_Mode=2
+Processor=0x4550
+Processor_Text=PIC18F4550
+ToolSuite=CCS
+
+[Directories]
+Include=
+Library=
+LinkerScript=
+
+[Target Data]
+FileList=D:\CDs Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4550\Botao\Botao.c
+BuildTool=C-COMPILER
+OptionString=+FH
+AdditionalOptionString=
+BuildRequired=1
+
+[Botao.c]
+Type=4
+Path=
+FileList=
+BuildTool=
+OptionString=
+AdditionalOptionString=
+
+[mru-list]
+1=Botao.c
+
+[Windows]
+0=0000 Botao.c 0 0 796 451 3 0
+
+[Opened Files]
+1=Botao.c
+2=
+[Units]
+Count=1
+1=Botao (main)

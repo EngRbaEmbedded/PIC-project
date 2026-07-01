@@ -1,0 +1,50 @@
+_RETURN_
+CCP_1
+CCP_1_LOW
+CCP_1_HIGH
+CCP_2
+CCP_2_LOW
+CCP_2_HIGH
+PSP_DATA
+C1OUT
+C2OUT
+segundo
+minuto
+hora
+i
+mes
+dia
+a
+selecao
+ano
+lcd
+LCD_INIT_STRING
+LCD_WRITE
+LCD_READ
+
+Project Directory:
+    C:\Users\RBA\Desktop\modulo hora para pic 2\
+
+Project Files:
+    HORA_DATA.c
+    HORA_DATA.h
+    ..\..\..\..\PROGRA~2\PICC\devices\18F4550.h
+    ..\..\..\..\PROGRA~2\PICC\drivers\lcd.c
+
+Units:
+    HORA_DATA.c (main)
+
+Compiler Settings:
+    Processor:      PIC18F4550
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+    Output file:    Relocatable
+
+Output Files:
+    Errors:      HORA_DATA.err
+    Ext Symbols: HORA_DATA.esym
+    Object:      HORA_DATA.o
+    Symbols:     HORA_DATA.osym

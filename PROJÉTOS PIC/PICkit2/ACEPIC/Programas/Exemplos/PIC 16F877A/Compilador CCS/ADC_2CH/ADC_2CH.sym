@@ -1,0 +1,107 @@
+004-005 @READ_PROGRAM_MEMORY8.P1
+004     @WRITE_PROGRAM_MEMORY8.P2
+008     PSP_DATA
+015     CCP_1
+015     CCP_1_HIGH
+015     CCP_1_LOW
+01B     CCP_2_LOW
+01B     CCP_2
+01B     CCP_2_HIGH
+020-023 ad0
+024-027 ad1
+028-02B tensao
+02C-02F @MUL3232.P1
+02C     lcd_ini.conta
+02C     MAIN.@SCRATCH1
+02D-030 @PRINTF_L32U_66.P1
+02D     MAIN.@SCRATCH2
+02E     MAIN.@SCRATCH3
+02F     MAIN.@SCRATCH4
+030-033 @MUL3232.P1
+031     @PRINTF_L32U_66.@SCRATCH1
+032     @PRINTF_L32U_66.@SCRATCH2
+033     @PRINTF_L32U_66.@SCRATCH3
+034     @MUL3232.@SCRATCH1
+034     @PRINTF_L32U_66.@SCRATCH4
+035     @MUL3232.@SCRATCH2
+035     @PRINTF_L32U_66.@SCRATCH5
+036     @MUL3232.@SCRATCH3
+036     @PRINTF_L32U_66.@SCRATCH6
+037     @MUL3232.@SCRATCH4
+037     @PRINTF_L32U_66.@SCRATCH7
+038     @MUL3232.@SCRATCH5
+038     @PRINTF_L32U_66.@SCRATCH8
+039     lcd_escreve.c
+039-03C @DIV3232.P1
+03A     @delay_ms1.P1
+03A     lcd_pos_xy.x
+03B     lcd_pos_xy.y
+03C     lcd_pos_xy.endereco
+03D     lcd_envia_byte.nivel
+03D-040 @DIV3232.P1
+03E     lcd_envia_byte.dado
+03F     lcd_cmd.cmd
+041     @DIV3232.@SCRATCH1
+042     @DIV3232.@SCRATCH2
+043     @DIV3232.@SCRATCH3
+044     @DIV3232.@SCRATCH4
+045     @DIV3232.@SCRATCH5
+077     @SCRATCH
+078     @SCRATCH
+078     _RETURN_
+079     @SCRATCH
+07A     @SCRATCH
+07B     @SCRATCH
+09C.6   C1OUT
+09C.7   C2OUT
+10D-10E @READ_PROGRAM_MEMORY8.P1
+10D-10E @WRITE_PROGRAM_MEMORY8.P2
+
+ROM Allocation:
+003E  @delay_ms1
+0052  lcd_cmd
+008F  lcd_envia_byte
+00C1  lcd_pos_xy
+00A7  lcd_escreve
+0060  lcd_ini
+01A5  MAIN
+0004  @const75
+00DD  @MUL3232
+0107  @DIV3232
+0018  @const82
+0149  @PRINTF_L32U_66
+002B  @const85
+01A5  @cinit
+
+
+User Memory space: 
+
+Project Directory:
+    I:\ACEPIC\CDS Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 16F877A\ADC_2CH\
+
+Project Files:
+    ADC_2CH.c
+    C:\ARQUIV~1\PICC\devices\16F877A.h
+    LCD8B.c
+
+Units:
+    ADC_2CH.c (main)
+
+Compiler Settings:
+    Processor:      PIC16F877A
+    Pointer Size:   16
+    ADC Range:      0-1023
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    Errors:      ADC_2CH.err
+    Ext Symbols: ADC_2CH.esym
+    INHX8:       ADC_2CH.hex
+    Symbols:     ADC_2CH.sym
+    List:        ADC_2CH.lst
+    Debug/COFF:  ADC_2CH.cof
+    Project:     ADC_2CH.PJT
+    Call Tree:   ADC_2CH.tre
+    Statistics:  ADC_2CH.sta

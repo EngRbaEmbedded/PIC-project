@@ -1,0 +1,73 @@
+004-005 @READ_PROGRAM_MEMORY8.P1
+015     CCP_1_HIGH
+015     CCP_1
+015     CCP_1_LOW
+01F.6   C1OUT
+01F.7   C2OUT
+021     lcd_ini.conta
+021     MAIN.@SCRATCH1
+022     lcd_escreve.c
+022     lcd_ini.@SCRATCH1
+023     lcd_pos_xy.x
+023     @delay_ms1.P1
+024     lcd_pos_xy.y
+025     lcd_pos_xy.endereco
+026     lcd_pos_xy.@SCRATCH1
+027     lcd_envia_byte.endereco
+028     lcd_envia_byte.dado
+029     lcd_envia_byte.@SCRATCH1
+02A     lcd_envia_nibble.dado
+077     @SCRATCH
+078     @SCRATCH
+078     _RETURN_
+079     @SCRATCH
+07A     @SCRATCH
+07B     @SCRATCH
+10D-10E @READ_PROGRAM_MEMORY8.P1
+
+ROM Allocation:
+0060  @delay_ms1
+0004  INI_LCD
+0074  lcd_envia_nibble
+009B  lcd_envia_byte
+00BC  lcd_ini
+0111  lcd_pos_xy
+00F7  lcd_escreve
+012F  MAIN
+000C  @const75
+001F  @const76
+0035  @const78
+004A  @const79
+012F  @cinit
+
+
+User Memory space: 
+
+Project Directory:
+    D:\CDS Kits ACEPIC\CD ACEPIC 18_28\PIC 16F628A\LCD\
+
+Project Files:
+    LCD.c
+    C:\Arquivos de programas\PICC\devices\16F628A.h
+    LCD_4B.c
+
+Units:
+    D:\CDS Kits ACEPIC\CD ACEPIC 18_28\PIC 16F628A\LCD\LCD.c (main)
+
+Compiler Settings:
+    Processor:      PIC16F628A
+    Pointer Size:   16
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    Errors:      LCD.err
+    Ext Symbols: LCD.esym
+    INHX8:       LCD.hex
+    Symbols:     LCD.sym
+    List:        LCD.lst
+    Debug/COFF:  LCD.cof
+    Project:     LCD.PJT
+    Call Tree:   LCD.tre
+    Statistics:  LCD.sta

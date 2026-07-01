@@ -1,0 +1,15 @@
+// SourceBoost Linker Function Resource Usage Dump
+
+#GLOBAL:"global",line = 0,ram = 35.0,rom = 0;
+Wdt_Delay_Ms(unsigned char):"C:\Program Files\Flowcode\v5\CAL\PIC\PIC_CAL_Delay.c",line = 118,ram = 2.0,rom = 22;
+FCD_LCDDisplay0_RawSend(unsigned char,unsigned char):"G:\PIC project\FLOWCODE PROJECT\TESTANDO\TESTANDO LCD.c",line = 273,ram = 3.0,rom = 142;
+FCD_LCDDisplay0_Start(void):"G:\PIC project\FLOWCODE PROJECT\TESTANDO\TESTANDO LCD.c",line = 323,ram = 0.0,rom = 178;
+FCD_LCDDisplay0_Clear(void):"G:\PIC project\FLOWCODE PROJECT\TESTANDO\TESTANDO LCD.c",line = 356,ram = 0.0,rom = 38;
+FCD_LCDDisplay0_Cursor(unsigned char,unsigned char):"G:\PIC project\FLOWCODE PROJECT\TESTANDO\TESTANDO LCD.c",line = 386,ram = 2.0,rom = 36;
+FCD_LCDDisplay0_PrintString(unsigned char*,unsigned char):"G:\PIC project\FLOWCODE PROJECT\TESTANDO\TESTANDO LCD.c",line = 482,ram = 4.0,rom = 52;
+main(void):"G:\PIC project\FLOWCODE PROJECT\TESTANDO\TESTANDO LCD.c",line = 600,ram = 13.0,rom = 92;
+interrupt(void):"G:\PIC project\FLOWCODE PROJECT\TESTANDO\TESTANDO LCD.c",line = 630,ram = 0.0,rom = 34;
+delay_10us(unsigned char):"NoSourceFile",line = 0,ram = 0.0,rom = 24;
+delay_ms(unsigned char):"NoSourceFile",line = 0,ram = 0.0,rom = 72;
+_startup(void):"NoSourceFile",line = 0,ram = 0.0,rom = 74;
+#HEAP_BLOCK: 0, 57, 1991;

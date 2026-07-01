@@ -1,0 +1,12 @@
+Line	MessageNo	File Name
+0	1	mikroCPIC1618.exe -MSF -DBG -pP16F877A -DL -O11111114 -fo8 -N"D:\Curso MikroC Novo\ACEPIC PRO\T1_Ext\T1_ext.mcppi" -SP"C:\Arquivos de programas\Mikroelektronika\mikroC PRO for PIC\defs\" -SP"C:\Arquivos de programas\Mikroelektronika\mikroC PRO for PIC\Uses\P16\" -SP"D:\Curso MikroC Novo\ACEPIC PRO\T1_Ext\" "T1_ext.c" "__Lib_Math.mcl" "__Lib_MathDouble.mcl" "__Lib_System.mcl" "__Lib_Delays.mcl"	 
+diagnostics: 0	125	All files Preprocessed in 47 ms	 
+diagnostics: 0	121	Compilation Started	T1_ext.c
+diagnostics: 32	122	Compiled Successfully	T1_ext.c
+diagnostics: 0	126	All files Compiled in 78 ms	 
+hint: 0	1140	Used RAM (bytes): 3 (1%)  Free RAM (bytes): 349 (99%)	Used RAM (bytes): 3 (1%)  Free RAM (bytes): 349 (99%)
+hint: 0	1140	Used ROM (program words): 21 (1%)  Free ROM (program words): 8171 (99%)	Used ROM (program words): 21 (1%)  Free ROM (program words): 8171 (99%)
+diagnostics: 0	124	Project Linked Successfully	T1_ext.mcppi
+diagnostics: 0	127	Linked in 203 ms	 
+diagnostics: 0	128	Project 'T1_ext.mcppi' completed: 469 ms	 
+diagnostics: 0	103	Finished successfully: 23 jun 2009, 15:54:59	T1_ext.mcppi

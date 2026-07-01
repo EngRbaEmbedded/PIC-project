@@ -1,0 +1,14 @@
+Line	MessageNo	File Name
+0	1	mikroCPIC1618.exe -MSF -DBG -pP16F877A -DL -O11111114 -fo8 -N"D:\Curso MikroC Novo\ACEPIC PRO\ADC_aq\ADC_aq.mcppi" -SP"C:\Arquivos de programas\Mikroelektronika\mikroC PRO for PIC\defs\" -SP"C:\Arquivos de programas\Mikroelektronika\mikroC PRO for PIC\Uses\P16\" -SP"D:\Curso MikroC Novo\ACEPIC PRO\ADC_aq\" "ADC_aq.c" "__Lib_Math.mcl" "__Lib_MathDouble.mcl" "__Lib_System.mcl" "__Lib_Delays.mcl" "__Lib_Conversions.mcl" "__Lib_ADC_A_C.mcl" "__Lib_LcdConsts.mcl" "__Lib_Lcd.mcl"	 
+diagnostics: 0	125	All files Preprocessed in 15 ms	 
+diagnostics: 0	121	Compilation Started	ADC_aq.c
+hint: 17	1158	Variable 'ad0' has been declared, but not used	ADC_aq.c
+hint: 17	1158	Variable 'ad1' has been declared, but not used	ADC_aq.c
+diagnostics: 68	122	Compiled Successfully	ADC_aq.c
+diagnostics: 0	126	All files Compiled in 94 ms	 
+hint: 0	1140	Used RAM (bytes): 53 (15%)  Free RAM (bytes): 299 (85%)	Used RAM (bytes): 53 (15%)  Free RAM (bytes): 299 (85%)
+hint: 0	1140	Used ROM (program words): 656 (8%)  Free ROM (program words): 7536 (92%)	Used ROM (program words): 656 (8%)  Free ROM (program words): 7536 (92%)
+diagnostics: 0	124	Project Linked Successfully	ADC_aq.mcppi
+diagnostics: 0	127	Linked in 547 ms	 
+diagnostics: 0	128	Project 'ADC_aq.mcppi' completed: 844 ms	 
+diagnostics: 0	103	Finished successfully: 26 jun 2009, 12:28:57	ADC_aq.mcppi

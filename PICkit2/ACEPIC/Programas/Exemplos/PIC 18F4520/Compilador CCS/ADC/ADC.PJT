@@ -1,0 +1,61 @@
+[PROJECT]
+Target=ADC.HEX
+Development_Mode=2
+Processor=0x4520
+Processor_Text=PIC18F4520
+ToolSuite=CCS
+
+[Directories]
+Include=
+Library=
+LinkerScript=
+
+[Target Data]
+FileList=D:\CDs Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4520\ADC\ADC.c
+BuildTool=C-COMPILER
+OptionString=+FH
+AdditionalOptionString=
+BuildRequired=1
+
+[ADC.c]
+Type=4
+Path=
+FileList=
+BuildTool=
+OptionString=
+AdditionalOptionString=
+
+[mru-list]
+1=ADC.c
+
+[Windows]
+0=0000 ADC.c 0 0 796 451 3 0
+
+[Opened Files]
+1=E:\ACEPIC\CDS Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4520\Compilador CCS\ADC\ADC.c
+2=E:\ACEPIC\CDS Kits ACEPIC\ACEPIC 28\PIC18F2550\ex_usb_hid.c
+3=
+[Units]
+Count=1
+1=ADC.c (main)
+[debugperif]
+selected=Analog/Digital Conv
+[debugram]
+autoread=1
+[debugbreak]
+count=2
+f1=E:\ACEPIC\CDS Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4520\Compilador CCS\ADC\ADC.c
+l1=32
+a.1=602
+f2=E:\ACEPIC\CDS Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4520\Compilador CCS\ADC\ADC.c
+l2=35
+a.2=642
+[pcwdebug]
+watchcol0=75
+[debugwatch]
+count=0
+[debugexpr]
+expr=
+sideeffects=0
+[debugsfr]
+autoread=1

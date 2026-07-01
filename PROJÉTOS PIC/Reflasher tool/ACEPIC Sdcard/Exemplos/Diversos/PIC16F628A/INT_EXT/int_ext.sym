@@ -1,0 +1,59 @@
+004-005 @READ_PROGRAM_MEMORY8.P1
+015     CCP_1_HIGH
+015     CCP_1_LOW
+015     CCP_1
+01F.6   C1OUT
+01F.7   C2OUT
+020     @INTERRUPT_AREA
+021     @INTERRUPT_AREA
+022     @INTERRUPT_AREA
+023     @INTERRUPT_AREA
+024     @INTERRUPT_AREA
+025     @INTERRUPT_AREA
+026     @INTERRUPT_AREA
+027     @INTERRUPT_AREA
+028     @INTERRUPT_AREA
+029.0   led
+077     @SCRATCH
+078     @SCRATCH
+078     _RETURN_
+079     @SCRATCH
+07A     @SCRATCH
+07B     @SCRATCH
+10D-10E @READ_PROGRAM_MEMORY8.P1
+
+ROM Allocation:
+0033  trata_ext
+0040  MAIN
+0040  @cinit
+
+
+User Memory space: 
+
+Project Directory:
+    D:\CDS Kits ACEPIC\CD ACEPIC 18_28\PIC 16F628A\INT_EXT\
+
+Project Files:
+    int_ext.c
+    C:\Arquivos de programas\PICC\devices\16F628A.h
+
+Units:
+    D:\CDS Kits ACEPIC\CD ACEPIC 18_28\PIC 16F628A\INT_EXT\int_ext.c (main)
+
+Compiler Settings:
+    Processor:      PIC16F628A
+    Pointer Size:   16
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    Errors:      int_ext.err
+    Ext Symbols: int_ext.esym
+    INHX8:       int_ext.hex
+    Symbols:     int_ext.sym
+    List:        int_ext.lst
+    Debug/COFF:  int_ext.cof
+    Project:     int_ext.PJT
+    Call Tree:   int_ext.tre
+    Statistics:  int_ext.sta

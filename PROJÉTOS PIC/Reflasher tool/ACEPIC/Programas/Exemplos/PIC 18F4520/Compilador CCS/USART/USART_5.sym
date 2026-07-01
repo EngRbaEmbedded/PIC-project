@@ -1,0 +1,75 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004     @SCRATCH
+005-008 rec
+009     i
+00A-00B ad
+00C     @delay_ms1.P1
+00C     trata_serial.@SCRATCH1
+00C     MAIN.@SCRATCH1
+00D-00E @PRINTF_LU_9600_31766_31767.P1
+00D     MAIN.@SCRATCH2
+00F     @PRINTF_LU_9600_31766_31767.@SCRATCH1
+010     @PRINTF_LU_9600_31766_31767.@SCRATCH2
+011     @PRINTF_LU_9600_31766_31767.@SCRATCH3
+012     @PRINTF_LU_9600_31766_31767.@SCRATCH4
+013     @PRINTF_LU_9600_31766_31767.@SCRATCH5
+014     @PRINTF_LU_9600_31766_31767.@SCRATCH6
+015     @PRINTF_LU_9600_31766_31767.@SCRATCH7
+F83     PSP_DATA
+FB4.6   C1OUT
+FB4.7   C2OUT
+FBB     CCP_2_HIGH
+FBB     CCP_2_LOW
+FBB     CCP_2
+FBE     CCP_1
+FBE     CCP_1_LOW
+FBE     CCP_1_HIGH
+FE9-FEA @WRITE_PROGRAM_MEMORY.P1
+FE9-FEA @READ_PROGRAM_MEMORY.P2
+FF6-FF8 @READ_PROGRAM_MEMORY.P1
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+0028  @delay_ms1
+0020  @PUTCHARI_BIU_1
+00F6  trata_serial
+0004  @const65
+0050  @PRINTF_LU_9600_31766_31767
+014E  MAIN
+014E  @cinit
+
+
+User Memory space: 
+
+Project Directory:
+    E:\ACEPIC\CDS Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4520\Compilador CCS\USART\
+
+Project Files:
+    USART_5.c
+    C:\Program Files\PICC\devices\18F4520.h
+
+Units:
+    E:\ACEPIC\CDS Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4520\Compilador CCS\USART\USART_5.c (main)
+
+Compiler Settings:
+    Processor:      PIC18F4520
+    Pointer Size:   16
+    ADC Range:      0-1023
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    Errors:      USART_5.err
+    Ext Symbols: USART_5.esym
+    INHX32:      USART_5.hex
+    Symbols:     USART_5.sym
+    List:        USART_5.lst
+    Debug/COFF:  USART_5.cof
+    Project:     USART_5.PJT
+    Call Tree:   USART_5.tre
+    Statistics:  USART_5.sta

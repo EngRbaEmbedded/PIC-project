@@ -1,0 +1,36 @@
+[PROJECT]
+Target=LED2.HEX
+Development_Mode=2
+Processor=0x452F
+ToolSuite=CCS
+Processor_Text=PIC18F452
+
+[Directories]
+Include=
+Library=
+LinkerScript=
+
+[Target Data]
+FileList=LED2.c;
+BuildTool=C-COMPILER
+OptionString=+FH
+AdditionalOptionString=
+BuildRequired=1
+
+[LED2.c]
+Type=4
+Path=
+FileList=
+BuildTool=
+OptionString=
+AdditionalOptionString=
+
+[mru-list]
+1=LED2.c
+
+[Windows]
+0=0000 LED2.c 0 0 796 451 3 0
+
+[Units]
+Count=1
+1=LED2.c (main)

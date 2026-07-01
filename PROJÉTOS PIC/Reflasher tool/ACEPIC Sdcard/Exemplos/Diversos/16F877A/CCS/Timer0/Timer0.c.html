@@ -1,0 +1,44 @@
+<HTML>
+<HEAD>
+<TITLE>Converted with Text2Web</TITLE>
+
+</HEAD>
+<BODY>
+<BR>
+
+#include&lt;16F877A.h&gt;                  //Aqui é incluso o header (*.h)  para o microcontrolador utilizado.
+#use delay (clock=8000000)	     //Aqui definimos a frequência do cristal para cálculo dos delays
+#fuses HS, NOWDT, PUT, BROWNOUT, NOLVP //Configuração dos fusíveis
+<BR><BR>
+#bit T0IF = 0x0b.2   //INTCON
+<BR><BR>
+int leds=0;
+<BR><BR>
+void main ()
+{
+OUTPUT_D(leds);
+<BR><BR>
+setup_timer_0(RTCC_INTERNAL | RTCC_DIV_2);
+set_rtcc(156);
+<BR><BR>
+while(true)
+        {
+		if (T0IF)
+              {
+               T0IF = 0;
+		    OUTPUT_D(leds=~leds);
+		    Set_RTCC(156);
+              } 		
+       
+        }
+}
+<BR><BR>
+<BR><BR>
+
+
+<DIV ALIGN="right"><HR WIDTH="200">
+<FONT STYLE="color: black; font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-style: italic; font-weight: normal;">
+Created with </FONT><A HREF="http://virdi-software.com" onMouseOver="window.status='Text2Web'; return true" STYLE="background-color: Maroon; color: Yellow; font-family: Arial, Helvetica, sans-serif; font-weight: bold; font-style: italic; text-align: right; text-decoration: none;" TITLE="Text2Web HomePage">
+&nbsp;Text2Web&nbsp;</A></DIV>
+</body>
+</HTML>

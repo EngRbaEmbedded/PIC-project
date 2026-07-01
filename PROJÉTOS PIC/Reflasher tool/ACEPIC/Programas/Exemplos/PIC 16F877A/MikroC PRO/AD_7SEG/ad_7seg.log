@@ -1,0 +1,12 @@
+Line	MessageNo	File Name
+0	1	mikroCPIC1618.exe -MSF -DBG -pP16F877A -DL -O11111114 -fo8 -N"D:\Curso MikroC Novo\ACEPIC PRO\AD_7SEG\ad_7seg.mcppi" -SP"C:\Arquivos de programas\Mikroelektronika\mikroC PRO for PIC\defs\" -SP"C:\Arquivos de programas\Mikroelektronika\mikroC PRO for PIC\Uses\P16\" -SP"D:\Curso MikroC Novo\ACEPIC PRO\AD_7SEG\" "ad_7seg.c" "__Lib_Math.mcl" "__Lib_MathDouble.mcl" "__Lib_System.mcl" "__Lib_Delays.mcl" "__Lib_ADC_A_C.mcl"	 
+diagnostics: 0	125	All files Preprocessed in 15 ms	 
+diagnostics: 0	121	Compilation Started	ad_7seg.c
+diagnostics: 84	122	Compiled Successfully	ad_7seg.c
+diagnostics: 0	126	All files Compiled in 94 ms	 
+hint: 0	1140	Used RAM (bytes): 35 (10%)  Free RAM (bytes): 317 (90%)	Used RAM (bytes): 35 (10%)  Free RAM (bytes): 317 (90%)
+hint: 0	1140	Used ROM (program words): 337 (4%)  Free ROM (program words): 7855 (96%)	Used ROM (program words): 337 (4%)  Free ROM (program words): 7855 (96%)
+diagnostics: 0	124	Project Linked Successfully	ad_7seg.mcppi
+diagnostics: 0	127	Linked in 406 ms	 
+diagnostics: 0	128	Project 'ad_7seg.mcppi' completed: 656 ms	 
+diagnostics: 0	103	Finished successfully: 26 jun 2009, 12:43:16	ad_7seg.mcppi

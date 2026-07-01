@@ -1,0 +1,40 @@
+[PROJECT]
+Target=RELE.HEX
+Development_Mode=2
+Processor=0x452F
+Processor_Text=PIC18F452
+ToolSuite=CCS
+
+[Directories]
+Include=
+Library=
+LinkerScript=
+
+[Target Data]
+FileList=G:\CDS Kits ACEPIC\CD ACEPIC SD\Exemplos\PIC18F452\Rele\RELE.c
+BuildTool=C-COMPILER
+OptionString=+FH
+AdditionalOptionString=
+BuildRequired=1
+
+[RELE.c]
+Type=4
+Path=
+FileList=
+BuildTool=
+OptionString=
+AdditionalOptionString=
+
+[mru-list]
+1=RELE.c
+
+[Windows]
+0=0000 RELE.c 0 0 796 451 3 0
+
+[Opened Files]
+1=RELE.c
+2=..\..\..\..\CD ACEPIC_PRO\Programas\Exemplos\PIC 16F877A\CCS\USART\USART_5.c
+3=
+[Units]
+Count=1
+1=RELE.c (main)

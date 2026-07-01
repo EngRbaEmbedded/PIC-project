@@ -1,0 +1,42 @@
+
+ROM used: 28 (1%)
+          28 (1%) including unused fragments
+
+          0 Average locations per line
+          9 Average locations per statement
+
+RAM used: 7 (3%) at main() level
+          7 (3%) worst case
+
+Stack used: 0 worst case (out of 8 total available)
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   23     3 100  usart.c
+  206     0   0  C:\Arquivos de programas\PICC\devices\16F628A.h
+----- -----
+  229     3 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     24  86   1    47  1.4  main
+
+Program metrics:
+    Functions               1
+    Statements              3
+    Comments                81
+    Volume (V)              47
+    Difficilty (D)          1.4
+    Effort to implement (E) 67
+    Time to implement (T)   0 minutes
+    Est Delivered Bugs (B)  0
+    Cyclomatic Complexity   1
+    Maintainability (MI)    182
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00003     4  0  
+00004-007FF    24  2020  
+
+
+

@@ -1,0 +1,90 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004     @SCRATCH
+005-006 ad
+007     lcd_ini.conta
+007     MAIN.@SCRATCH1
+008-009 @PRINTF_LU_72.P1
+008     lcd_ini.@SCRATCH1
+009     lcd_ini.@SCRATCH2
+00A     @PRINTF_LU_72.@SCRATCH1
+00B     @PRINTF_LU_72.@SCRATCH2
+00C     @PRINTF_LU_72.@SCRATCH3
+00D     @PRINTF_LU_72.@SCRATCH4
+00E     @PRINTF_LU_72.@SCRATCH5
+00F     @PRINTF_LU_72.@SCRATCH6
+010     @PRINTF_LU_72.@SCRATCH7
+011     lcd_escreve.c
+012     lcd_pos_xy.x
+012     @delay_ms1.P1
+013     lcd_pos_xy.y
+014     lcd_pos_xy.endereco
+015     lcd_pos_xy.@SCRATCH1
+016     lcd_envia_byte.endereco
+017     lcd_envia_byte.dado
+018     lcd_envia_byte.@SCRATCH1
+019     lcd_envia_nibble.dado
+F83     PSP_DATA
+FB4.6   C1OUT
+FB4.7   C2OUT
+FBB     CCP_2_HIGH
+FBB     CCP_2
+FBB     CCP_2_LOW
+FBE     CCP_1_LOW
+FBE     CCP_1_HIGH
+FBE     CCP_1
+FE9-FEA @READ_PROGRAM_MEMORY.P1
+FE9-FEA @WRITE_PROGRAM_MEMORY.P2
+FF6-FF8 @READ_PROGRAM_MEMORY.P1
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+0074  @delay_ms1
+0004  INI_LCD
+009A  lcd_envia_nibble
+00D4  lcd_envia_byte
+010C  lcd_ini
+0172  lcd_pos_xy
+0196  lcd_escreve
+0290  MAIN
+0018  @const81
+0036  @const82
+0058  @const83
+01DC  @PRINTF_LU_72
+0290  @cinit
+
+
+User Memory space: 
+
+Project Directory:
+    G:\CDS Kits ACEPIC\CD ACEPIC SD\Exemplos\PIC18F4520\ADC\
+
+Project Files:
+    ADC.c
+    C:\Arquivos de programas\PICC\devices\18F4520.h
+    LCD_4B.c
+
+Units:
+    G:\CDS Kits ACEPIC\CD ACEPIC SD\Exemplos\PIC18F4520\ADC\ADC.c (main)
+
+Compiler Settings:
+    Processor:      PIC18F4520
+    Pointer Size:   16
+    ADC Range:      0-1023
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    Errors:      ADC.err
+    Ext Symbols: ADC.esym
+    INHX32:      ADC.hex
+    Symbols:     ADC.sym
+    List:        ADC.lst
+    Debug/COFF:  ADC.cof
+    Project:     ADC.PJT
+    Call Tree:   ADC.tre
+    Statistics:  ADC.sta

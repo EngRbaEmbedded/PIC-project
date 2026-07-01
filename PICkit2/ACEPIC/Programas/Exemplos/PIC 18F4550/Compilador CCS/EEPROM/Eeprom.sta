@@ -1,0 +1,54 @@
+
+ROM used: 588 (2%)
+          588 (2%) including unused fragments
+
+          1 Average locations per line
+          12 Average locations per statement
+
+RAM used: 6 (0%) at main() level
+          15 (1%) worst case
+
+Stack used: 5 worst case (out of 31 total available)
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   43    14  28  Eeprom.c
+  451     0   0  C:\Arquivos de programas\PICC\devices\18F4550.h
+   88    36  72  LCD8B.c
+----- -----
+  582    50 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     38   3   1             @delay_ms1
+0     16   1   1    59  1.2  lcd_cmd
+0     38   3   2   127  1.8  lcd_envia_byte
+0     32   3   3   173  5.0  lcd_pos_xy
+0     72   6   1   290  4.1  lcd_escreve
+0     78   7   1   325  3.3  lcd_ini
+0    194  16   1   364  3.6  MAIN
+0     16   1   0             @const82
+0     32   3   2             @PSTRINGC_75
+0     16   1   0             @const84
+0     20   2   0             @const86
+0     32   3   3             @PSTRINGCN_75
+
+Program metrics:
+    Functions               6
+    Statements              50
+    Comments                180
+    Volume (V)              2013
+    Difficilty (D)          18.0
+    Effort to implement (E) 36186
+    Time to implement (T)   34 minutes
+    Est Delivered Bugs (B)  0
+    Cyclomatic Complexity   8
+    Maintainability (MI)    146
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-07FFE   584  32180  
+
+
+

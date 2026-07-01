@@ -1,0 +1,124 @@
+CCS PCH C Compiler, Version 4.084, 41302               26-dez-09 11:57
+
+               Filename: D:\CDs Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4520\timer1_ext\Timer1_ext.lst
+
+               ROM used: 124 bytes (0%)
+                         Largest free fragment is 32644
+               RAM used: 7 (0%) at main() level
+                         8 (1%) worst case
+               Stack:    1 locations
+
+*
+0000:  GOTO   002C
+.................... /******************************************************************************* 
+.................... *                     Kit de desenvolvimento ACEPIC PRO V2.0                   * 
+.................... *                      ACEPIC Tecnologia e Treinamento LTDA                    * 
+.................... *                               www.acepic.com.br                              *  
+.................... *                                                                              * 
+.................... *Objetivo: Teste interrupção Timer 1 - clock externo                           * 
+.................... *Obs.:     Ligar a chave 2 do DIP DP2 e chave 6 do DIP DP3                     * 
+.................... *          Pressionando 7 vezes o botão INT_TIMER1, os LEDs mudarão de estado  *  
+.................... ********************************************************************************/ 
+.................... #include<18F4520.h>  
+.................... //////// Standard Header file for the PIC18F4520 device //////////////// 
+.................... #device PIC18F4520 
+.................... #list 
+....................  
+.................... #use delay (clock=8000000)         
+0004:  CLRF   FEA
+0006:  MOVLW  07
+0008:  MOVWF  FE9
+000A:  MOVF   FEF,W
+000C:  BZ    0028
+000E:  MOVLW  02
+0010:  MOVWF  01
+0012:  CLRF   00
+0014:  DECFSZ 00,F
+0016:  BRA    0014
+0018:  DECFSZ 01,F
+001A:  BRA    0012
+001C:  MOVLW  97
+001E:  MOVWF  00
+0020:  DECFSZ 00,F
+0022:  BRA    0020
+0024:  DECFSZ FEF,F
+0026:  BRA    000E
+0028:  GOTO   0074 (RETURN)
+.................... #fuses HS, NOWDT, PUT, BROWNOUT, NOLVP  
+....................  
+.................... #bit TIMER1IF = 0xF9E.0         //Define o bit 0 do resgistrador PIR1 como TIMER1IF 
+....................  
+.................... int leds=0;         //Declara e inicia variável leds 
+....................  
+....................  
+.................... void main () 
+.................... { 
+002C:  CLRF   FF8
+002E:  BCF    FD0.7
+0030:  CLRF   FEA
+0032:  CLRF   FE9
+0034:  MOVF   FC1,W
+0036:  ANDLW  C0
+0038:  IORLW  0F
+003A:  MOVWF  FC1
+003C:  MOVLW  07
+003E:  MOVWF  FB4
+0040:  CLRF   05
+.................... OUTPUT_D(leds);       // Apaga todos os leds da porta D  
+0042:  CLRF   F95
+0044:  MOVFF  05,F8C
+....................  
+.................... /* Configura o Timer 1 para contagem interna e prescaler de 1:8 */ 
+.................... SETUP_TIMER_1(T1_EXTERNAL|T1_DIV_BY_1); 
+0048:  MOVLW  87
+004A:  MOVWF  FCD
+....................  
+.................... /* Inicializa Timer 1 com o valor 3036 */    
+.................... SET_TIMER1(65530); 
+004C:  MOVLW  FF
+004E:  MOVWF  FCF
+0050:  MOVLW  FA
+0052:  MOVWF  FCE
+....................  
+....................  
+....................  
+.................... while(true)                  //Loop principal 
+....................         { 
+....................    if (TIMER1IF)             //Se o bit T0IF for igual a 1 
+0054:  BTFSS  F9E.0
+0056:  BRA    006A
+....................               { 
+....................                TIMER1IF = 0;      //Faz o bit igual a 0 
+0058:  BCF    F9E.0
+....................              SET_TIMER1(65530);   //Retoma o valor inicial do Timer 0 
+005A:  MOVLW  FF
+005C:  MOVWF  FCF
+005E:  MOVLW  FA
+0060:  MOVWF  FCE
+....................               OUTPUT_D(leds=~leds);      //Inverte a situação dos Leds 
+0062:  COMF   05,F
+0064:  CLRF   F95
+0066:  MOVFF  05,F8C
+....................                             
+....................               } 
+....................       delay_ms(300);             
+006A:  MOVLW  02
+006C:  MOVWF  06
+006E:  MOVLW  96
+0070:  MOVWF  07
+0072:  BRA    0004
+0074:  DECFSZ 06,F
+0076:  BRA    006E
+....................         } 
+0078:  BRA    0054
+.................... } 
+007A:  SLEEP 
+
+Configuration Fuses:
+   Word  1: 0200   HS NOIESO NOFCMEN RESERVED
+   Word  2: 1E1E   BROWNOUT NOWDT BORV20 PUT WDT32768
+   Word  3: 8300   PBADEN CCP2C1 NOLPT1OSC MCLR RESERVED
+   Word  4: 0081   STVREN NODEBUG NOLVP NOXINST RESERVED
+   Word  5: C00F   NOPROTECT NOCPD NOCPB
+   Word  6: E00F   NOWRT NOWRTD NOWRTC NOWRTB
+   Word  7: 400F   NOEBTR NOEBTRB

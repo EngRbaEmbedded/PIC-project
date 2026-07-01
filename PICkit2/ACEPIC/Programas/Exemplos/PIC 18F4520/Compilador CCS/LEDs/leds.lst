@@ -1,0 +1,157 @@
+CCS PCH C Compiler, Version 4.068, 27108               25-abr-11 14:08
+
+               Filename: E:\ACEPIC\CDS Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4520\Compilador CCS\LEDs\leds.lst
+
+               ROM used: 180 bytes (1%)
+                         Largest free fragment is 32588
+               RAM used: 7 (0%) at main() level
+                         8 (1%) worst case
+               Stack:    1 locations
+
+*
+0000:  GOTO   002A
+.................... /******************************************************************************* 
+.................... *                     Kit de desenvolvimento ACEPIC PRO V2.0                   * 
+.................... *                      ACEPIC Tecnologia e Treinamento LTDA                    * 
+.................... *                               www.acepic.com.br                              *  
+.................... *                                                                              * 
+.................... *Objetivo: Acionamento dos Led's conectados à porta D                          * 
+.................... *Obs.:     Ligar chave 2 do DIP DP2                                            *  
+.................... ********************************************************************************/ 
+....................  
+.................... #include <18F4520.h> 
+.................... //////// Standard Header file for the PIC18F4520 device //////////////// 
+.................... #device PIC18F4520 
+.................... #list 
+....................  
+.................... #fuses HS,NOWDT,NOPROTECT,NOLVP 
+.................... #use delay(clock=8000000) 
+0004:  CLRF   FEA
+0006:  MOVLW  08
+0008:  MOVWF  FE9
+000A:  MOVF   FEF,W
+000C:  BZ    0028
+000E:  MOVLW  02
+0010:  MOVWF  01
+0012:  CLRF   00
+0014:  DECFSZ 00,F
+0016:  BRA    0014
+0018:  DECFSZ 01,F
+001A:  BRA    0012
+001C:  MOVLW  97
+001E:  MOVWF  00
+0020:  DECFSZ 00,F
+0022:  BRA    0020
+0024:  DECFSZ FEF,F
+0026:  BRA    000E
+0028:  RETLW  00
+....................  
+.................... void main() { 
+002A:  CLRF   FF8
+002C:  BCF    FD0.7
+002E:  CLRF   FEA
+0030:  CLRF   FE9
+0032:  MOVF   FC1,W
+0034:  ANDLW  C0
+0036:  IORLW  0F
+0038:  MOVWF  FC1
+003A:  MOVLW  07
+003C:  MOVWF  FB4
+....................  
+....................   int i, led; 
+....................  
+....................   led = 1; 
+003E:  MOVLW  01
+0040:  MOVWF  07
+....................   set_tris_d(0x00); 
+0042:  MOVLW  00
+0044:  MOVWF  F95
+....................   output_d(0x00); 
+0046:  CLRF   F95
+0048:  CLRF   F8C
+....................  
+....................   while(TRUE) { 
+....................                for (i=0;i<=4;i++) { 
+004A:  CLRF   06
+004C:  MOVF   06,W
+004E:  SUBLW  04
+0050:  BNC   006C
+....................                                    output_d(0x00); 
+0052:  CLRF   F95
+0054:  CLRF   F8C
+....................                                    delay_ms(100); 
+0056:  MOVLW  64
+0058:  MOVWF  08
+005A:  RCALL  0004
+....................                                    output_d(0xFF); 
+005C:  CLRF   F95
+005E:  MOVLW  FF
+0060:  MOVWF  F8C
+....................                                    delay_ms(100); 
+0062:  MOVLW  64
+0064:  MOVWF  08
+0066:  RCALL  0004
+....................                                   } 
+0068:  INCF   06,F
+006A:  BRA    004C
+....................                output_d(0x00); 
+006C:  CLRF   F95
+006E:  CLRF   F8C
+....................                for (i=0;i<=7;i++) { 
+0070:  CLRF   06
+0072:  MOVF   06,W
+0074:  SUBLW  07
+0076:  BNC   008A
+....................                                    delay_ms(100); 
+0078:  MOVLW  64
+007A:  MOVWF  08
+007C:  RCALL  0004
+....................                                    output_d(led); 
+007E:  CLRF   F95
+0080:  MOVFF  07,F8C
+....................                                    rotate_left(&led,1); 
+0084:  RLNCF  07,F
+....................                                   } 
+0086:  INCF   06,F
+0088:  BRA    0072
+....................                rotate_right(&led,1);                    
+008A:  RRNCF  07,F
+....................                for (i=0;i<=7;i++) { 
+008C:  CLRF   06
+008E:  MOVF   06,W
+0090:  SUBLW  07
+0092:  BNC   00A6
+....................                                    delay_ms(100); 
+0094:  MOVLW  64
+0096:  MOVWF  08
+0098:  RCALL  0004
+....................                                    output_d(led); 
+009A:  CLRF   F95
+009C:  MOVFF  07,F8C
+....................                                    rotate_right(&led,1); 
+00A0:  RRNCF  07,F
+....................                                   }  
+00A2:  INCF   06,F
+00A4:  BRA    008E
+....................                led = 1;                    
+00A6:  MOVLW  01
+00A8:  MOVWF  07
+....................                delay_ms(100);                    
+00AA:  MOVLW  64
+00AC:  MOVWF  08
+00AE:  RCALL  0004
+....................                                
+....................               } 
+00B0:  BRA    004A
+....................  
+.................... } 
+00B2:  SLEEP 
+
+Configuration Fuses:
+   Word  1: 0200   HS NOIESO NOFCMEN RESERVED
+   Word  2: 1E1E   BROWNOUT NOWDT BORV20 PUT WDT32768
+   Word  3: 8300   PBADEN CCP2C1 NOLPT1OSC MCLR RESERVED
+   Word  4: 0081   STVREN NODEBUG NOLVP NOXINST RESERVED
+   Word  5: C00F   NOPROTECT NOCPD NOCPB
+   Word  6: E00F   NOWRT NOWRTD NOWRTC NOWRTB
+   Word  7: 400F   NOEBTR NOEBTRB

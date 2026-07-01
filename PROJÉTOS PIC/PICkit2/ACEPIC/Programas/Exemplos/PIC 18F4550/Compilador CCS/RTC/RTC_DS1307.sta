@@ -1,0 +1,60 @@
+
+ROM used: 1866 (6%)
+          1866 (6%) including unused fragments
+
+          2 Average locations per line
+          13 Average locations per statement
+
+RAM used: 12 (1%) at main() level
+          24 (1%) worst case
+
+Stack used: 5 worst case (out of 31 total available)
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   91    43  29  RTC_DS1307.c
+  451     0   0  C:\Arquivos de programas\PICC\devices\18F4550.h
+  149    69  47  ds1307.c
+   88    36  24  LCD8B.c
+----- -----
+  779   148 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     38   1   1             @delay_ms1
+0     78   2   3             @I2C_READ_1
+0     80   2   1             @I2C_WRITE_1
+0    220   6   2   437  2.4  ds1307_init
+0    178   5   8   531  2.7  ds1307_set_date_time
+ Inline        5   410  3.1  ds1307_get_date
+ Inline        4   315  3.0  ds1307_get_time
+0     36   1   3   240  6.0  bin2bcd
+0     38   1   3   160  3.9  bcd2bin
+0     16   0   1    59  1.2  lcd_cmd
+0     38   1   2   127  1.8  lcd_envia_byte
+0     32   1   3   173  5.0  lcd_pos_xy
+0     72   2   1   290  4.1  lcd_escreve
+0     78   2   1   325  3.3  lcd_ini
+0    718  19   8  1942  5.1  MAIN
+0     40   1   3             @DIV88
+0    200   5   6             @PRINTF_D_105
+
+Program metrics:
+    Functions               12
+    Statements              148
+    Comments                262
+    Volume (V)              7796
+    Difficilty (D)          42.3
+    Effort to implement (E) 330149
+    Time to implement (T)   5 hours, 6 minutes
+    Est Delivered Bugs (B)  2
+    Cyclomatic Complexity   16
+    Maintainability (MI)    137
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-07FFE  1862  30902  
+
+
+

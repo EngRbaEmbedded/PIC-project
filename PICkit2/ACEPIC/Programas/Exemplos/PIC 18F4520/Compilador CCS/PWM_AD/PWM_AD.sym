@@ -1,0 +1,95 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004     @SCRATCH
+005-006 ad
+007     ciclo
+008-009 @PRINTF_LU_66.P1
+008     lcd_ini.conta
+008     MAIN.@SCRATCH1
+009     MAIN.@SCRATCH2
+00A-00B @MUL1616.P1
+00A     MAIN.@SCRATCH3
+00A     @PRINTF_LU_66.@SCRATCH1
+00B-00C @DIV1616.P1
+00B     @PRINTF_LU_66.@SCRATCH2
+00C-00D @MUL1616.P1
+00C     @PRINTF_LU_66.@SCRATCH3
+00D-00E @DIV1616.P1
+00D     @PRINTF_LU_66.@SCRATCH4
+00E     @MUL1616.@SCRATCH1
+00E     @PRINTF_LU_66.@SCRATCH5
+00F     @DIV1616.@SCRATCH1
+00F     @PRINTF_LU_66.@SCRATCH6
+010     @PRINTF_LU_66.@SCRATCH7
+011     lcd_escreve.c
+012     @delay_ms1.P1
+012     lcd_pos_xy.x
+013     lcd_pos_xy.y
+014     lcd_pos_xy.endereco
+015     lcd_envia_byte.nivel
+016     lcd_envia_byte.dado
+017     lcd_cmd.cmd
+F83     PSP_DATA
+FB4.6   C1OUT
+FB4.7   C2OUT
+FBB     CCP_2_LOW
+FBB     CCP_2_HIGH
+FBB     CCP_2
+FBE     CCP_1_HIGH
+FBE     CCP_1_LOW
+FBE     CCP_1
+FE9-FEA @READ_PROGRAM_MEMORY.P1
+FE9-FEA @WRITE_PROGRAM_MEMORY.P2
+FF6-FF8 @READ_PROGRAM_MEMORY.P1
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+0034  @delay_ms1
+005A  lcd_cmd
+00B8  lcd_envia_byte
+00DE  lcd_pos_xy
+00FE  lcd_escreve
+006A  lcd_ini
+025E  MAIN
+0004  @const74
+0146  @MUL1616
+0166  @DIV1616
+001E  @const81
+01AA  @PRINTF_LU_66
+025E  @cinit
+
+
+User Memory space: 
+
+Project Directory:
+    D:\CDs Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4520\PWM_AD\
+
+Project Files:
+    PWM_AD.c
+    C:\Arquivos de programas\PICC\devices\18F4520.h
+    LCD8B.c
+
+Units:
+    D:\CDs Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4520\PWM_AD\PWM_AD.c (main)
+
+Compiler Settings:
+    Processor:      PIC18F4520
+    Pointer Size:   16
+    ADC Range:      0-1023
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    Errors:      PWM_AD.err
+    Ext Symbols: PWM_AD.esym
+    INHX32:      PWM_AD.hex
+    Symbols:     PWM_AD.sym
+    List:        PWM_AD.lst
+    Debug/COFF:  PWM_AD.cof
+    Project:     PWM_AD.PJT
+    Call Tree:   PWM_AD.tre
+    Statistics:  PWM_AD.sta

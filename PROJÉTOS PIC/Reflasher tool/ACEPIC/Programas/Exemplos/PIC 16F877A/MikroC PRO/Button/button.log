@@ -1,0 +1,12 @@
+Line	MessageNo	File Name
+0	1	mikroCPIC1618.exe -MSF -DBG -pP16F877A -DL -O11111114 -fo8 -N"E:\Curso MikroC Novo\ACEPIC PRO\Button\button.mcppi" -SP"C:\Arquivos de programas\Mikroelektronika\mikroC PRO for PIC\defs\" -SP"C:\Arquivos de programas\Mikroelektronika\mikroC PRO for PIC\Uses\P16\" -SP"E:\Curso MikroC Novo\ACEPIC PRO\Button\" "button.c" "__Lib_Math.mcl" "__Lib_MathDouble.mcl" "__Lib_System.mcl" "__Lib_Delays.mcl" "__Lib_Button.mcl"	 
+diagnostics: 0	125	All files Preprocessed in 31 ms	 
+diagnostics: 0	121	Compilation Started	button.c
+diagnostics: 12	122	Compiled Successfully	button.c
+diagnostics: 0	126	All files Compiled in 344 ms	 
+hint: 0	1140	Used RAM (bytes): 9 (3%)  Free RAM (bytes): 343 (97%)	Used RAM (bytes): 9 (3%)  Free RAM (bytes): 343 (97%)
+hint: 0	1140	Used ROM (program words): 106 (1%)  Free ROM (program words): 8086 (99%)	Used ROM (program words): 106 (1%)  Free ROM (program words): 8086 (99%)
+diagnostics: 0	124	Project Linked Successfully	button.mcppi
+diagnostics: 0	127	Linked in 515 ms	 
+diagnostics: 0	128	Project 'button.mcppi' completed: 1000 ms	 
+diagnostics: 0	103	Finished successfully: 25 jun 2009, 21:04:23	button.mcppi

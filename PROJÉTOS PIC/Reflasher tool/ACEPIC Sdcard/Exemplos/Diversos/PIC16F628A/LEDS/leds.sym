@@ -1,0 +1,51 @@
+004-005 @READ_PROGRAM_MEMORY8.P1
+015     CCP_1
+015     CCP_1_HIGH
+015     CCP_1_LOW
+01F.6   C1OUT
+01F.7   C2OUT
+021     main.@SCRATCH1
+022     @delay_ms1.P1
+077     @SCRATCH
+078     @SCRATCH
+078     _RETURN_
+079     @SCRATCH
+07A     @SCRATCH
+07B     @SCRATCH
+10D-10E @READ_PROGRAM_MEMORY8.P1
+
+ROM Allocation:
+0004  @delay_ms1
+0018  main
+0018  @cinit
+
+
+User Memory space: 
+
+Project Directory:
+    D:\CDS Kits ACEPIC\CD ACEPIC 18_28\PIC 16F628A\LEDS\
+
+Project Files:
+    leds.c
+    C:\Arquivos de programas\PICC\devices\16F628A.h
+
+Units:
+    D:\CDS Kits ACEPIC\CD ACEPIC 18_28\PIC 16F628A\LEDS\leds.c (main)
+
+Compiler Settings:
+    Processor:      PIC16F628A
+    Pointer Size:   16
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    Errors:      leds.err
+    Ext Symbols: leds.esym
+    INHX8:       leds.hex
+    Symbols:     leds.sym
+    List:        leds.lst
+    Debug/COFF:  leds.cof
+    Project:     leds.PJT
+    Call Tree:   leds.tre
+    Statistics:  leds.sta

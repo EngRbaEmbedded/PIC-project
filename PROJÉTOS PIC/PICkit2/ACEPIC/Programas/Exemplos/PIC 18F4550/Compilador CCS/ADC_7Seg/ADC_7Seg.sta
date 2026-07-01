@@ -1,0 +1,48 @@
+
+ROM used: 748 (2%)
+          748 (2%) including unused fragments
+
+          1 Average locations per line
+          21 Average locations per statement
+
+RAM used: 45 (2%) at main() level
+          51 (2%) worst case
+
+Stack used: 3 worst case (out of 31 total available)
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   88    35 100  ADC_7Seg.c
+  451     0   0  C:\Arquivos de programas\PICC\devices\18F4550.h
+----- -----
+  539    35 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     40   3   1             @delay_ms1
+0    162  11   1   508  5.7  trata_t0
+0     34   2   0             @goto10048
+0    300  20   2   483  3.8  MAIN
+0     66   4   5             @DIV1616
+
+Program metrics:
+    Functions               2
+    Statements              35
+    Comments                153
+    Volume (V)              1174
+    Difficilty (D)          9.1
+    Effort to implement (E) 10741
+    Time to implement (T)   10 minutes
+    Est Delivered Bugs (B)  0
+    Cyclomatic Complexity   5
+    Maintainability (MI)    133
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-00006     0  4  
+00008-00094   142  0  
+00096-07FFE   602  32016  
+
+
+

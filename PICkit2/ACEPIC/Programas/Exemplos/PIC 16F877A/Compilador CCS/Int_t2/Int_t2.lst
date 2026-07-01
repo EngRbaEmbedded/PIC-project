@@ -1,0 +1,166 @@
+CCS PCM C Compiler, Version 4.084, 41302               26-dez-09 11:31
+
+               Filename: D:\CDs Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 16F877A\Int_t2\Int_t2.lst
+
+               ROM used: 102 words (1%)
+                         Largest free fragment is 2048
+               RAM used: 16 (4%) at main() level
+                         16 (4%) worst case
+               Stack:    1 worst case (0 in main + 1 for interrupts)
+
+*
+0000:  MOVLW  00
+0001:  MOVWF  0A
+0002:  GOTO   047
+0003:  NOP
+0004:  MOVWF  7F
+0005:  SWAPF  03,W
+0006:  CLRF   03
+0007:  MOVWF  21
+0008:  MOVF   0A,W
+0009:  MOVWF  20
+000A:  CLRF   0A
+000B:  MOVF   04,W
+000C:  MOVWF  22
+000D:  MOVF   77,W
+000E:  MOVWF  23
+000F:  MOVF   78,W
+0010:  MOVWF  24
+0011:  MOVF   79,W
+0012:  MOVWF  25
+0013:  MOVF   7A,W
+0014:  MOVWF  26
+0015:  MOVF   7B,W
+0016:  MOVWF  27
+0017:  BCF    03.7
+0018:  BCF    03.5
+0019:  MOVLW  8C
+001A:  MOVWF  04
+001B:  BTFSS  00.1
+001C:  GOTO   01F
+001D:  BTFSC  0C.1
+001E:  GOTO   032
+001F:  MOVF   22,W
+0020:  MOVWF  04
+0021:  MOVF   23,W
+0022:  MOVWF  77
+0023:  MOVF   24,W
+0024:  MOVWF  78
+0025:  MOVF   25,W
+0026:  MOVWF  79
+0027:  MOVF   26,W
+0028:  MOVWF  7A
+0029:  MOVF   27,W
+002A:  MOVWF  7B
+002B:  MOVF   20,W
+002C:  MOVWF  0A
+002D:  SWAPF  21,W
+002E:  MOVWF  03
+002F:  SWAPF  7F,F
+0030:  SWAPF  7F,W
+0031:  RETFIE
+0032:  BCF    0A.3
+0033:  BCF    0A.4
+0034:  GOTO   035
+.................... /******************************************************************************* 
+.................... *                     Kit de desenvolvimento ACEPIC PRO V2.0                   * 
+.................... *                      ACEPIC Tecnologia e Treinamento LTDA                    * 
+.................... *                               www.acepic.com.br                              *  
+.................... *                                                                              * 
+.................... *Objetivo: Teste interrupção Timer 2                                           * 
+.................... *Obs.:     Ligar a chave 2 do DIP DP2                                          * 
+.................... ********************************************************************************/ 
+.................... #include<16F877A.h>  
+.................... //////// Standard Header file for the PIC16F877A device //////////////// 
+.................... #device PIC16F877A 
+.................... #list 
+....................  
+.................... #use delay (clock=8000000)         
+.................... #fuses HS, NOWDT, PUT, BROWNOUT, NOLVP  
+....................  
+.................... int conta, leds; 
+....................  
+.................... #INT_TIMER2 
+.................... void trata_t2() 
+.................... { 
+.................... conta++; 
+0035:  INCF   28,F
+.................... if (conta>=40) 
+0036:  MOVF   28,W
+0037:  SUBLW  27
+0038:  BTFSC  03.0
+0039:  GOTO   041
+....................    { 
+....................     leds = ~leds; 
+003A:  COMF   29,F
+....................     OUTPUT_D(leds); 
+003B:  BSF    03.5
+003C:  CLRF   08
+003D:  BCF    03.5
+003E:  MOVF   29,W
+003F:  MOVWF  08
+....................     conta = 0; 
+0040:  CLRF   28
+....................    } 
+.................... SET_TIMER2(55);  
+0041:  MOVLW  37
+0042:  MOVWF  11
+.................... } 
+....................  
+0043:  BCF    0C.1
+0044:  BCF    0A.3
+0045:  BCF    0A.4
+0046:  GOTO   01F
+.................... void main() 
+.................... { 
+0047:  CLRF   04
+0048:  BCF    03.7
+0049:  MOVLW  1F
+004A:  ANDWF  03,F
+004B:  BSF    03.5
+004C:  BSF    1F.0
+004D:  BSF    1F.1
+004E:  BSF    1F.2
+004F:  BCF    1F.3
+0050:  MOVLW  07
+0051:  MOVWF  1C
+.................... conta=0; 
+0052:  BCF    03.5
+0053:  CLRF   28
+.................... leds = 0; 
+0054:  CLRF   29
+....................  
+.................... ENABLE_INTERRUPTS(GLOBAL); 
+0055:  MOVLW  C0
+0056:  IORWF  0B,F
+.................... ENABLE_INTERRUPTS(INT_TIMER2); 
+0057:  BSF    03.5
+0058:  BSF    0C.1
+.................... /* Configura o Timer 2 com prescaler e postcaler de 1:16 e registrador PR2 com 255 */ 
+.................... SETUP_TIMER_2(T2_DIV_BY_16,255,16); 
+0059:  MOVLW  78
+005A:  MOVWF  78
+005B:  IORLW  06
+005C:  BCF    03.5
+005D:  MOVWF  12
+005E:  MOVLW  FF
+005F:  BSF    03.5
+0060:  MOVWF  12
+....................  
+.................... /* Inicializa Timer 2 com o valor 55 */    
+.................... SET_TIMER2(55); 
+0061:  MOVLW  37
+0062:  BCF    03.5
+0063:  MOVWF  11
+....................  
+....................  
+....................  
+.................... while(true) 
+....................      { 
+....................      } 
+0064:  GOTO   064
+.................... }  
+0065:  SLEEP
+
+Configuration Fuses:
+   Word  1: 3F72   HS NOWDT PUT NODEBUG NOPROTECT BROWNOUT NOLVP NOCPD NOWRT

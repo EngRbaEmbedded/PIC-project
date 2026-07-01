@@ -1,0 +1,52 @@
+
+ROM used: 760 (2%)
+          760 (2%) including unused fragments
+
+          1 Average locations per line
+          9 Average locations per statement
+
+RAM used: 8 (1%) at main() level
+          26 (2%) worst case
+
+Stack used: 5 worst case (out of 31 total available)
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   40    17  19  RELE.c
+  436     0   0  C:\Arquivos de programas\PICC\devices\18F4520.h
+  156    72  81  LCD_4B.c
+----- -----
+  632    89 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     38   2   1             @delay_ms1
+0     20   1   0   743  4.8  @const57
+0     58   4   1   260  1.9  lcd_envia_nibble
+0     56   4   3   176  2.7  lcd_envia_byte
+0    102   7   3   433  4.3  lcd_ini
+0     36   2   4   186  5.5  lcd_pos_xy
+0     70   5   1   290  4.1  lcd_escreve
+0    172  11   1   351  4.1  MAIN
+0     24   2   0             @const81
+0    180  12   9             @PRINTF_LU_72
+
+Program metrics:
+    Functions               7
+    Statements              89
+    Comments                150
+    Volume (V)              3667
+    Difficilty (D)          26.9
+    Effort to implement (E) 98585
+    Time to implement (T)   1 hours, 31 minutes
+    Est Delivered Bugs (B)  1
+    Cyclomatic Complexity   13
+    Maintainability (MI)    136
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-07FFE   756  32008  
+
+
+

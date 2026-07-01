@@ -1,0 +1,33 @@
+[DeviceName]
+Value=P18F4520
+[DeviceClock]
+Value=8
+[MainUnit]
+Value=ADC_7Seg.c
+[DeviceFlags]
+Count=4
+Value0=_OSC_HS_1H = $00F2
+Value1=_WDT_OFF_2H = $00FE
+Value2=_LVP_OFF_4L = $00FB
+Value3=_XINST_OFF_4L = $00BF
+[BuildType]
+bType=0
+[ProjectFiles]
+Count=1
+Value0=ADC_7Seg.c
+[HeaderFiles]
+Count=0
+[ObjLibFiles]
+Count=0
+[PLDFiles]
+Count=0
+[EEPROMinfo]
+isused=0
+[SearchPath]
+Count=4
+Value0=C:\Arquivos de programas\Mikroelektronika\mikroC\Defs\
+Value1=C:\Arquivos de programas\Mikroelektronika\mikroC\Uses\p18\
+Value2=D:\ACEPIC PRO\Projetos\PIC 18F4520\ADC + 7Seg\
+Value3=D:\Microcontroladores PIC\Exemplos Diversos\ADC + 7Seg\
+[IncludePath]
+Count=0

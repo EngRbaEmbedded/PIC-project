@@ -1,0 +1,74 @@
+
+ROM used: 3933 (48%)
+          3945 (48%) including unused fragments
+
+          1 Average locations per line
+          8 Average locations per statement
+
+RAM used: 43 (12%) at main() level
+          100 (27%) worst case
+
+Stack used: 5 worst case (out of 8 total available)
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   85    34   7  GLCD_teste.c
+  310     0   0  C:\Arquivos de programas\PICC\devices\16F877A.h
+  351    74  14  HDM64GS12.c
+  556   167  33  graphics.c
+ 2104   238  46  C:\Arquivos de programas\PICC\drivers\math.h
+----- -----
+ 3406   513 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     22   1   1             @delay_ms1
+0    141   4   1   555  3.4  glcd_init
+0    118   3   9   764  7.1  glcd_pixel
+ Inline        4   498  4.8  glcd_fillScreen
+0     37   1   2   317  4.7  @MUL88
+0     42   1   2   257  2.8  glcd_writeByte
+0     46   1   2   318  2.8  glcd_readByte
+0    262   7   0   318  2.8  @const79
+0    224   6   0             @const82
+0    182   5  17  1475  8.8  glcd_line
+0     96   2   6  1036  5.8  glcd_rect
+0    248   6  12  1822  8.6  glcd_circle
+0    214   5  23  1558 10.9  glcd_text57
+0     63   2  10  1124 10.7  @FLT
+0     31   1   4             @SFTOI
+0     29   1   2             @ITOF
+1    202   5  14             @DIVFF
+1    353   9  16             @ADDFF
+0    117   3  13             @MULFF
+1    439  11  44  1126 10.4  cos
+1     35   1   8    44  1.9  sin
+0     81   2  18   278  3.0  displayVoltage
+0     13   0   1             @SPRINTF
+ Inline        5             @FTOSD
+0     66   2  13             @DIV3232
+1    247   6  13             @PRINTF_L32D_295FPFPF
+1    621  16  35  2311 10.5  MAIN
+
+Program metrics:
+    Functions               16
+    Statements              513
+    Comments                779
+    Volume (V)              21695
+    Difficilty (D)          98.2
+    Effort to implement (E) 2130689
+    Time to implement (T)   32 hours, 53 minutes
+    Est Delivered Bugs (B)  6
+    Cyclomatic Complexity   52
+    Maintainability (MI)    27
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00003     4  0  
+00004-007FF  2032  12  
+00800-00FFF  1897  151  
+01000-017FF     0  2048  
+01800-01FFF     0  2048  
+
+
+

@@ -1,0 +1,6 @@
+interrupt
+main
+	Div_16x16_U
+	GlobalIniADC_7Seg
+	Adc_Read
+		Delay_22us

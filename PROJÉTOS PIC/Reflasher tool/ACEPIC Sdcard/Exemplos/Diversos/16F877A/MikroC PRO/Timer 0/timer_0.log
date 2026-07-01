@@ -1,0 +1,13 @@
+Line	MessageNo	File Name
+0	1	mikroCPIC1618.exe -MSF -DBG -pP16F877A -DL -O11111114 -fo8 -N"D:\Curso MikroC Novo\ACEPIC PRO\Timer 0\timer_0.mcppi" -SP"C:\Arquivos de programas\Mikroelektronika\mikroC PRO for PIC\defs\" -SP"C:\Arquivos de programas\Mikroelektronika\mikroC PRO for PIC\Uses\P16\" -SP"D:\Curso MikroC Novo\ACEPIC PRO\Timer 0\" -SP"G:\Curso MikroC Novo\ACEPIC PRO\Timer 0\" "timer_0.c" "__Lib_Math.mcl" "__Lib_MathDouble.mcl" "__Lib_System.mcl" "__Lib_Delays.mcl"	 
+warning: 0	1501	Specified search path does not exist: 'G:\Curso MikroC Novo\ACEPIC PRO\Timer 0'	 
+diagnostics: 0	125	All files Preprocessed in 16 ms	 
+diagnostics: 0	121	Compilation Started	timer_0.c
+diagnostics: 27	122	Compiled Successfully	timer_0.c
+diagnostics: 0	126	All files Compiled in 78 ms	 
+hint: 0	1140	Used RAM (bytes): 3 (1%)  Free RAM (bytes): 349 (99%)	Used RAM (bytes): 3 (1%)  Free RAM (bytes): 349 (99%)
+hint: 0	1140	Used ROM (program words): 19 (1%)  Free ROM (program words): 8173 (99%)	Used ROM (program words): 19 (1%)  Free ROM (program words): 8173 (99%)
+diagnostics: 0	124	Project Linked Successfully	timer_0.mcppi
+diagnostics: 0	127	Linked in 187 ms	 
+diagnostics: 0	128	Project 'timer_0.mcppi' completed: 422 ms	 
+diagnostics: 0	103	Finished successfully: 24 jun 2009, 10:59:23	timer_0.mcppi

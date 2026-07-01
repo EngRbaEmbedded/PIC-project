@@ -1,0 +1,12 @@
+Line	MessageNo	File Name
+0	1	mikroCPIC1618.exe -MSF -DBG -pP16F877A -DL -O11111114 -fo8 -N"E:\Curso MikroC Novo\ACEPIC PRO\I2C\i2c.mcppi" -SP"C:\Arquivos de programas\Mikroelektronika\mikroC PRO for PIC\defs\" -SP"C:\Arquivos de programas\Mikroelektronika\mikroC PRO for PIC\Uses\P16\" -SP"E:\Curso MikroC Novo\ACEPIC PRO\I2C\" "i2c.c" "__Lib_Math.mcl" "__Lib_MathDouble.mcl" "__Lib_System.mcl" "__Lib_Delays.mcl" "__Lib_I2C_c34.mcl"	 
+diagnostics: 0	125	All files Preprocessed in 16 ms	 
+diagnostics: 0	121	Compilation Started	i2c.c
+diagnostics: 25	122	Compiled Successfully	i2c.c
+diagnostics: 0	126	All files Compiled in 16 ms	 
+hint: 0	1140	Used RAM (bytes): 7 (2%)  Free RAM (bytes): 345 (98%)	Used RAM (bytes): 7 (2%)  Free RAM (bytes): 345 (98%)
+hint: 0	1140	Used ROM (program words): 190 (2%)  Free ROM (program words): 8002 (98%)	Used ROM (program words): 190 (2%)  Free ROM (program words): 8002 (98%)
+diagnostics: 0	124	Project Linked Successfully	i2c.mcppi
+diagnostics: 0	127	Linked in 93 ms	 
+diagnostics: 0	128	Project 'i2c.mcppi' completed: 187 ms	 
+diagnostics: 0	103	Finished successfully: 27 jun 2009, 12:39:37	i2c.mcppi

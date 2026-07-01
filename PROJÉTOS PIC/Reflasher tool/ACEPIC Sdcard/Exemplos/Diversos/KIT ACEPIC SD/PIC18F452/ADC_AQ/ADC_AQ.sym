@@ -1,0 +1,90 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004     @SCRATCH
+005-006 ad0
+007-008 ad1
+009-00A ad3
+00B     lcd_ini.conta
+00B     MAIN.@SCRATCH1
+00C     lcd_ini.@SCRATCH1
+00C     MAIN.@SCRATCH2
+00D-00E @PRINTF_LU_70.P1
+00D     lcd_ini.@SCRATCH2
+00F     @PRINTF_LU_70.@SCRATCH1
+010     @PRINTF_LU_70.@SCRATCH2
+011     @PRINTF_LU_70.@SCRATCH3
+012     @PRINTF_LU_70.@SCRATCH4
+013     @PRINTF_LU_70.@SCRATCH5
+014     @PRINTF_LU_70.@SCRATCH6
+015     @PRINTF_LU_70.@SCRATCH7
+016     lcd_escreve.c
+017     @delay_ms1.P1
+017     lcd_pos_xy.x
+018     lcd_pos_xy.y
+019     lcd_pos_xy.endereco
+01A     lcd_pos_xy.@SCRATCH1
+01B     lcd_envia_byte.endereco
+01C     lcd_envia_byte.dado
+01D     lcd_envia_byte.@SCRATCH1
+01E     lcd_envia_nibble.dado
+F83     PSP_DATA
+FBB     CCP_2_LOW
+FBB     CCP_2
+FBB     CCP_2_HIGH
+FBE     CCP_1_HIGH
+FBE     CCP_1_LOW
+FBE     CCP_1
+FE9-FEA @WRITE_PROGRAM_MEMORY.P1
+FE9-FEA @READ_PROGRAM_MEMORY.P2
+FF6-FF8 @READ_PROGRAM_MEMORY.P1
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+0052  @delay_ms1
+0004  INI_LCD
+0078  lcd_envia_nibble
+00B2  lcd_envia_byte
+00EA  lcd_ini
+0150  lcd_pos_xy
+0174  lcd_escreve
+026C  MAIN
+0018  @const81
+01BA  @PRINTF_LU_70
+0030  @const84
+026C  @cinit
+
+
+User Memory space: 
+
+Project Directory:
+    G:\CDS Kits ACEPIC\CD ACEPIC SD\Exemplos\PIC18F452\ADC_AQ\
+
+Project Files:
+    ADC_AQ.c
+    C:\Arquivos de programas\PICC\devices\18F452.h
+    LCD_4B.c
+
+Units:
+    G:\CDS Kits ACEPIC\CD ACEPIC SD\Exemplos\PIC18F452\ADC_AQ\ADC_AQ.c (main)
+
+Compiler Settings:
+    Processor:      PIC18F452
+    Pointer Size:   16
+    ADC Range:      0-1023
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    Errors:      ADC_AQ.err
+    Ext Symbols: ADC_AQ.esym
+    INHX32:      ADC_AQ.hex
+    Symbols:     ADC_AQ.sym
+    List:        ADC_AQ.lst
+    Debug/COFF:  ADC_AQ.cof
+    Project:     ADC_AQ.PJT
+    Call Tree:   ADC_AQ.tre
+    Statistics:  ADC_AQ.sta

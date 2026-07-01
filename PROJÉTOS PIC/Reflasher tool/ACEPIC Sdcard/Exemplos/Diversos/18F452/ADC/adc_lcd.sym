@@ -1,0 +1,81 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004     @SCRATCH
+006-007 MAIN.adc1
+008-009 MAIN.adc2
+00A     lcd_ini.conta
+00A     MAIN.@SCRATCH1
+00B-00C @PRINTF_LU_55.P1
+00D     @PRINTF_LU_55.@SCRATCH1
+00E     @PRINTF_LU_55.@SCRATCH2
+00F     @PRINTF_LU_55.@SCRATCH3
+010     @PRINTF_LU_55.@SCRATCH4
+011     @PRINTF_LU_55.@SCRATCH5
+012     @PRINTF_LU_55.@SCRATCH6
+013     @PRINTF_LU_55.@SCRATCH7
+014     lcd_escreve.c
+015     @delay_ms1.P1
+015     lcd_pos_xy.x
+016     lcd_pos_xy.y
+017     lcd_pos_xy.endereco
+018     lcd_envia_byte.endereco
+019     lcd_envia_byte.dado
+01A     lcd_cmd.cmd
+F83     PSP_DATA
+FBB     CCP_2_LOW
+FBB-FBC CCP_2
+FBC     CCP_2_HIGH
+FBE     CCP_1_LOW
+FBE-FBF CCP_1
+FBF     CCP_1_HIGH
+FE9-FEA @READ_PROGRAM_MEMORY.P1
+FE9-FEA @WRITE_PROGRAM_MEMORY.P2
+FF6-FF8 @READ_PROGRAM_MEMORY.P1
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+0060  @delay_ms1
+0086  lcd_cmd
+00E4  lcd_envia_byte
+010A  lcd_pos_xy
+012A  lcd_escreve
+0096  lcd_ini
+0224  MAIN
+0004  @const63
+0026  @const65
+0172  @PRINTF_LU_55
+0042  @const68
+0224  @cinit
+
+Project Directory:
+    F:\ACE PIC 40\CD KIT\Exemplos\18F452\ADC\
+
+Project Files:
+    adc_lcd.c
+    C:\Arquivos de programas\PICC\devices\18F452.h
+    LCD_8B.c
+
+Units:
+    F:\ACE PIC 40\CD KIT\Exemplos\18F452\ADC\adc_lcd.c (main)
+
+Compiler Settings:
+    Processor:      PIC18F452
+    Pointer Size:   16
+    ADC Range:      0-1023
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    Errors:      adc_lcd.err
+    Ext Symbols: adc_lcd.esym
+    INHX32:      adc_lcd.hex
+    Symbols:     adc_lcd.sym
+    List:        adc_lcd.lst
+    Debug/COFF:  adc_lcd.cof
+    Project:     adc_lcd.PJT
+    Call Tree:   adc_lcd.tre
+    Statistics:  adc_lcd.sta

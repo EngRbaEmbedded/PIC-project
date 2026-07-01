@@ -1,0 +1,12 @@
+Line	MessageNo	File Name
+0	1	mikroCPIC1618.exe -MSF -DBG -pP16F877A -DL -O11111114 -fo8 -N"E:\Curso MikroC Novo\ACEPIC PRO\PWM1\pwm1.mcppi" -SP"C:\Arquivos de programas\Mikroelektronika\mikroC PRO for PIC\defs\" -SP"C:\Arquivos de programas\Mikroelektronika\mikroC PRO for PIC\Uses\P16\" -SP"E:\Curso MikroC Novo\ACEPIC PRO\PWM1\" "pwm1.c" "__Lib_Math.mcl" "__Lib_MathDouble.mcl" "__Lib_System.mcl" "__Lib_Delays.mcl" "__Lib_PWM_c21.mcl"	 
+diagnostics: 0	125	All files Preprocessed in 16 ms	 
+diagnostics: 0	121	Compilation Started	pwm1.c
+diagnostics: 17	122	Compiled Successfully	pwm1.c
+diagnostics: 0	126	All files Compiled in 15 ms	 
+hint: 0	1140	Used RAM (bytes): 9 (3%)  Free RAM (bytes): 343 (97%)	Used RAM (bytes): 9 (3%)  Free RAM (bytes): 343 (97%)
+hint: 0	1140	Used ROM (program words): 156 (2%)  Free ROM (program words): 8036 (98%)	Used ROM (program words): 156 (2%)  Free ROM (program words): 8036 (98%)
+diagnostics: 0	124	Project Linked Successfully	pwm1.mcppi
+diagnostics: 0	127	Linked in 125 ms	 
+diagnostics: 0	128	Project 'pwm1.mcppi' completed: 203 ms	 
+diagnostics: 0	103	Finished successfully: 27 jun 2009, 12:54:53	pwm1.mcppi

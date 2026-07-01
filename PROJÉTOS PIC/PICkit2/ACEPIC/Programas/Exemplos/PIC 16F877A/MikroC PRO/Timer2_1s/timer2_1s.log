@@ -1,0 +1,12 @@
+Line	MessageNo	File Name
+0	1	mikroCPIC1618.exe -MSF -DBG -pP16F877A -DL -O11111114 -fo8 -N"D:\Curso MikroC Novo\ACEPIC PRO\Timer2_1s\timer2_1s.mcppi" -SP"C:\Arquivos de programas\Mikroelektronika\mikroC PRO for PIC\defs\" -SP"C:\Arquivos de programas\Mikroelektronika\mikroC PRO for PIC\Uses\P16\" -SP"D:\Curso MikroC Novo\ACEPIC PRO\Timer2_1s\" "timer2_1s.c" "__Lib_Math.mcl" "__Lib_MathDouble.mcl" "__Lib_System.mcl" "__Lib_Delays.mcl"	 
+diagnostics: 0	125	All files Preprocessed in 16 ms	 
+diagnostics: 0	121	Compilation Started	timer2_1s.c
+diagnostics: 32	122	Compiled Successfully	timer2_1s.c
+diagnostics: 0	126	All files Compiled in 46 ms	 
+hint: 0	1140	Used RAM (bytes): 4 (1%)  Free RAM (bytes): 348 (99%)	Used RAM (bytes): 4 (1%)  Free RAM (bytes): 348 (99%)
+hint: 0	1140	Used ROM (program words): 54 (1%)  Free ROM (program words): 8138 (99%)	Used ROM (program words): 54 (1%)  Free ROM (program words): 8138 (99%)
+diagnostics: 0	124	Project Linked Successfully	timer2_1s.mcppi
+diagnostics: 0	127	Linked in 204 ms	 
+diagnostics: 0	128	Project 'timer2_1s.mcppi' completed: 407 ms	 
+diagnostics: 0	103	Finished successfully: 24 jun 2009, 09:16:42	timer2_1s.mcppi

@@ -1,0 +1,144 @@
+CCS PCM C Compiler, Version 4.084, 41302               26-dez-09 11:40
+
+               Filename: D:\CDs Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 16F877A\Timer0_ext\Timer0_ext.lst
+
+               ROM used: 81 words (1%)
+                         Largest free fragment is 2048
+               RAM used: 8 (2%) at main() level
+                         9 (2%) worst case
+               Stack:    1 locations
+
+*
+0000:  MOVLW  00
+0001:  MOVWF  0A
+0002:  GOTO   018
+0003:  NOP
+.................... /******************************************************************************* 
+.................... *                     Kit de desenvolvimento ACEPIC PRO V2.0                   * 
+.................... *                      ACEPIC Tecnologia e Treinamento LTDA                    * 
+.................... *                               www.acepic.com.br                              *  
+.................... *                                                                              * 
+.................... *Objetivo: Teste interrupção Timer 0 - clock externo                           * 
+.................... *Obs.:     Ligar a chave 2 do DIP DP2 e chave 5 do DIP DP3                     * 
+.................... *          pressionando 12 vezes o botão INT_TMR0 os LEDs mudarão de estado    * 
+.................... ********************************************************************************/ 
+.................... #include<16F877A.h>  
+.................... //////// Standard Header file for the PIC16F877A device //////////////// 
+.................... #device PIC16F877A 
+.................... #list 
+....................  
+.................... #use delay (clock=8000000)         
+0004:  MOVLW  22
+0005:  MOVWF  04
+0006:  BCF    03.7
+0007:  MOVF   00,W
+0008:  BTFSC  03.2
+0009:  GOTO   017
+000A:  MOVLW  02
+000B:  MOVWF  78
+000C:  CLRF   77
+000D:  DECFSZ 77,F
+000E:  GOTO   00D
+000F:  DECFSZ 78,F
+0010:  GOTO   00C
+0011:  MOVLW  97
+0012:  MOVWF  77
+0013:  DECFSZ 77,F
+0014:  GOTO   013
+0015:  DECFSZ 00,F
+0016:  GOTO   00A
+0017:  RETLW  00
+.................... #fuses HS, NOWDT, PUT, BROWNOUT, NOLVP  
+....................  
+.................... #bit T0IF = 0xFF2.2         //Define o bit 2 do resgistrador INTCON como T0IF 
+....................  
+.................... int leds=0;         //Declara e inicia variável leds 
+*
+0023:  BCF    03.5
+0024:  CLRF   20
+....................  
+.................... void main () 
+.................... { 
+*
+0018:  CLRF   04
+0019:  BCF    03.7
+001A:  MOVLW  1F
+001B:  ANDWF  03,F
+001C:  BSF    03.5
+001D:  BSF    1F.0
+001E:  BSF    1F.1
+001F:  BSF    1F.2
+0020:  BCF    1F.3
+0021:  MOVLW  07
+0022:  MOVWF  1C
+.................... OUTPUT_D(0xFF);       // Apaga todos os leds da porta D  
+*
+0025:  BSF    03.5
+0026:  CLRF   08
+0027:  MOVLW  FF
+0028:  BCF    03.5
+0029:  MOVWF  08
+....................  
+.................... delay_ms(500); 
+002A:  MOVLW  02
+002B:  MOVWF  21
+002C:  MOVLW  FA
+002D:  MOVWF  22
+002E:  CALL   004
+002F:  DECFSZ 21,F
+0030:  GOTO   02C
+....................  
+.................... OUTPUT_D(0x00); 
+0031:  BSF    03.5
+0032:  CLRF   08
+0033:  BCF    03.5
+0034:  CLRF   08
+....................  
+.................... /* Configura o Timer 0 para contagem interna e prescaler de 1:256 */ 
+.................... SETUP_TIMER_0(RTCC_EXT_L_TO_H | RTCC_DIV_2 |RTCC_8_BIT); 
+0035:  BSF    03.5
+0036:  MOVF   01,W
+0037:  ANDLW  C0
+0038:  IORLW  20
+0039:  MOVWF  01
+....................  
+.................... /* Inicializa Timer 0 com o valor 61 */    
+.................... SET_TIMER0(250); 
+003A:  MOVLW  FA
+003B:  BCF    03.5
+003C:  MOVWF  01
+....................  
+.................... while(true)               //Loop principal 
+....................         { 
+....................    if (T0IF)             //Se o bit T0IF for igual a 1 
+003D:  BTFSS  72.2
+003E:  GOTO   048
+....................               { 
+....................                T0IF = 0;            //Faz o bit igual a 0 
+003F:  BCF    72.2
+....................                SET_TIMER0(250);         //Retoma o valor inicial do Timer 0 
+0040:  MOVLW  FA
+0041:  MOVWF  01
+....................                OUTPUT_D(leds=~leds);      //Inverte a situação dos Leds 
+0042:  COMF   20,F
+0043:  BSF    03.5
+0044:  CLRF   08
+0045:  BCF    03.5
+0046:  MOVF   20,W
+0047:  MOVWF  08
+....................                }  
+....................       delay_ms(500);            
+0048:  MOVLW  02
+0049:  MOVWF  21
+004A:  MOVLW  FA
+004B:  MOVWF  22
+004C:  CALL   004
+004D:  DECFSZ 21,F
+004E:  GOTO   04A
+....................         } 
+004F:  GOTO   03D
+.................... } 
+0050:  SLEEP
+
+Configuration Fuses:
+   Word  1: 3F72   HS NOWDT PUT NODEBUG NOPROTECT BROWNOUT NOLVP NOCPD NOWRT

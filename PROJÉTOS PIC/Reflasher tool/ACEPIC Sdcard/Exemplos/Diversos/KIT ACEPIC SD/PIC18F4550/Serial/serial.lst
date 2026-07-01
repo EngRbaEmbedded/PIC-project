@@ -1,0 +1,232 @@
+CCS PCH C Compiler, Version 4.057, 63712               26-set-09 15:08
+
+               Filename: H:\CDS Kits ACEPIC\CD ACEPIC SD\Programas\Exemplos\PIC18F4550\Serial\serial.lst
+
+               ROM used: 570 bytes (2%)
+                         Largest free fragment is 32198
+               RAM used: 14 (1%) at main() level
+                         22 (1%) worst case
+               Stack:    2 locations
+
+*
+0000:  GOTO   017C
+.................... #include<18F4550.h>               //Aqui é incluso o header (*.h)  para o microcontrolador utilizado. 
+.................... //////// Standard Header file for the PIC18F4550 device //////////////// 
+.................... #device PIC18F4550 
+.................... #list 
+....................  
+.................... #device adc = 10 
+.................... #use delay (clock=8000000)    //Aqui definimos a frequência do cristal para cálculo dos delays 
+*
+0046:  CLRF   FEA
+0048:  MOVLW  0C
+004A:  MOVWF  FE9
+004C:  MOVF   FEF,W
+004E:  BZ    006A
+0050:  MOVLW  02
+0052:  MOVWF  01
+0054:  CLRF   00
+0056:  DECFSZ 00,F
+0058:  BRA    0056
+005A:  DECFSZ 01,F
+005C:  BRA    0054
+005E:  MOVLW  97
+0060:  MOVWF  00
+0062:  DECFSZ 00,F
+0064:  BRA    0062
+0066:  DECFSZ FEF,F
+0068:  BRA    0050
+006A:  GOTO   0130 (RETURN)
+.................... #fuses HS, NOWDT, PUT, BROWNOUT, NOLVP //Configuração dos fusíveis 
+.................... #use RS232 (Baud=4800, xmit = PIN_C6, rcv = PIN_C7) 
+....................  
+.................... char rec[4];            //Variável que receberá os caracteres vindos da serial 
+.................... int i=0;               //Variável de controle para contagem dos caracteres 
+.................... int16 ad; 
+....................  
+.................... void trata_serial() 
+.................... { 
+.................... if ((rec[0]=='A') && (rec[1] == 'D') && (rec[2] == 'C')) 
+*
+0114:  MOVF   05,W
+0116:  SUBLW  41
+0118:  BNZ   0178
+011A:  MOVF   06,W
+011C:  SUBLW  44
+011E:  BNZ   0178
+0120:  MOVF   07,W
+0122:  SUBLW  43
+0124:  BNZ   0178
+....................    { 
+....................     OUTPUT_BIT(PIN_B2,1); 
+0126:  BSF    F8A.2
+0128:  BCF    F93.2
+....................     delay_ms(100);    
+012A:  MOVLW  64
+012C:  MOVWF  0C
+012E:  BRA    0046
+....................     ad =    READ_ADC(); 
+0130:  BSF    FC2.1
+0132:  BTFSC  FC2.1
+0134:  BRA    0132
+0136:  MOVFF  FC3,0A
+013A:  MOVFF  FC4,0B
+....................     OUTPUT_BIT(PIN_B2,0); 
+013E:  BCF    F8A.2
+0140:  BCF    F93.2
+....................     printf("ADC = %lu\r\n",ad); 
+0142:  CLRF   0C
+0144:  MOVF   0C,W
+0146:  RCALL  0004
+0148:  INCF   0C,F
+014A:  MOVWF  00
+014C:  MOVF   00,W
+014E:  BTFSS  F9E.4
+0150:  BRA    014E
+0152:  MOVWF  FAD
+0154:  MOVLW  06
+0156:  SUBWF  0C,W
+0158:  BNZ   0144
+015A:  MOVLW  10
+015C:  MOVWF  FE9
+015E:  MOVFF  0B,0E
+0162:  MOVFF  0A,0D
+0166:  BRA    006E
+0168:  MOVLW  0D
+016A:  BTFSS  F9E.4
+016C:  BRA    016A
+016E:  MOVWF  FAD
+0170:  MOVLW  0A
+0172:  BTFSS  F9E.4
+0174:  BRA    0172
+0176:  MOVWF  FAD
+....................    }    
+....................  
+.................... } 
+0178:  GOTO   0234 (RETURN)
+....................  
+....................  
+.................... void main() 
+.................... { 
+017C:  CLRF   FF8
+017E:  BCF    FD0.7
+0180:  CLRF   FEA
+0182:  CLRF   FE9
+0184:  BSF    FB8.3
+0186:  MOVLW  A0
+0188:  MOVWF  FAF
+018A:  MOVLW  01
+018C:  MOVWF  FB0
+018E:  MOVLW  A6
+0190:  MOVWF  FAC
+0192:  MOVLW  90
+0194:  MOVWF  FAB
+0196:  MOVF   FC1,W
+0198:  ANDLW  C0
+019A:  IORLW  0F
+019C:  MOVWF  FC1
+019E:  MOVLW  07
+01A0:  MOVWF  FB4
+01A2:  CLRF   09
+.................... printf("Teste Porta Serial\r\n"); 
+01A4:  CLRF   0C
+01A6:  MOVF   0C,W
+01A8:  RCALL  0020
+01AA:  INCF   0C,F
+01AC:  MOVWF  00
+01AE:  MOVF   00,W
+01B0:  BTFSS  F9E.4
+01B2:  BRA    01B0
+01B4:  MOVWF  FAD
+01B6:  MOVLW  14
+01B8:  SUBWF  0C,W
+01BA:  BNZ   01A6
+....................  
+.................... SETUP_ADC_PORTS(AN0);       //Configurada a entrada analógica, somente a entrada RA0 
+01BC:  MOVF   FC1,W
+01BE:  ANDLW  C0
+01C0:  IORLW  0E
+01C2:  MOVWF  FC1
+.................... SETUP_ADC(ADC_CLOCK_INTERNAL);    //Configurado o conversor AD interno    
+01C4:  BSF    FC0.0
+01C6:  BSF    FC0.1
+01C8:  BSF    FC0.2
+01CA:  BSF    FC0.7
+01CC:  BSF    FC2.0
+.................... SET_ADC_CHANNEL(0);            //Configurado o canal de leitura 0  
+01CE:  MOVLW  00
+01D0:  MOVWF  01
+01D2:  MOVF   FC2,W
+01D4:  ANDLW  C3
+01D6:  IORWF  01,W
+01D8:  MOVWF  FC2
+....................  
+.................... while(true) 
+....................         { 
+....................             rec[i] = getc();         /*Espera o caractere e quando deste, coloca na matriz rec na  
+01DA:  CLRF   03
+01DC:  MOVF   09,W
+01DE:  ADDLW  05
+01E0:  MOVWF  FE9
+01E2:  MOVLW  00
+01E4:  ADDWFC 03,W
+01E6:  MOVWF  FEA
+01E8:  BTFSS  F9E.5
+01EA:  BRA    01E8
+01EC:  MOVFF  FAE,FEF
+....................                    posição i*/    
+....................             printf("%c",rec[i]);      //Retorna o caractere pela serial 
+01F0:  CLRF   03
+01F2:  MOVF   09,W
+01F4:  ADDLW  05
+01F6:  MOVWF  FE9
+01F8:  MOVLW  00
+01FA:  ADDWFC 03,W
+01FC:  MOVWF  FEA
+01FE:  MOVFF  FEF,0C
+0202:  MOVF   0C,W
+0204:  BTFSS  F9E.4
+0206:  BRA    0204
+0208:  MOVWF  FAD
+....................             i++;            //Incrementa a variável de controle 
+020A:  INCF   09,F
+....................             if (rec[i-1] == 0x0d)      //Verifica 1 posição na matriz anterior à variável i 
+020C:  MOVLW  01
+020E:  SUBWF  09,W
+0210:  CLRF   03
+0212:  ADDLW  05
+0214:  MOVWF  FE9
+0216:  MOVLW  00
+0218:  ADDWFC 03,W
+021A:  MOVWF  FEA
+021C:  MOVF   FEF,W
+021E:  SUBLW  0D
+0220:  BNZ   0236
+....................                {            //Se o caractere recebido for equivalente ao ‘enter’ 
+....................                 printf("\r\n"); 
+0222:  MOVLW  0D
+0224:  BTFSS  F9E.4
+0226:  BRA    0224
+0228:  MOVWF  FAD
+022A:  MOVLW  0A
+022C:  BTFSS  F9E.4
+022E:  BRA    022C
+0230:  MOVWF  FAD
+....................                 trata_serial();      //chama a função trata_serial() 
+0232:  BRA    0114
+....................                 i=0;            //zera a variável i 
+0234:  CLRF   09
+....................                }   
+....................         } 
+0236:  BRA    01DA
+.................... } 
+0238:  SLEEP 
+
+Configuration Fuses:
+   Word  1: 0C20   NOIESO NOFCMEN HS PLL1 CPUDIV1 USBDIV
+   Word  2: 1E1E   BROWNOUT NOWDT BORV20 PUT WDT32768 NOVREGEN RESERVED
+   Word  3: 8300   PBADEN CCP2C1 MCLR NOLPT1OSC RESERVED
+   Word  4: 0081   STVREN NODEBUG NOLVP NOXINST NOICPRT RESERVED
+   Word  5: C00F   NOPROTECT NOCPD NOCPB
+   Word  6: E00F   NOWRT NOWRTD NOWRTC NOWRTB
+   Word  7: 400F   NOEBTR NOEBTRB

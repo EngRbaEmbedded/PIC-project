@@ -1,0 +1,24 @@
+// SourceBoost Linker Function Resource Usage Dump
+
+#GLOBAL:"global",line = 0,ram = 66.3,rom = 0;
+__div_16_16(unsigned short,unsigned short):"E:\Prg\compiler.trunk\picantc\libc\div.c",line = 116,ram = 9.0,rom = 54;
+Wdt_Delay_S(unsigned char):"C:\Program Files\Flowcode\v5\CAL\PIC\PIC_CAL_Delay.c",line = 106,ram = 4.0,rom = 50;
+Wdt_Delay_Ms(unsigned char):"C:\Program Files\Flowcode\v5\CAL\PIC\PIC_CAL_Delay.c",line = 118,ram = 2.0,rom = 22;
+FCI_SCOPY(unsigned char*,unsigned char,unsigned char*,unsigned char):"C:\Program Files\Flowcode\v5\CAL\PIC\PIC_CAL_String.c",line = 745,ram = 9.0,rom = 88;
+FCM_teclado(void):"G:\PIC project\FLOWCODE PROJECT\CODIGO DE SEGURANÇA\CSA.c",line = 933,ram = 0.0,rom = 24;
+FCD_KeyPad0_GetKeypadNumber(void):"G:\PIC project\FLOWCODE PROJECT\CODIGO DE SEGURANÇA\CSA.c",line = 745,ram = 8.0,rom = 302;
+FCD_LCDDisplay0_RawSend(unsigned char,unsigned char):"G:\PIC project\FLOWCODE PROJECT\CODIGO DE SEGURANÇA\CSA.c",line = 416,ram = 3.0,rom = 144;
+FCD_LCDDisplay0_Start(void):"G:\PIC project\FLOWCODE PROJECT\CODIGO DE SEGURANÇA\CSA.c",line = 466,ram = 0.0,rom = 178;
+FCD_LCDDisplay0_Clear(void):"G:\PIC project\FLOWCODE PROJECT\CODIGO DE SEGURANÇA\CSA.c",line = 499,ram = 0.0,rom = 38;
+FCD_LCDDisplay0_Cursor(unsigned char,unsigned char):"G:\PIC project\FLOWCODE PROJECT\CODIGO DE SEGURANÇA\CSA.c",line = 529,ram = 2.0,rom = 36;
+FCD_LCDDisplay0_PrintNumber(signed short):"G:\PIC project\FLOWCODE PROJECT\CODIGO DE SEGURANÇA\CSA.c",line = 567,ram = 7.0,rom = 476;
+FCD_LCDDisplay0_PrintString(unsigned char*,unsigned char):"G:\PIC project\FLOWCODE PROJECT\CODIGO DE SEGURANÇA\CSA.c",line = 625,ram = 4.0,rom = 52;
+FCD_SWITCH0_ReadState(void):"G:\PIC project\FLOWCODE PROJECT\CODIGO DE SEGURANÇA\CSA.c",line = 800,ram = 2.0,rom = 16;
+main(void):"G:\PIC project\FLOWCODE PROJECT\CODIGO DE SEGURANÇA\CSA.c",line = 960,ram = 20.0,rom = 910;
+interrupt(void):"G:\PIC project\FLOWCODE PROJECT\CODIGO DE SEGURANÇA\CSA.c",line = 1312,ram = 0.0,rom = 48;
+delay_us(unsigned char):"NoSourceFile",line = 0,ram = 0.0,rom = 8;
+delay_10us(unsigned char):"NoSourceFile",line = 0,ram = 0.0,rom = 24;
+delay_ms(unsigned char):"NoSourceFile",line = 0,ram = 0.0,rom = 72;
+__rom_get(unsigned char,unsigned char):"NoSourceFile",line = 0,ram = 5.0,rom = 168;
+_startup(void):"NoSourceFile",line = 0,ram = 0.0,rom = 110;
+#HEAP_BLOCK: 0, 110, 1938;

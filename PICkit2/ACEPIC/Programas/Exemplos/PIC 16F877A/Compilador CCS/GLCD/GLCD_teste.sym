@@ -1,0 +1,260 @@
+004-005 @READ_PROGRAM_MEMORY8.P1
+004     @WRITE_PROGRAM_MEMORY8.P2
+008     PSP_DATA
+015     CCP_1_LOW
+015     CCP_1
+015     CCP_1_HIGH
+01B     CCP_2
+01B     CCP_2_HIGH
+01B     CCP_2_LOW
+020-021 @sprintf_string
+022.0   MAIN.warn
+023     MAIN.adc
+024     MAIN.adc_old
+025-02A MAIN.voltText
+02B-032 MAIN.warning
+033-036 MAIN.theta
+037-03A sin.x
+037     displayVoltage.adc
+037     @delay_ms1.P1
+037     glcd_circle.x
+037     glcd_init.mode
+037     MAIN.@SCRATCH1
+038-040 displayVoltage.voltage
+038     glcd_fillScreen.color
+038     glcd_circle.y
+038     MAIN.@SCRATCH2
+039     glcd_fillScreen.i
+039     glcd_circle.radius
+039     MAIN.@SCRATCH3
+03A     glcd_fillScreen.j
+03A     glcd_circle.fill
+03A     MAIN.@SCRATCH4
+03B     glcd_circle.color
+03B     glcd_fillScreen.@SCRATCH1
+03B     sin.@SCRATCH1
+03B     MAIN.@SCRATCH5
+03C     glcd_circle.a
+03C     sin.@SCRATCH2
+03C     MAIN.@SCRATCH6
+03D     glcd_circle.b
+03D     sin.@SCRATCH3
+03D     MAIN.@SCRATCH7
+03E     glcd_circle.P
+03E     sin.@SCRATCH4
+03E     MAIN.@SCRATCH8
+03F-042 cos.x
+03F     glcd_circle.@SCRATCH1
+03F     MAIN.@SCRATCH9
+040     glcd_circle.@SCRATCH2
+040     MAIN.@SCRATCH10
+041     glcd_rect.x1
+041     glcd_text57.x
+041     glcd_circle.@SCRATCH3
+041     displayVoltage.@SCRATCH1
+041     MAIN.@SCRATCH11
+042     glcd_text57.y
+042     glcd_rect.y1
+042     glcd_circle.@SCRATCH4
+042     displayVoltage.@SCRATCH2
+042     MAIN.@SCRATCH12
+043-044 glcd_text57.textptr
+043-046 cos.y
+043     glcd_rect.x2
+043     displayVoltage.@SCRATCH3
+043     MAIN.@SCRATCH13
+044     glcd_rect.y2
+044     displayVoltage.@SCRATCH4
+044     MAIN.@SCRATCH14
+045     glcd_text57.size
+045     glcd_rect.fill
+045     displayVoltage.@SCRATCH5
+046     glcd_text57.color
+046     glcd_rect.color
+046     displayVoltage.@SCRATCH6
+047     i
+047     glcd_text57.j
+047-04A cos.t
+047     displayVoltage.@SCRATCH7
+048     xmin
+048     glcd_text57.k
+048     displayVoltage.@SCRATCH8
+049-04C @PRINTF_L32D_295FPFPF.P1
+049     glcd_text57.l
+049     xmax
+04A     ymin
+04A     glcd_text57.m
+04B-04F glcd_text57.pixelData
+04B     ymax
+04B-04E cos.t2
+04C     glcd_line.x1
+04D     @PRINTF_L32D_295FPFPF.P1
+04D     glcd_line.y1
+04E     glcd_line.x2
+04E     @PRINTF_L32D_295FPFPF.@SCRATCH1
+04F     cos.quad
+04F     glcd_line.y2
+04F     @PRINTF_L32D_295FPFPF.@SCRATCH2
+050     cos.i
+050     glcd_line.color
+050     glcd_text57.@SCRATCH1
+050     @PRINTF_L32D_295FPFPF.@SCRATCH3
+051-054 cos.frac
+051-052 glcd_line.dy
+051     glcd_text57.@SCRATCH2
+051     @PRINTF_L32D_295FPFPF.@SCRATCH4
+052     glcd_text57.@SCRATCH3
+052     @PRINTF_L32D_295FPFPF.@SCRATCH5
+053-054 glcd_line.dx
+053     @MUL88.P1
+053     glcd_text57.@SCRATCH4
+053     @PRINTF_L32D_295FPFPF.@SCRATCH6
+054     @MUL88.P1
+054     glcd_text57.@SCRATCH5
+054     @PRINTF_L32D_295FPFPF.@SCRATCH7
+055-064 cos.P
+055     glcd_line.addx
+055     glcd_text57.@SCRATCH6
+055     @PRINTF_L32D_295FPFPF.@SCRATCH8
+056     @SPRINTF.P1
+056     glcd_line.addy
+056-059 @DIV3232.P1
+056-059 @FTOSD.P2
+056     glcd_text57.@SCRATCH7
+057-058 glcd_line.P
+057     glcd_text57.@SCRATCH8
+059-05A glcd_line.diff
+05A-05D @DIV3232.P1
+05A     @FTOSD.@SCRATCH1
+05B     glcd_line.i
+05C     glcd_pixel.x
+05C     glcd_line.@SCRATCH1
+05D     glcd_pixel.y
+05E     glcd_pixel.color
+05E     @DIV3232.@SCRATCH1
+05F     glcd_pixel.data
+05F     @DIV3232.@SCRATCH2
+060.0   glcd_pixel.side
+060     @DIV3232.@SCRATCH3
+061     glcd_pixel.@SCRATCH1
+061     @DIV3232.@SCRATCH4
+062     glcd_readByte.side
+062     glcd_pixel.@SCRATCH2
+062     @DIV3232.@SCRATCH5
+063     glcd_readByte.data
+063     glcd_pixel.@SCRATCH3
+064     glcd_pixel.@SCRATCH4
+065     glcd_writeByte.side
+065-068 @FLT.P1
+065-068 @DIVFF.P2
+065-068 @SFTOI.P3
+065     cos.@SCRATCH1
+066     glcd_writeByte.data
+066     cos.@SCRATCH2
+067     cos.@SCRATCH3
+068     cos.@SCRATCH4
+069-06A @ITOF.P1
+069-06C @FLT.P2
+069-06C @DIVFF.P3
+069-06C @MULFF.P4
+069     cos.@SCRATCH5
+06A     cos.@SCRATCH6
+06B-06E @ADDFF.P1
+06D-070 @MULFF.P1
+06D     @FLT.@SCRATCH1
+06D     @DIVFF.@SCRATCH1
+06E     @FLT.@SCRATCH2
+06E     @DIVFF.@SCRATCH2
+06F-072 @ADDFF.P1
+06F     @DIVFF.@SCRATCH3
+070     @DIVFF.@SCRATCH4
+071     @DIVFF.@SCRATCH5
+071     @MULFF.@SCRATCH1
+072     @DIVFF.@SCRATCH6
+072     @MULFF.@SCRATCH2
+073     @MULFF.@SCRATCH3
+074     @MULFF.@SCRATCH4
+075     @MULFF.@SCRATCH5
+077     @SCRATCH
+078     @SCRATCH
+078     _RETURN_
+079     @SCRATCH
+07A     @SCRATCH
+07B     @SCRATCH
+09C.6   C1OUT
+09C.7   C2OUT
+0A0     @ADDFF.@SCRATCH1
+0A1     @ADDFF.@SCRATCH2
+0A2     @ADDFF.@SCRATCH3
+0A3     @ADDFF.@SCRATCH4
+0A4     @ADDFF.@SCRATCH5
+0A5     @ADDFF.@SCRATCH6
+0A6     @ADDFF.@SCRATCH7
+0A7     @ADDFF.@SCRATCH8
+10D-10E @READ_PROGRAM_MEMORY8.P1
+10D-10E @WRITE_PROGRAM_MEMORY8.P2
+
+ROM Allocation:
+07DE  @delay_ms1
+0239  glcd_init
+02F4  glcd_pixel
+027E  glcd_fillScreen
+0214  @MUL88
+01EA  glcd_writeByte
+02C6  glcd_readByte
+0004  FONT
+010A  FONT2
+036A  glcd_line
+0420  glcd_rect
+0556  glcd_circle
+0480  glcd_text57
+0780  @FLT
+07BF  @SFTOI
+064E  @ITOF
+0A58  @DIVFF
+08F7  @ADDFF
+066B  @MULFF
+0B22  cos
+0CD9  sin
+072F  displayVoltage
+0722  @SPRINTF
+0829  @FTOSD
+06E0  @DIV3232
+0800  @PRINTF_L32D_295FPFPF
+0CFC  MAIN
+0CFC  @cinit
+
+
+User Memory space: 
+
+Project Directory:
+    F:\ACEPIC\CDS Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 16F877A\GLCD\
+
+Project Files:
+    GLCD_teste.c
+    C:\Arquivos de programas\PICC\devices\16F877A.h
+    HDM64GS12.c
+    graphics.c
+    C:\Arquivos de programas\PICC\drivers\math.h
+
+Units:
+    F:\ACEPIC\CDS Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 16F877A\GLCD\GLCD_teste.c (main)
+
+Compiler Settings:
+    Processor:      PIC16F877A
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    Errors:      GLCD_teste.err
+    Ext Symbols: GLCD_teste.esym
+    INHX8:       GLCD_teste.hex
+    Symbols:     GLCD_teste.sym
+    List:        GLCD_teste.lst
+    Debug/COFF:  GLCD_teste.cof
+    Project:     GLCD_teste.PJT
+    Call Tree:   GLCD_teste.tre
+    Statistics:  GLCD_teste.sta

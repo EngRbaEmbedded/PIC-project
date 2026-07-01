@@ -1,0 +1,3 @@
+interrupt
+main
+	GlobalIniInt_T0

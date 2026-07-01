@@ -1,0 +1,46 @@
+
+ROM used: 370 (1%)
+          370 (1%) including unused fragments
+
+          1 Average locations per line
+          14 Average locations per statement
+
+RAM used: 33 (2%) at main() level
+          33 (2%) worst case
+
+Stack used: 2 worst case (out of 31 total available)
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   72    26 100  7seg.c
+  451     0   0  C:\Arquivos de programas\PICC\devices\18F4550.h
+----- -----
+  523    26 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0    100  14   0   508  5.7  trata_t0
+0     34   5   0             @goto10047
+0     90  12   0   141  2.2  MAIN
+
+Program metrics:
+    Functions               2
+    Statements              26
+    Comments                133
+    Volume (V)              753
+    Difficilty (D)          7.7
+    Effort to implement (E) 5817
+    Time to implement (T)   5 minutes
+    Est Delivered Bugs (B)  0
+    Cyclomatic Complexity   5
+    Maintainability (MI)    101
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-00006     0  4  
+00008-00094   142  0  
+00096-07FFE   224  32394  
+
+
+

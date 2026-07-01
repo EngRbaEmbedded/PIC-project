@@ -1,0 +1,150 @@
+Version:0.9
+StartHTML:0000000105
+EndHTML:0000028619
+StartFragment:0000001253
+EndFragment:0000028603
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>D:\Curso MikroC Novo\ACEPIC PRO\LCD_Prop\lcd_prop.c</title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<meta name="generator" content="SynEdit HTML exporter" />
+<style type="text/css">
+<!--
+body { color: #000000; background-color: #FFFFFF; }
+body { font-family: Courier New; font-size: 14pt; }
+.cpp1-assembler { color: #FF0000; }
+.cpp1-binary { color: #800000; }
+.cpp1-character { color: #808000; }
+.cpp1-comment { color: #008000; font-style: italic; }
+.cpp1-float { color: #800000; }
+.cpp1-hexadecimal { color: #008000; }
+.cpp1-identifier { color: #000000; }
+.cpp1-illegalchar { }
+.cpp1-number { color: #008000; }
+.cpp1-octal { }
+.cpp1-preprocessor { color: #8000FF; font-style: italic; }
+.cpp1-reservedword { color: #000000; font-weight: bold; }
+.cpp1-space { color: #E0DFE3; }
+.cpp1-string { color: #0000FF; }
+.cpp1-symbol { color: #000000; }
+-->
+</style>
+</head>
+<body>
+<!--StartFragment--><pre><code><span class="cpp1-preprocessor">#define&nbsp;D_EN&nbsp;TRISE.F1&nbsp;&nbsp;</span><span class="cpp1-comment">//Define&nbsp;a&nbsp;direção&nbsp;do&nbsp;pino&nbsp;1&nbsp;da&nbsp;porta&nbsp;E&nbsp;como&nbsp;D_EN
+</span><span class="cpp1-preprocessor">#define&nbsp;D_RS&nbsp;TRISE.F0&nbsp;&nbsp;</span><span class="cpp1-comment">//Define&nbsp;a&nbsp;direção&nbsp;do&nbsp;pino&nbsp;0&nbsp;da&nbsp;porta&nbsp;E&nbsp;como&nbsp;D_RS
+
+
+</span><span class="cpp1-preprocessor">#define&nbsp;EN&nbsp;PORTE.F1&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">//Define&nbsp;o&nbsp;pino&nbsp;1&nbsp;da&nbsp;porta&nbsp;E&nbsp;como&nbsp;EN
+</span><span class="cpp1-preprocessor">#define&nbsp;RS&nbsp;PORTE.F0&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">//Define&nbsp;o&nbsp;pino&nbsp;0&nbsp;da&nbsp;porta&nbsp;E&nbsp;como&nbsp;RS
+
+
+</span><span class="cpp1-reservedword">void</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-identifier">LCD_COMANDO(</span><span class="cpp1-reservedword">unsigned</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-reservedword">short</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-identifier">cmd)
+{
+PORTD</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-identifier">cmd;</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-comment">//Coloca&nbsp;o&nbsp;conteúdo&nbsp;da&nbsp;variável&nbsp;cmd&nbsp;em&nbsp;toda&nbsp;porta&nbsp;D
+
+/*Abaixo&nbsp;teremos&nbsp;o&nbsp;pulso&nbsp;no&nbsp;pino&nbsp;EN&nbsp;(pino&nbsp;1&nbsp;da&nbsp;porta&nbsp;E),&nbsp;onde&nbsp;na&nbsp;transição
+do&nbsp;nível&nbsp;lógico&nbsp;1&nbsp;para&nbsp;o&nbsp;nível&nbsp;lógico&nbsp;0,&nbsp;o&nbsp;conteúdo&nbsp;do&nbsp;barramento&nbsp;(PORTD)&nbsp;será
+passado&nbsp;ao&nbsp;LCD&nbsp;*/
+</span><span class="cpp1-identifier">EN</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-number">1</span><span class="cpp1-symbol">;</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">//Faz&nbsp;pino&nbsp;1&nbsp;da&nbsp;porta&nbsp;E&nbsp;em&nbsp;nível&nbsp;lógico&nbsp;1
+</span><span class="cpp1-identifier">EN</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-number">0</span><span class="cpp1-symbol">;</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">//Faz&nbsp;pino&nbsp;0&nbsp;da&nbsp;porta&nbsp;E&nbsp;em&nbsp;nível&nbsp;lógico&nbsp;0
+</span><span class="cpp1-symbol">}
+
+</span><span class="cpp1-reservedword">void</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-identifier">LCD_ENVIA_BYTE</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">(</span><span class="cpp1-reservedword">unsigned</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-reservedword">short</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-identifier">end,</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-reservedword">unsigned</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-reservedword">short</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-identifier">dado)
+{
+RS</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-number">0</span><span class="cpp1-symbol">;</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">//Faz&nbsp;o&nbsp;pino&nbsp;0&nbsp;da&nbsp;porta&nbsp;D&nbsp;igual&nbsp;a&nbsp;0
+</span><span class="cpp1-identifier">RS</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-identifier">end;</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">/*Faz&nbsp;com&nbsp;que&nbsp;o&nbsp;pino&nbsp;0&nbsp;da&nbsp;porta&nbsp;D&nbsp;tenha&nbsp;o&nbsp;valor&nbsp;igual
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...a&nbsp;variável&nbsp;end*/
+</span><span class="cpp1-identifier">delay_us(</span><span class="cpp1-number">100</span><span class="cpp1-symbol">);</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">//Atraso&nbsp;de&nbsp;100us
+</span><span class="cpp1-identifier">EN</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-number">0</span><span class="cpp1-symbol">;</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">//Faz&nbsp;o&nbsp;pino&nbsp;1&nbsp;da&nbsp;porta&nbsp;D&nbsp;igual&nbsp;a&nbsp;0;
+</span><span class="cpp1-identifier">LCD_COMANDO(dado);</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">//Chama&nbsp;a&nbsp;rotina&nbsp;LCD_COMANDO&nbsp;enviando&nbsp;o&nbsp;conteúdo&nbsp;da&nbsp;variável
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">//...dado
+
+</span><span class="cpp1-symbol">}
+
+</span><span class="cpp1-reservedword">void</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-identifier">LCD_INI()</span><span class="cpp1-space">&nbsp;&nbsp;</span><span class="cpp1-comment">//Inicialização&nbsp;do&nbsp;display
+</span><span class="cpp1-symbol">{
+</span><span class="cpp1-reservedword">unsigned</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-reservedword">short</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-identifier">conta;</span><span class="cpp1-space">&nbsp;&nbsp;</span><span class="cpp1-comment">//Variável&nbsp;de&nbsp;controle&nbsp;para&nbsp;o&nbsp;laço&nbsp;for
+
+</span><span class="cpp1-identifier">TRISD</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-number">0</span><span class="cpp1-symbol">;</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">//Direciona&nbsp;porta&nbsp;D&nbsp;como&nbsp;saída
+</span><span class="cpp1-identifier">D_RS</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-number">0</span><span class="cpp1-symbol">;</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">//Direciona&nbsp;pino&nbsp;0&nbsp;da&nbsp;porta&nbsp;E&nbsp;como&nbsp;saída
+</span><span class="cpp1-identifier">D_EN</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-number">0</span><span class="cpp1-symbol">;</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">//Direciona&nbsp;pino&nbsp;1&nbsp;da&nbsp;porta&nbsp;E&nbsp;como&nbsp;saída
+
+</span><span class="cpp1-identifier">PORTD</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-number">0</span><span class="cpp1-symbol">;</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">//Faz&nbsp;porta&nbsp;D&nbsp;toda&nbsp;em&nbsp;nível&nbsp;0
+</span><span class="cpp1-identifier">RS</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-number">0</span><span class="cpp1-symbol">;</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">//Faz&nbsp;pino&nbsp;0&nbsp;da&nbsp;porta&nbsp;E&nbsp;em&nbsp;nível&nbsp;0
+</span><span class="cpp1-identifier">EN</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-number">0</span><span class="cpp1-symbol">;</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">//Faz&nbsp;pino&nbsp;1&nbsp;da&nbsp;porta&nbsp;E&nbsp;em&nbsp;nível&nbsp;0
+
+</span><span class="cpp1-identifier">delay_ms(</span><span class="cpp1-number">15</span><span class="cpp1-symbol">);</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">//15ms&nbsp;iniciais
+
+</span><span class="cpp1-reservedword">for</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">(conta</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-number">1</span><span class="cpp1-symbol">;</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-identifier">conta</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">&lt;=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-number">3</span><span class="cpp1-symbol">;</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-identifier">conta++)</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-comment">/*laço&nbsp;for&nbsp;para&nbsp;envio&nbsp;do&nbsp;comando&nbsp;0x30
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...por&nbsp;3&nbsp;vezes*/
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-symbol">{
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-identifier">LCD_COMANDO(</span><span class="cpp1-hexadecimal">0X30</span><span class="cpp1-symbol">);</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-comment">//envia&nbsp;o&nbsp;valor&nbsp;0x30&nbsp;para&nbsp;a&nbsp;função&nbsp;LCD_COMANDO
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">//...lá,&nbsp;enviaremos&nbsp;o&nbsp;comando&nbsp;para&nbsp;o&nbsp;barramento*/
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-identifier">delay_ms(</span><span class="cpp1-number">5</span><span class="cpp1-symbol">);</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">//atraso&nbsp;de&nbsp;5&nbsp;ms
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-symbol">}
+
+LCD_COMANDO(</span><span class="cpp1-hexadecimal">0x38</span><span class="cpp1-symbol">);
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">/*Envio&nbsp;do&nbsp;comando&nbsp;0x38.&nbsp;Informado&nbsp;ao&nbsp;display&nbsp;que
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...trabalharemos&nbsp;no&nbsp;modo&nbsp;8&nbsp;vias&nbsp;de&nbsp;dados&nbsp;com&nbsp;2&nbsp;linhas
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...e&nbsp;matriz&nbsp;de&nbsp;7x5*/
+</span><span class="cpp1-identifier">LCD_COMANDO(</span><span class="cpp1-hexadecimal">0x01</span><span class="cpp1-symbol">);
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">//Envio&nbsp;do&nbsp;comando&nbsp;0x01&nbsp;para&nbsp;limpeza&nbsp;do&nbsp;LCD
+</span><span class="cpp1-identifier">delay_ms(</span><span class="cpp1-number">1</span><span class="cpp1-symbol">);</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">//Atraso&nbsp;de&nbsp;1&nbsp;ms
+
+</span><span class="cpp1-identifier">LCD_COMANDO(</span><span class="cpp1-hexadecimal">0X0C</span><span class="cpp1-symbol">);
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">/*Envio&nbsp;do&nbsp;comando&nbsp;0xC0.&nbsp;Informando&nbsp;que&nbsp;o&nbsp;display&nbsp;deve
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...ser&nbsp;inicializado&nbsp;com&nbsp;habilitação&nbsp;da&nbsp;visualização&nbsp;dos
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...caracteres,&nbsp;com&nbsp;o&nbsp;cursor&nbsp;invisível&nbsp;(não&nbsp;habilitado)&nbsp;e
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;..desativando&nbsp;o&nbsp;cursor&nbsp;piscante*/
+</span><span class="cpp1-identifier">LCD_COMANDO(</span><span class="cpp1-hexadecimal">0X06</span><span class="cpp1-symbol">);
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">/*Envio&nbsp;do&nbsp;comando&nbsp;0x06.&nbsp;Informando&nbsp;que&nbsp;o&nbsp;modo&nbsp;de&nbsp;operação
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...será&nbsp;automático&nbsp;com&nbsp;deslocamento&nbsp;para&nbsp;a&nbsp;direita*/
+</span><span class="cpp1-identifier">delay_ms(</span><span class="cpp1-number">5</span><span class="cpp1-symbol">);</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">//atraso&nbsp;de&nbsp;5ms
+</span><span class="cpp1-symbol">}
+
+</span><span class="cpp1-reservedword">void</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-identifier">LCD_Write(</span><span class="cpp1-reservedword">unsigned</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-reservedword">int</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-identifier">linha,</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-reservedword">unsigned</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-reservedword">int</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-identifier">col,</span><span class="cpp1-reservedword">unsigned</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-reservedword">char</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">*txt)
+{
+</span><span class="cpp1-reservedword">if</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">(linha</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">==</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-number">1</span><span class="cpp1-symbol">)</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">//Se&nbsp;a&nbsp;variável&nbsp;linha&nbsp;=&nbsp;1,&nbsp;então
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-identifier">LCD_ENVIA_BYTE(</span><span class="cpp1-number">0</span><span class="cpp1-symbol">,</span><span class="cpp1-hexadecimal">0x80</span><span class="cpp1-symbol">+(col-</span><span class="cpp1-number">1</span><span class="cpp1-symbol">));</span><span class="cpp1-space">&nbsp;&nbsp;</span><span class="cpp1-comment">/*...chama&nbsp;a&nbsp;função&nbsp;LCD_ENVIA_BYTE&nbsp;para
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...que&nbsp;o&nbsp;cursor&nbsp;seja&nbsp;posicionado&nbsp;no&nbsp;endereço
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...0x80&nbsp;+&nbsp;o&nbsp;valor&nbsp;da&nbsp;variável&nbsp;col&nbsp;-&nbsp;1*/
+</span><span class="cpp1-reservedword">if</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">(linha</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">==</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-number">2</span><span class="cpp1-symbol">)</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">//Se&nbsp;a&nbsp;variável&nbsp;linha&nbsp;=&nbsp;2,&nbsp;então
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-identifier">LCD_ENVIA_BYTE(</span><span class="cpp1-number">0</span><span class="cpp1-symbol">,</span><span class="cpp1-hexadecimal">0xC0</span><span class="cpp1-symbol">+(col-</span><span class="cpp1-number">1</span><span class="cpp1-symbol">));</span><span class="cpp1-space">&nbsp;&nbsp;</span><span class="cpp1-comment">/*...chama&nbsp;a&nbsp;função&nbsp;LCD_ENVIA_BYTE&nbsp;para
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...que&nbsp;o&nbsp;cursor&nbsp;seja&nbsp;posicionado&nbsp;no&nbsp;endereço
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...0xC0&nbsp;+&nbsp;o&nbsp;valor&nbsp;da&nbsp;variável&nbsp;col&nbsp;-&nbsp;1*/
+</span><span class="cpp1-reservedword">do</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">//Inicia&nbsp;o&nbsp;laço&nbsp;do...while
+</span><span class="cpp1-space">&nbsp;&nbsp;</span><span class="cpp1-symbol">{
+</span><span class="cpp1-space">&nbsp;&nbsp;</span><span class="cpp1-identifier">LCD_ENVIA_BYTE(</span><span class="cpp1-number">1</span><span class="cpp1-symbol">,*txt);</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">//Chama&nbsp;a&nbsp;função&nbsp;LCD_Escreve&nbsp;com&nbsp;o&nbsp;apontamento
+</span><span class="cpp1-space">&nbsp;&nbsp;</span><span class="cpp1-symbol">*txt++;</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">//...da&nbsp;variável&nbsp;txt
+</span><span class="cpp1-space">&nbsp;&nbsp;</span><span class="cpp1-symbol">}</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-reservedword">while</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">(*txt</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">!=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-character">'\0'</span><span class="cpp1-symbol">);</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">//...até&nbsp;que&nbsp;o&nbsp;apontamento&nbsp;da&nbsp;variável&nbsp;encontre
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">//...um&nbsp;valor&nbsp;nulo&nbsp;(\0)
+</span><span class="cpp1-symbol">}
+
+</span><span class="cpp1-reservedword">void</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-identifier">LCD_Clr()
+{
+LCD_ENVIA_BYTE(</span><span class="cpp1-number">0</span><span class="cpp1-symbol">,</span><span class="cpp1-hexadecimal">0X01</span><span class="cpp1-symbol">);</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">//Chama&nbsp;a&nbsp;variável&nbsp;LCD_ENVIA_BYTE&nbsp;para&nbsp;enviar
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">//...o&nbsp;valor&nbsp;0&nbsp;para&nbsp;escrita&nbsp;do&nbsp;comando&nbsp;de&nbsp;limpeza
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">//...do&nbsp;LCD&nbsp;(0x01)
+</span><span class="cpp1-identifier">delay_ms(</span><span class="cpp1-number">10</span><span class="cpp1-symbol">);</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">//Atraso&nbsp;de&nbsp;10ms&nbsp;necessário&nbsp;para&nbsp;o&nbsp;correta&nbsp;limpeza&nbsp;do&nbsp;LCD
+</span><span class="cpp1-symbol">}
+
+</span><span class="cpp1-reservedword">void</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-identifier">LCD_ch(</span><span class="cpp1-reservedword">unsigned</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-reservedword">int</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-identifier">linha,</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-reservedword">unsigned</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-reservedword">int</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-identifier">col,</span><span class="cpp1-reservedword">short</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-identifier">ch)
+{
+</span><span class="cpp1-reservedword">if</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">(linha</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">==</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-number">1</span><span class="cpp1-symbol">)</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">//Se&nbsp;a&nbsp;variável&nbsp;linha&nbsp;=&nbsp;1,&nbsp;então
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-identifier">LCD_ENVIA_BYTE(</span><span class="cpp1-number">0</span><span class="cpp1-symbol">,</span><span class="cpp1-hexadecimal">0x80</span><span class="cpp1-symbol">+(col-</span><span class="cpp1-number">1</span><span class="cpp1-symbol">));</span><span class="cpp1-space">&nbsp;&nbsp;</span><span class="cpp1-comment">/*...chama&nbsp;a&nbsp;função&nbsp;LCD_ENVIA_BYTE&nbsp;para
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...que&nbsp;o&nbsp;cursor&nbsp;seja&nbsp;posicionado&nbsp;no&nbsp;endereço
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...0x80&nbsp;+&nbsp;o&nbsp;valor&nbsp;da&nbsp;variável&nbsp;col&nbsp;-&nbsp;1*/
+</span><span class="cpp1-reservedword">if</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">(linha</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">==</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-number">2</span><span class="cpp1-symbol">)</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">//Se&nbsp;a&nbsp;variável&nbsp;linha&nbsp;=&nbsp;2,&nbsp;então
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-identifier">LCD_ENVIA_BYTE(</span><span class="cpp1-number">0</span><span class="cpp1-symbol">,</span><span class="cpp1-hexadecimal">0xC0</span><span class="cpp1-symbol">+(col-</span><span class="cpp1-number">1</span><span class="cpp1-symbol">));</span><span class="cpp1-space">&nbsp;&nbsp;</span><span class="cpp1-comment">/*...chama&nbsp;a&nbsp;função&nbsp;LCD_ENVIA_BYTE&nbsp;para
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...que&nbsp;o&nbsp;cursor&nbsp;seja&nbsp;posicionado&nbsp;no&nbsp;endereço
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...0xC0&nbsp;+&nbsp;o&nbsp;valor&nbsp;da&nbsp;variável&nbsp;col&nbsp;-&nbsp;1*/
+
+</span><span class="cpp1-identifier">LCD_ENVIA_BYTE(</span><span class="cpp1-number">1</span><span class="cpp1-symbol">,ch);</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">//Chama&nbsp;a&nbsp;função&nbsp;LCD_ENVIA_BYTE&nbsp;para&nbsp;enviar
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">//..o&nbsp;valor&nbsp;1&nbsp;para&nbsp;escrita&nbsp;de&nbsp;um&nbsp;caracter
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">//..somente&nbsp;no&nbsp;LCD
+</span><span class="cpp1-symbol">}
+</span></code></pre><!--EndFragment--></body>
+</html>

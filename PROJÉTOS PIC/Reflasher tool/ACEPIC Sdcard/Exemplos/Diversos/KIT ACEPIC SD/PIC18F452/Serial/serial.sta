@@ -1,0 +1,47 @@
+
+ROM used: 478 (1%)
+          478 (1%) including unused fragments
+
+          1 Average locations per line
+          24 Average locations per statement
+
+RAM used: 14 (1%) at main() level
+          22 (1%) worst case
+
+Stack used: 2 worst case (out of 31 total available)
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   45    20 100  serial.c
+  333     0   0  C:\Arquivos de programas\PICC\devices\18F452.h
+----- -----
+  378    20 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     40   4   1             @delay_ms1
+0      8   1   0   323  3.6  @PUTCHARI_BIU_1
+0     88   9   1   265  4.0  trata_serial
+0     28   3   0   260  1.9  @const63
+0    166  17   9   176  2.7  @PRINTF_LU_4800_31766_31767
+0    144  15   2   299  4.9  MAIN
+
+Program metrics:
+    Functions               5
+    Statements              20
+    Comments                95
+    Volume (V)              1924
+    Difficilty (D)          17.0
+    Effort to implement (E) 32653
+    Time to implement (T)   30 minutes
+    Est Delivered Bugs (B)  0
+    Cyclomatic Complexity   4
+    Maintainability (MI)    140
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-07FFE   474  32290  
+
+
+

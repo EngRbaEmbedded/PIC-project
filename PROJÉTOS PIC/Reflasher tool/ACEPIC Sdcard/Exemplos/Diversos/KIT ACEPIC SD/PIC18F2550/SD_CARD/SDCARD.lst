@@ -1,0 +1,4415 @@
+CCS PCH C Compiler, Version 4.057, 63712               26-set-09 15:04
+
+               Filename: H:\CDS Kits ACEPIC\CD ACEPIC SD\Programas\Exemplos\PIC18F2550\SD_CARD\SDCARD.lst
+
+               ROM used: 3712 bytes (11%)
+                         Largest free fragment is 29056
+               RAM used: 539 (26%) at main() level
+                         584 (29%) worst case
+               Stack:    7 locations
+
+*
+0000:  GOTO   0C90
+.................... ///////////////////////////////////////////////////////////////////////// 
+.................... ////                      ex_mmcsd.c                                 //// 
+.................... ////                                                                 //// 
+.................... //// Similar to ex_extee.c, an example that demonstrates             //// 
+.................... //// writing and reading to an MMC/SD card.                          //// 
+.................... ////                                                                 //// 
+.................... ///////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 2007 Custom Computer Services              //// 
+.................... //// This source code may only be used by licensed users of the CCS  //// 
+.................... //// C compiler.  This source code may only be distributed to other  //// 
+.................... //// licensed users of the CCS C compiler.  No other use,            //// 
+.................... //// reproduction or distribution is permitted without written       //// 
+.................... //// permission.  Derivative programs created using this software    //// 
+.................... //// in object code form are not restricted in any way.              //// 
+.................... ////                                                                 //// 
+.................... //// Modifications for ME333 Winter 2009 Lab 5 by                    //// 
+.................... ////      Colleen Fryer, Sean Wood, and Mat Kotowsky                 //// 
+.................... ////                                                                 //// 
+.................... ///////////////////////////////////////////////////////////////////////// 
+....................  
+....................  //These settings are for the CCS PICEEC development kit which contains 
+....................  //an MMC/SD connector. 
+....................  #include <18f2550.h>                // MODIFIED 
+.................... //////// Standard Header file for the PIC18F2550 device //////////////// 
+.................... #device PIC18F2550 
+.................... #list 
+....................  
+....................  #fuses HS,NOLVP,NOWDT,NOPROTECT     // MODIFIED 
+....................  #use delay(clock=8000000)          // MODIFIED 
+*
+0264:  MOVLW  02
+0266:  MOVWF  FEA
+0268:  MOVLW  18
+026A:  MOVWF  FE9
+026C:  MOVF   FEF,W
+026E:  BZ    028A
+0270:  MOVLW  02
+0272:  MOVWF  01
+0274:  CLRF   00
+0276:  DECFSZ 00,F
+0278:  BRA    0276
+027A:  DECFSZ 01,F
+027C:  BRA    0274
+027E:  MOVLW  97
+0280:  MOVWF  00
+0282:  DECFSZ 00,F
+0284:  BRA    0282
+0286:  DECFSZ FEF,F
+0288:  BRA    0270
+028A:  RETLW  00
+....................  #use rs232(baud=9600, UART1)       // MODIFIED hardware UART uses  RC6/TX and RC7/RX 
+....................  
+....................  #include <stdlib.h> // for atoi32 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 1996,2007 Custom Computer Services           //// 
+.................... //// This source code may only be used by licensed users of the CCS C  //// 
+.................... //// compiler.  This source code may only be distributed to other      //// 
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction //// 
+.................... //// or distribution is permitted without written permission.          //// 
+.................... //// Derivative programs created using this software in object code    //// 
+.................... //// form are not restricted in any way.                               //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+....................  
+.................... #ifndef _STDLIB 
+.................... #define _STDLIB 
+....................  
+.................... //--------------------------------------------------------------------------- 
+.................... // Definitions and types 
+.................... //--------------------------------------------------------------------------- 
+....................  
+.................... #ifndef RAND_MAX 
+.................... #define RAND_MAX  32767    // The value of which is the maximum value 
+....................                            // ... returned by the rand function 
+.................... #endif 
+....................  
+.................... #IF (sizeof(int16*)>1) 
+.................... #DEFINE LONG_POINTERS 1 
+.................... #ELSE  
+.................... #DEFINE LONG_POINTERS 0 
+.................... #ENDIF 
+....................  
+....................  
+.................... typedef struct { 
+....................    signed int quot; 
+....................    signed int rem; 
+.................... } div_t; 
+....................  
+.................... typedef struct { 
+....................    signed long quot; 
+....................    signed long rem; 
+.................... } ldiv_t; 
+....................  
+.................... #include <stddef.h> 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 1996,2003 Custom Computer Services           //// 
+.................... //// This source code may only be used by licensed users of the CCS C  //// 
+.................... //// compiler.  This source code may only be distributed to other      //// 
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction //// 
+.................... //// or distribution is permitted without written permission.          //// 
+.................... //// Derivative programs created using this software in object code    //// 
+.................... //// form are not restricted in any way.                               //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+....................  
+.................... #ifndef _STDDEF 
+....................  
+.................... #define _STDDEF 
+....................  
+.................... #if sizeof(unsigned int8 *)==1 
+.................... #define ptrdiff_t unsigned int8 
+.................... #else 
+.................... #define ptrdiff_t unsigned int16 
+.................... #endif 
+....................  
+.................... #define size_t unsigned int8 
+.................... #define wchar_t char 
+.................... #define NULL 0 
+....................  
+.................... #define offsetof(s,f) (offsetofbit(s,f)/8) 
+....................  
+.................... #endif 
+....................  
+....................  
+.................... //--------------------------------------------------------------------------- 
+.................... // String conversion functions 
+.................... //--------------------------------------------------------------------------- 
+....................  
+.................... /* Standard template: float32 atof(char * s) 
+....................  * converts the initial portion of the string s to a float. 
+....................  * returns the converted value if any, 0 otherwise 
+....................  */ 
+.................... float32 atof(char * s); 
+....................  
+....................  
+.................... #if defined(__PCD__) 
+.................... // The following functions only work on the 24 bit compiler 
+.................... // for the 30F, 33F, 24F and 24H parts 
+....................  
+.................... /* Standard template: float48 atof48(char * s) 
+....................  * converts the initial portion of the string s to a float. 
+....................  * returns the converted value if any, 0 otherwise 
+....................  */ 
+.................... float48 atof48(char * s); 
+....................  
+.................... /* Standard template: float64 atof64(char * s) 
+....................  * converts the initial portion of the string s to a float. 
+....................  * returns the converted value if any, 0 otherwise 
+....................  */ 
+.................... float64 atof64(char * s); 
+.................... #endif 
+.................... /* Standard template: float32 atoe(char * s) 
+....................  * converts the initial portion of the string s to a float. 
+....................  * returns the converted value if any, 0 otherwise 
+....................  * also handles E format numbers 
+....................  */ 
+.................... float32 atoe(char * s); 
+....................  
+.................... /* Standard template: signed int  atoi(char * s) 
+....................  * converts the initial portion of the string s to a signed int 
+....................  * returns the converted value if any, 0 otherwise 
+....................  */ 
+.................... signed int atoi(char *s); 
+....................  
+.................... /* Syntax: signed int32  atoi32(char * s) 
+....................    converts the initial portion of the string s to a signed int32 
+....................    returns the converted value if any, 0 otherwise*/ 
+.................... #if (sizeof(long)==4) 
+....................  #define atoi32(s) atol(s) 
+.................... #else  
+....................  signed int32 atoi32(char *s); 
+.................... #endif 
+....................  
+.................... #if defined(__PCD__) 
+.................... // The following functions only work on the 24 bit compiler 
+.................... // for the 30F, 33F, 24F and 24H parts 
+.................... /* Syntax: signed int48  atoi48(char * s) 
+....................    converts the initial portion of the string s to a signed int48 
+....................    returns the converted value if any, 0 otherwise*/ 
+....................     
+.................... signed int48 atoi48(char *s); 
+....................  
+.................... /* Syntax: signed int64  atoi64(char * s) 
+....................    converts the initial portion of the string s to a signed int64 
+....................    returns the converted value if any, 0 otherwise*/ 
+.................... signed int64 atoi64(char *s); 
+.................... #endif 
+....................  
+.................... /* Syntax: char *  itoa(signed int32 num, int8 base, char * s) 
+....................    converts the signed int32 to a string and 
+....................    returns the converted value if any, 0 otherwise*/ 
+.................... char * itoa(signed int32 num, unsigned int base, char * s); 
+....................  
+.................... /* Standard template: signed int16  atol(char * s) 
+....................  * converts the initial portion of the string s to a signed int16 
+....................  * returns the converted value if any, 0 otherwise 
+....................  */ 
+.................... signed long atol(char *s); 
+....................  
+.................... /* Standard template: float32 strtod(char * s,char *endptr) 
+....................  * converts the initial portion of the string s to a float32 
+....................  * returns the converted value if any, 0 otherwise 
+....................  * the final string is returned in the endptr, if endptr is not null 
+....................  */ 
+.................... #if !defined(__PCD__) 
+.................... float32 strtod(char *s,char *endptr); 
+.................... #endif 
+....................  
+.................... /* Standart template: float32 strto(char * s,char *endptr) 
+....................                       float48 strtof48(char *s,char *endptr); 
+....................                       float64 strtod(char *s,char *endptr); 
+....................  * converts the initial portion of the string s to a float32, float48 or float64, 
+....................  * returns the converted value if any, 0 otherwise 
+....................  * the final string is returned in the endptr, if endptr is not null                    
+.................... */ 
+.................... #if defined(__PCD__) 
+.................... float32 strtof(char *s,char *endptr); 
+.................... float48 strtof48(char *s,char *endptr); 
+.................... float64 strtod(char *s,char *endptr); 
+.................... #endif 
+....................  
+.................... /* Standard template: int16 strtoul(char * s,char *endptr,signed int base) 
+....................  * converts the initial portion of the string s, represented as an 
+....................  * integral value of radix base  to a signed long. 
+....................  * Returns the converted value if any, 0 otherwise 
+....................  * the final string is returned in the endptr, if endptr is not null 
+....................  */ 
+.................... signed long strtol(char *s,char *endptr, signed int base); 
+....................  
+.................... /* Standard template: int16 strtoul(char * s,char *endptr,signed int base) 
+....................  * converts the initial portion of the string s, represented as an 
+....................  * integral value of radix base to a unsigned long. 
+....................  * returns the converted value if any, 0 otherwise 
+....................  * the final string is returned in the endptr, if endptr is not null 
+....................  */ 
+.................... unsigned long strtoul(char *s,char *endptr, signed int base); 
+....................  
+.................... //--------------------------------------------------------------------------- 
+.................... // Pseudo-random sequence generation functions 
+.................... //--------------------------------------------------------------------------- 
+....................  
+.................... /* The rand function computes a sequence of pseudo-random integers in 
+....................  * the range 0 to RAND_MAX 
+....................  * 
+....................  * Parameters: 
+....................  *       (none) 
+....................  * 
+....................  * Returns: 
+....................  *       The pseudo-random integer 
+....................  */ 
+.................... int16 rand(void); 
+....................  
+.................... /* The srand function uses the argument as a seed for a new sequence of 
+....................  * pseudo-random numbers to be returned by subsequent calls to rand. 
+....................  * 
+....................  * Parameters: 
+....................  *       [in] seed: The seed value to start from. You might need to pass 
+....................  * 
+....................  * Returns: 
+....................  *       (none) 
+....................  * 
+....................  * Remarks 
+....................  *          The srand function sets the starting point for generating 
+....................  *       a series of pseudorandom integers. To reinitialize the 
+....................  *       generator, use 1 as the seed argument. Any other value for 
+....................  *       seed sets the generator to a random starting point. rand 
+....................  *       retrieves the pseudorandom numbers that are generated. 
+....................  *       Calling rand before any call to srand generates the same 
+....................  *       sequence as calling srand with seed passed as 1. 
+....................  *          Usually, you need to pass a time here from outer source 
+....................  *       so that the numbers will be different every time you run. 
+....................  */ 
+.................... void srand(unsigned int32 seed); 
+....................  
+.................... //--------------------------------------------------------------------------- 
+.................... // Memory management functions 
+.................... //--------------------------------------------------------------------------- 
+....................  
+.................... // Comming soon 
+....................  
+.................... //--------------------------------------------------------------------------- 
+.................... // Communication with the environment 
+.................... //--------------------------------------------------------------------------- 
+....................  
+.................... /* The function returns 0 always 
+....................  */ 
+.................... signed int8 system(char *string); 
+....................  
+.................... //--------------------------------------------------------------------------- 
+.................... // Searching and sorting utilities 
+.................... //--------------------------------------------------------------------------- 
+....................  
+.................... /* Performs a binary search of a sorted array.. 
+....................  * 
+....................  * Parameters: 
+....................  *       [in] key: Object to search for 
+....................  *       [in] base: Pointer to base of search data 
+....................  *       [in] num: Number of elements 
+....................  *       [in] width: Width of elements 
+....................  *       [in] compare: Function that compares two elements 
+....................  * 
+....................  * Returns: 
+....................  *       bsearch returns a pointer to an occurrence of key in the array pointed 
+....................  *       to by base. If key is not found, the function returns NULL. If the 
+....................  *       array is not in order or contains duplicate records with identical keys, 
+....................  *       the result is unpredictable. 
+....................  */ 
+.................... //void *bsearch(const void *key, const void *base, size_t num, size_t width, 
+.................... //              int (*compare)(const void *, const void *)); 
+....................  
+.................... /* Performs the shell-metzner sort (not the quick sort algorithm). The contents 
+....................  * of the array are sorted into ascending order according to a comparison 
+....................  * function pointed to by compar. 
+....................  * 
+....................  * Parameters: 
+....................  *       [in] base: Pointer to base of search data 
+....................  *       [in] num: Number of elements 
+....................  *       [in] width: Width of elements 
+....................  *       [in] compare: Function that compares two elements 
+....................  * 
+....................  * Returns: 
+....................  *       (none) 
+....................  */ 
+.................... //void *qsort(const void *base, size_t num, size_t width, 
+.................... //              int (*compare)(const void *, const void *)); 
+....................  
+.................... //--------------------------------------------------------------------------- 
+.................... // Integer arithmetic functions 
+.................... //--------------------------------------------------------------------------- 
+....................  
+.................... #define labs abs 
+....................  
+.................... div_t div(signed int numer, signed int denom); 
+.................... ldiv_t ldiv(signed long numer, signed long denom); 
+....................  
+.................... //--------------------------------------------------------------------------- 
+.................... // Multibyte character functions 
+.................... //--------------------------------------------------------------------------- 
+....................  
+.................... // Not supported 
+....................  
+.................... //--------------------------------------------------------------------------- 
+.................... // Multibyte string functions 
+.................... //--------------------------------------------------------------------------- 
+....................  
+.................... // Not supported 
+....................  
+....................  
+.................... //--------------------------------------------------------------------------- 
+.................... // Internal implementation 
+.................... //--------------------------------------------------------------------------- 
+....................  
+.................... #include <stddef.h> 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 1996,2003 Custom Computer Services           //// 
+.................... //// This source code may only be used by licensed users of the CCS C  //// 
+.................... //// compiler.  This source code may only be distributed to other      //// 
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction //// 
+.................... //// or distribution is permitted without written permission.          //// 
+.................... //// Derivative programs created using this software in object code    //// 
+.................... //// form are not restricted in any way.                               //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+....................  
+.................... #ifndef _STDDEF 
+....................  
+.................... #define _STDDEF 
+....................  
+.................... #if sizeof(unsigned int8 *)==1 
+.................... #define ptrdiff_t unsigned int8 
+.................... #else 
+.................... #define ptrdiff_t unsigned int16 
+.................... #endif 
+....................  
+.................... #define size_t unsigned int8 
+.................... #define wchar_t char 
+.................... #define NULL 0 
+....................  
+.................... #define offsetof(s,f) (offsetofbit(s,f)/8) 
+....................  
+.................... #endif 
+....................  
+.................... #include <string.h> 
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 1996,2003 Custom Computer Services            //// 
+.................... //// This source code may only be used by licensed users of the CCS C   //// 
+.................... //// compiler.  This source code may only be distributed to other       //// 
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction  //// 
+.................... //// or distribution is permitted without written permission.           //// 
+.................... //// Derivative programs created using this software in object code     //// 
+.................... //// form are not restricted in any way.                                //// 
+.................... //////////////////////////////////////////////////////////////////////////// 
+....................  
+.................... #ifndef _STRING 
+.................... #define _STRING 
+.................... #include <stddef.h> 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 1996,2003 Custom Computer Services           //// 
+.................... //// This source code may only be used by licensed users of the CCS C  //// 
+.................... //// compiler.  This source code may only be distributed to other      //// 
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction //// 
+.................... //// or distribution is permitted without written permission.          //// 
+.................... //// Derivative programs created using this software in object code    //// 
+.................... //// form are not restricted in any way.                               //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+....................  
+.................... #ifndef _STDDEF 
+....................  
+.................... #define _STDDEF 
+....................  
+.................... #if sizeof(unsigned int8 *)==1 
+.................... #define ptrdiff_t unsigned int8 
+.................... #else 
+.................... #define ptrdiff_t unsigned int16 
+.................... #endif 
+....................  
+.................... #define size_t unsigned int8 
+.................... #define wchar_t char 
+.................... #define NULL 0 
+....................  
+.................... #define offsetof(s,f) (offsetofbit(s,f)/8) 
+....................  
+.................... #endif 
+....................  
+.................... #include <ctype.h> 
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 1996,2003 Custom Computer Services            //// 
+.................... //// This source code may only be used by licensed users of the CCS C   //// 
+.................... //// compiler.  This source code may only be distributed to other       //// 
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction  //// 
+.................... //// or distribution is permitted without written permission.           //// 
+.................... //// Derivative programs created using this software in object code     //// 
+.................... //// form are not restricted in any way.                                //// 
+.................... //////////////////////////////////////////////////////////////////////////// 
+....................  
+.................... #ifndef _CTYPE 
+.................... #define _CTYPE 
+....................  
+.................... #define islower(x)  isamong(x,"abcdefghijklmnopqrstuvwxyz") 
+.................... #define isupper(x)  isamong(x,"ABCDEFGHIJKLMNOPQRSTUVWXYZ") 
+.................... #define isalnum(x)  isamong(x,"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz") 
+.................... #define isalpha(x)  isamong(x,"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz") 
+.................... #define isdigit(x)  isamong(x,"0123456789") 
+.................... #define isspace(x)  ((x)==' ') 
+.................... #define isxdigit(x) isamong(x,"0123456789ABCDEFabcdef") 
+.................... #define iscntrl(x)  ((x)<' ') 
+.................... #define isprint(x)  ((x)>=' ') 
+.................... #define isgraph(x)  ((x)>' ') 
+.................... #define ispunct(x)  (((x)>' ')&&!isalnum(x)) 
+....................  
+.................... #endif 
+....................  
+....................  
+....................  
+....................  
+....................  
+.................... ////////////////////////////////////////////// 
+.................... //// Uncomment the following define to    //// 
+.................... //// allow some functions to use a        //// 
+.................... //// quicker algorithm, but use more ROM  //// 
+.................... ////                                      //// 
+.................... //// #define FASTER_BUT_MORE_ROM          //// 
+.................... ////////////////////////////////////////////// 
+....................  
+....................  
+....................  
+.................... /*Copying functions*/ 
+.................... /* standard template: 
+....................    void *memmove(void *s1, void *s2, size_t n). 
+....................    Copies max of n characters safely (not following ending '\0') 
+....................    from s2 in s1; if s2 has less than n characters, appends 0 */ 
+....................  
+.................... char *memmove(void *s1,char *s2,size_t n) 
+.................... { 
+....................    char *sc1; 
+....................    char *sc2; 
+....................    sc1=s1; 
+....................    sc2=s2; 
+....................    if(sc2<sc1 && sc1 <sc2 +n) 
+....................       for(sc1+=n,sc2+=n;0<n;--n) 
+....................          *--sc1=*--sc2; 
+....................    else 
+....................       for(;0<n;--n) 
+....................          *sc1++=*sc2++; 
+....................   return s1; 
+....................   } 
+....................  
+.................... /* compiler ignored the name 'strcpy()'; perhaps, it's reserved? 
+....................    Standard template: char *strcpy(char *s1, const char *s2) 
+....................    copies the string s2 including the null character to s1*/ 
+....................  
+.................... char *strcopy(char *s1, char *s2) 
+.................... { 
+....................   char *s; 
+....................  
+....................   for (s = s1; *s2 != 0; s++, s2++) { 
+....................      *s = *s2; 
+....................   } 
+....................   *s = *s2; 
+....................   return(s1); 
+.................... } 
+....................  
+.................... /* standard template: 
+....................    char *strncpy(char *s1, const char *s2, size_t n). 
+....................    Copies max of n characters (not following ending '\0') 
+....................    from s2 in s1; if s2 has less than n characters, appends 0 */ 
+....................  
+.................... char *strncpy(char *s1, char *s2, size_t n) 
+.................... { 
+....................   char *s; 
+....................  
+....................   for (s = s1; n > 0 && *s2 != '\0'; n--) 
+....................      *s++ = *s2++; 
+....................   for (; n > 0; n--) 
+....................      *s++ = '\0'; 
+....................  
+....................   return(s1); 
+.................... } 
+.................... /***********************************************************/ 
+....................  
+.................... /*concatenation functions*/ 
+.................... /* standard template: char *strcat(char *s1, const char *s2) 
+.................... appends s2 to s1*/ 
+....................  
+.................... char *strcat(char *s1, char *s2) 
+.................... { 
+....................    char *s; 
+....................  
+....................    for (s = s1; *s != '\0'; ++s); 
+....................    while(*s2 != '\0') 
+....................    { 
+....................       *s = *s2; 
+....................       ++s; 
+....................       ++s2; 
+....................    } 
+....................  
+....................    *s = '\0'; 
+....................    return(s1); 
+.................... } 
+.................... /* standard template: char *strncat(char *s1, char *s2,size_t n) 
+.................... appends not more than n characters from s2 to s1*/ 
+....................  
+.................... char *strncat(char *s1, char *s2, size_t n) 
+.................... { 
+....................    char *s; 
+....................  
+....................    for (s = s1; *s != '\0'; ++s); 
+....................    while(*s2 != '\0' && 0<n) 
+....................    { 
+....................       *s = *s2; 
+....................       ++s; 
+....................       ++s2; 
+....................       --n; 
+....................    } 
+....................  
+....................    *s = '\0'; 
+....................    return(s1); 
+.................... } 
+....................  
+.................... /***********************************************************/ 
+....................  
+....................  
+.................... /*comparison functions*/ 
+.................... /* standard template: signed int memcmp(void *s1, void *s2). 
+....................    Compares s1 & s2; returns -1 if s1<s2, 0 if s1=s2, 1 if s1>s2 */ 
+....................  
+.................... signed int8 memcmp(void * s1,char *s2,size_t n) 
+.................... { 
+.................... char *su1, *su2; 
+.................... for(su1=s1, su2=s2; 0<n; ++su1, ++su2, --n) 
+.................... { 
+....................    if(*su1!=*su2) 
+....................       return ((*su1<*su2)?-1:+1); 
+.................... } 
+.................... return 0; 
+.................... } 
+....................  
+.................... /* standard template: int strcmp(const char *s1, const char *s2). 
+....................    Compares s1 & s2; returns -1 if s1<s2, 0 if s1=s2, 1 if s1>s2 */ 
+....................  
+.................... signed int8 strcmp(char *s1, char *s2) 
+.................... { 
+....................    for (; *s1 == *s2; s1++, s2++) 
+....................       if (*s1 == '\0') 
+....................          return(0); 
+....................    return((*s1 < *s2) ? -1: 1); 
+.................... } 
+.................... /* standard template: int strcoll(const char *s1, const char *s2). 
+....................    Compares s1 & s2; returns -1 if s1<s2, 0 if s1=s2, 1 if s1>s2 */ 
+....................  
+.................... signed int8 strcoll(char *s1, char *s2) 
+.................... { 
+....................    for (; *s1 == *s2; s1++, s2++) 
+....................       if (*s1 == '\0') 
+....................          return(0); 
+....................    return((*s1 < *s2) ? -1: 1); 
+.................... } 
+....................  
+.................... /* standard template: 
+....................    int strncmp(const char *s1, const char *s2, size_t n). 
+....................    Compares max of n characters (not following 0) from s1 to s2; 
+....................    returns same as strcmp */ 
+....................  
+.................... signed int8 strncmp(char *s1, char *s2, size_t n) 
+.................... { 
+....................    for (; n > 0; s1++, s2++, n--) 
+....................       if (*s1 != *s2) 
+....................          return((*s1 <*s2) ? -1: 1); 
+....................       else if (*s1 == '\0') 
+....................          return(0); 
+....................    return(0); 
+.................... } 
+.................... /* standard template: 
+....................    int strxfrm(const char *s1, const char *s2, size_t n). 
+....................    transforms maximum of n characters from s2 and places them into s1*/ 
+.................... size_t strxfrm(char *s1, char *s2, size_t n) 
+.................... { 
+....................   char *s; 
+....................   unsigned int8 n1; 
+....................   n1=n; 
+....................   for (s = s1; n > 0 && *s2 != '\0'; n--) 
+....................      *s++ = *s2++; 
+....................   for (; n > 0; n--) 
+....................      *s++ = '\0'; 
+....................  
+....................   return(n1); 
+.................... } 
+....................  
+....................  
+....................  
+....................  
+....................  
+.................... /***********************************************************/ 
+.................... /*Search functions*/ 
+.................... /* standard template: void *memchr(const char *s, int c). 
+....................    Finds first occurrence of c in n characters of s */ 
+....................  
+.................... char *memchr(void *s,unsigned int8 c,size_t n) 
+.................... { 
+....................    char uc; 
+....................    char *su; 
+....................    uc=c; 
+....................    for(su=s;0<n;++su,--n) 
+....................       if(*su==uc) 
+....................       return su; 
+....................    return NULL; 
+.................... } 
+....................  
+.................... /* standard template: char *strchr(const char *s, int c). 
+....................    Finds first occurrence of c in s */ 
+....................  
+.................... char *strchr(char *s, unsigned int8 c) 
+.................... { 
+....................    for (; *s != c; s++) 
+....................       if (*s == '\0') 
+....................          return(0); 
+....................    return(s); 
+.................... } 
+.................... /* standard template: 
+....................    size_t strcspn(const char *s1, const char *s2). 
+....................    Computes length of max initial segment of s1 that 
+....................    consists entirely of characters NOT from s2*/ 
+....................  
+.................... unsigned int8 *strcspn(char *s1, char *s2) 
+.................... { 
+....................    char *sc1, *sc2; 
+....................  
+....................    for (sc1 = s1; *sc1 != 0; sc1++) 
+....................       for (sc2 = s2; *sc2 != 0; sc2++) 
+....................          if (*sc1 == *sc2) 
+....................             return(sc1 - s1); 
+....................    return(sc1 - s1); 
+.................... } 
+.................... /* standard template: 
+....................    char *strpbrk(const char *s1, const char *s2). 
+....................    Locates first occurence of any character from s2 in s1; 
+....................    returns s1 if s2 is empty string */ 
+....................  
+.................... char *strpbrk(char *s1, char *s2) 
+.................... { 
+....................    char *sc1, *sc2; 
+....................  
+....................    for (sc1 = s1; *sc1 != 0; sc1++) 
+....................       for (sc2 = s2; *sc2 != 0; sc2++) 
+....................          if (*sc1 == *sc2) 
+....................             return(sc1); 
+....................    return(0); 
+.................... } 
+....................  
+....................  
+.................... /* standard template: char *strrchr(const char *s, int c). 
+....................    Finds last occurrence of c in s */ 
+....................  
+.................... char *strrchr(char *s, unsigned int8 c) 
+.................... { 
+....................    char *p; 
+....................  
+....................    for (p = 0; ; s++) 
+....................    { 
+....................       if (*s == c) 
+....................          p = s; 
+....................       if (*s == '\0') 
+....................          return(p); 
+....................    } 
+.................... } 
+.................... /* computes length of max initial segment of s1 consisting 
+....................    entirely of characters from s2 */ 
+....................  
+.................... unsigned int8 *strspn(char *s1, char *s2) 
+.................... { 
+....................    char *sc1, *sc2; 
+....................  
+....................    for (sc1 = s1; *sc1 != 0; sc1++) 
+....................       for (sc2 = s2; ; sc2++) 
+....................     if (*sc2 == '\0') 
+....................        return(sc1 - s1); 
+....................          else if (*sc1 == *sc2) 
+....................             break; 
+....................    return(sc1 - s1); 
+.................... } 
+.................... /* standard template: 
+....................    char *strstr(const char *s1, const char *s2); 
+....................    Locates first occurence of character sequence s2 in s1; 
+....................    returns 0 if s2 is empty string 
+....................  
+....................    Uncomment #define FASTER_BUT_MORE_ROM at the top of the 
+....................    file to use the faster algorithm */ 
+.................... char *strstr(char *s1, char *s2) 
+.................... { 
+....................    char *s, *t; 
+....................  
+....................    #ifdef FASTER_BUT_MORE_ROM 
+....................    if (*s2 == '\0') 
+....................          return(s1); 
+....................    #endif 
+....................  
+....................    while (*s1) 
+....................    { 
+....................       for(s = s1, t = s2; *t && (*s == *t); ++s, ++t); 
+....................  
+....................       if (*t == '\0') 
+....................          return s1; 
+....................       ++s1; 
+....................       #ifdef FASTER_BUT_MORE_ROM 
+....................          while(*s1 != '\0' && *s1 != *s2) 
+....................             ++s1; 
+....................       #endif 
+....................    } 
+....................    return 0; 
+.................... } 
+....................  
+.................... /* standard template: char *strtok(char *s1, const char *s2). 
+....................  
+....................    Finds next token in s1 delimited by a character from separator 
+....................    string s2 (which can be different from call to call).  First call 
+....................    starts at beginning of s1 searching for first character NOT 
+....................    contained in s2; returns 0 if none is found. 
+....................    If one is found, it is the start of first token (return value). 
+....................    Function then searches from there for a character contained in s2. 
+....................    If none is found, current token extends to end of s1, and subsequent 
+....................    searches for a token will return 0.  If one is found, it is 
+....................    overwritten by '\0', which terminates current token.  Function saves 
+....................    pointer to following character from which next search will start. 
+....................    Each subsequent call, with 0 as first argument, starts searching 
+....................    from saved pointer */ 
+....................  
+.................... char *strtok(char *s1, char *s2) 
+.................... { 
+....................    char *beg, *end; 
+....................    static char *save; 
+....................  
+....................    beg = (s1)? s1: save; 
+....................    beg += strspn(beg, s2); 
+....................    if (*beg == '\0') 
+....................    { 
+....................       *save = ' '; 
+....................       return(0); 
+....................    } 
+....................    end = strpbrk(beg, s2); 
+....................    if (*end != '\0') 
+....................    { 
+....................       *end = '\0'; 
+....................       end++; 
+....................    } 
+....................    save = end; 
+....................    return(beg); 
+.................... } 
+....................  
+.................... /*****************************************************************/ 
+.................... /*Miscellaneous functions*/ 
+.................... /* standard template 
+.................... maps error number in errnum to an error message string 
+.................... Returns: Pointer to string 
+.................... */ 
+.................... #ifdef _ERRNO 
+.................... char * strerror(unsigned int8 errnum) 
+.................... { 
+.................... char s[15]; 
+.................... switch( errnum) 
+.................... { 
+.................... case 0: 
+....................    strcpy(s,"no errors"); 
+....................    return s; 
+.................... case EDOM : 
+....................    strcpy(s,"domain error"); 
+....................    return s; 
+.................... case ERANGE: 
+....................    strcpy(s,"range error"); 
+....................    return s; 
+.................... } 
+.................... } 
+.................... #ENDIF 
+.................... /* standard template: size_t strlen(const char *s). 
+....................    Computes length of s1 (preceding terminating 0) */ 
+....................  
+.................... unsigned int8 *strlen(char *s) 
+.................... { 
+....................    char *sc; 
+....................  
+....................    for (sc = s; *sc != 0; sc++); 
+....................    return(sc - s); 
+.................... } 
+....................  
+.................... /* standard template: size_t stricmp(const char *s1, const char *s2). 
+....................    Compares s1 to s2 ignoring case (upper vs. lower) */ 
+....................  
+.................... signed int8 stricmp(char *s1, char *s2) 
+.................... { 
+....................  for(; *s1==*s2||(isalpha(*s1)&&isalpha(*s2)&&(*s1==*s2+32||*s2==*s1+32)); 
+....................     s1++, s2++) 
+....................     if (*s1 == '\0') 
+....................        return(0); 
+....................  return((*s1 < *s2) ? -1: 1); 
+.................... } 
+....................  
+....................  
+.................... /* standard template: char *strlwr(char *s). 
+....................    Replaces uppercase letters by lowercase; 
+....................    returns pointer to new string s */ 
+....................  
+.................... char *strlwr(char *s) 
+.................... { 
+....................    char *p; 
+....................  
+....................    for (p = s; *p != '\0'; p++) 
+....................       if (*p >= 'A' && *p <='Z') 
+....................          *p += 'a' - 'A'; 
+....................    return(s); 
+.................... } 
+....................  
+....................  
+.................... /************************************************************/ 
+....................  
+....................  
+.................... #endif 
+....................  
+....................  
+.................... div_t div(signed int numer, signed int denom) 
+.................... { 
+....................    div_t val; 
+....................    val.quot = numer / denom; 
+....................    val.rem = numer - (denom * val.quot); 
+....................    return (val); 
+.................... } 
+....................  
+.................... ldiv_t ldiv(signed long numer, signed long denom) 
+.................... { 
+....................    ldiv_t val; 
+....................    val.quot = numer / denom; 
+....................    val.rem = numer - (denom * val.quot); 
+....................    return (val); 
+.................... } 
+....................  
+.................... float32 atof(char * s) 
+.................... { 
+....................    float32 pow10 = 1.0; 
+....................    float32 result = 0.0; 
+....................    unsigned int8 sign = 0; 
+....................    char c; 
+....................    unsigned int8 ptr = 0; 
+....................  
+....................    c = s[ptr++]; 
+....................  
+....................    if ((c>='0' && c<='9') || c=='+' || c=='-' || c=='.') { 
+....................       if(c == '-') { 
+....................          sign = 1; 
+....................          c = s[ptr++]; 
+....................       } 
+....................       if(c == '+') 
+....................          c = s[ptr++]; 
+....................  
+....................       while((c >= '0' && c <= '9')) { 
+....................          result = 10*result + c - '0'; 
+....................          c = s[ptr++]; 
+....................       } 
+....................  
+....................       if (c == '.') { 
+....................          c = s[ptr++]; 
+....................          while((c >= '0' && c <= '9')) { 
+....................              pow10 = pow10*10; 
+....................              result += (c - '0')/pow10; 
+....................              c = s[ptr++]; 
+....................          } 
+....................       } 
+....................  
+....................    } 
+....................  
+....................    if (sign == 1) 
+....................       result = -1*result; 
+....................    return(result); 
+.................... } 
+....................  
+.................... #if defined(__PCD__) 
+....................  
+.................... float48 atof48(char * s) 
+.................... { 
+....................    float48 pow10 = 1.0; 
+....................    float48 result = 0.0; 
+....................    unsigned int8 sign = 0; 
+....................    char c; 
+....................    unsigned int8 ptr = 0; 
+....................  
+....................    c = s[ptr++]; 
+....................  
+....................    if ((c>='0' && c<='9') || c=='+' || c=='-' || c=='.') { 
+....................       if(c == '-') { 
+....................          sign = 1; 
+....................          c = s[ptr++]; 
+....................       } 
+....................       if(c == '+') 
+....................          c = s[ptr++]; 
+....................  
+....................       while((c >= '0' && c <= '9')) { 
+....................  #cdebug5      
+....................          result = 10*result + c - '0'; 
+....................          c = s[ptr++]; 
+....................       } 
+....................  
+....................       if (c == '.') { 
+....................          c = s[ptr++]; 
+....................          while((c >= '0' && c <= '9')) { 
+....................              pow10 = pow10*10;  
+....................              result += (c - '0')/pow10; 
+....................              c = s[ptr++]; 
+....................          } 
+....................       } 
+....................  
+....................    } 
+....................  
+....................    if (sign == 1) 
+....................       result = -1*result; 
+....................    return(result); 
+.................... } 
+....................  
+.................... float64 atof64(char * s) 
+.................... { 
+....................    float64 pow10 = 1.0; 
+....................    float64 result = 0.0; 
+....................    unsigned int8 sign = 0; 
+....................    char c; 
+....................    unsigned int8 ptr = 0; 
+....................  
+....................    c = s[ptr++]; 
+....................  
+....................    if ((c>='0' && c<='9') || c=='+' || c=='-' || c=='.') { 
+....................       if(c == '-') { 
+....................          sign = 1; 
+....................          c = s[ptr++]; 
+....................       } 
+....................       if(c == '+') 
+....................          c = s[ptr++]; 
+....................  
+....................       while((c >= '0' && c <= '9')) { 
+....................          result = 10*result + c - '0'; 
+....................          c = s[ptr++]; 
+....................       } 
+....................  
+....................       if (c == '.') { 
+....................          c = s[ptr++]; 
+....................          while((c >= '0' && c <= '9')) { 
+....................              pow10 = pow10*10; 
+....................              result += (c - '0')/pow10; 
+....................              c = s[ptr++]; 
+....................          } 
+....................       } 
+....................  
+....................    } 
+....................  
+....................    if (sign == 1) 
+....................       result = -1*result; 
+....................    return(result); 
+.................... } 
+.................... #endif 
+....................  
+.................... float32 atoe(char * s) 
+.................... { 
+....................    float32 pow10 = 1.0; 
+....................    float32 result = 0.0; 
+....................    unsigned int8 sign = 0; 
+....................    unsigned int8 expsign = 0; 
+....................    char c; 
+....................    unsigned int8 ptr = 0; 
+....................    unsigned int8 i; 
+....................    float32 exp = 1.0; 
+....................    unsigned int8 expcnt = 0; 
+....................  
+....................    c = s[ptr++]; 
+....................  
+....................    if ((c>='0' && c<='9') || c=='+' || c=='-' || c=='.' || c=='E' || c=='e') { 
+....................       if(c == '-') { 
+....................          sign = 1; 
+....................          c = s[ptr++]; 
+....................       } 
+....................       if(c == '+') 
+....................          c = s[ptr++]; 
+....................  
+....................       while((c >= '0' && c <= '9')) { 
+....................          result = 10*result + c - '0'; 
+....................          c = s[ptr++]; 
+....................       } 
+....................  
+....................       if (c == '.') { 
+....................          c = s[ptr++]; 
+....................          while((c >= '0' && c <= '9')) { 
+....................              pow10 = pow10*10; 
+....................              result += (c - '0')/pow10; 
+....................              c = s[ptr++]; 
+....................          } 
+....................       } 
+....................  
+....................       // Handling the exponent 
+....................       if (c=='e' || c=='E') { 
+....................          c = s[ptr++]; 
+....................  
+....................          if(c == '-') { 
+....................             expsign = 1; 
+....................             c = s[ptr++]; 
+....................          } 
+....................          if(c == '+') 
+....................             c = s[ptr++]; 
+....................  
+....................          while((c >= '0' && c <= '9')) { 
+....................             expcnt = 10*expcnt + c - '0'; 
+....................             c = s[ptr++]; 
+....................          } 
+....................  
+....................          for(i=0;i<expcnt;i++) 
+....................             exp*=10; 
+....................  
+....................          if(expsign==1) 
+....................             result/=exp; 
+....................          else 
+....................             result*=exp; 
+....................       } 
+....................    } 
+....................  
+....................    if (sign == 1) 
+....................       result = -1*result; 
+....................    return(result); 
+.................... } 
+....................  
+.................... signed int atoi(char *s) 
+.................... { 
+....................    signed int result; 
+....................    unsigned int sign, base, index; 
+....................    char c; 
+....................  
+....................    index = 0; 
+....................    sign = 0; 
+....................    base = 10; 
+....................    result = 0; 
+....................  
+....................    if (!s) 
+....................       return 0; 
+....................    // Omit all preceeding alpha characters 
+....................    c = s[index++]; 
+....................  
+....................    // increase index if either positive or negative sign is detected 
+....................    if (c == '-') 
+....................    { 
+....................       sign = 1;         // Set the sign to negative 
+....................       c = s[index++]; 
+....................    } 
+....................    else if (c == '+') 
+....................    { 
+....................       c = s[index++]; 
+....................    } 
+....................  
+....................    if (c >= '0' && c <= '9') 
+....................    { 
+....................  
+....................       // Check for hexa number 
+....................       if (c == '0' && (s[index] == 'x' || s[index] == 'X')) 
+....................       { 
+....................          base = 16; 
+....................          index++; 
+....................          c = s[index++]; 
+....................       } 
+....................  
+....................       // The number is a decimal number 
+....................       if (base == 10) 
+....................       { 
+....................          while (c >= '0' && c <= '9') 
+....................          { 
+....................             result = 10*result + (c - '0'); 
+....................             c = s[index++]; 
+....................          } 
+....................       } 
+....................       else if (base == 16)    // The number is a hexa number 
+....................       { 
+....................          c = toupper(c); 
+....................          while ( (c >= '0' && c <= '9') || (c >= 'A' && c<='F')) 
+....................          { 
+....................             if (c >= '0' && c <= '9') 
+....................                result = (result << 4) + (c - '0'); 
+....................             else 
+....................                result = (result << 4) + (c - 'A' + 10); 
+....................  
+....................             c = s[index++]; 
+....................             c = toupper(c); 
+....................          } 
+....................       } 
+....................    } 
+....................  
+....................    if (sign == 1 && base == 10) 
+....................        result = -result; 
+....................  
+....................    return(result); 
+.................... } 
+....................  
+.................... signed long atol(char *s) 
+.................... { 
+....................    signed long result; 
+....................    unsigned int sign, base, index; 
+....................    char c; 
+....................  
+....................    index = 0; 
+....................    sign = 0; 
+....................    base = 10; 
+....................    result = 0; 
+....................  
+....................    if (!s) 
+....................       return 0; 
+....................    c = s[index++]; 
+....................  
+....................    // increase index if either positive or negative sign is detected 
+....................    if (c == '-') 
+....................    { 
+....................       sign = 1;         // Set the sign to negative 
+....................       c = s[index++]; 
+....................    } 
+....................    else if (c == '+') 
+....................    { 
+....................       c = s[index++]; 
+....................    } 
+....................  
+....................    if (c >= '0' && c <= '9') 
+....................    { 
+....................       if (c == '0' && (s[index] == 'x' || s[index] == 'X')) 
+....................       { 
+....................          base = 16; 
+....................          index++; 
+....................          c = s[index++]; 
+....................       } 
+....................  
+....................       // The number is a decimal number 
+....................       if (base == 10) 
+....................       { 
+....................          while (c >= '0' && c <= '9') 
+....................          { 
+....................             result = 10*result + (c - '0'); 
+....................             c = s[index++]; 
+....................          } 
+....................       } 
+....................       else if (base == 16)    // The number is a hexa number 
+....................       { 
+....................          c = toupper(c); 
+....................          while ( (c >= '0' && c <= '9') || (c >= 'A' && c <='F')) 
+....................          { 
+....................             if (c >= '0' && c <= '9') 
+....................                result = (result << 4) + (c - '0'); 
+....................             else 
+....................                result = (result << 4) + (c - 'A' + 10); 
+....................  
+....................             c = s[index++];c = toupper(c); 
+....................          } 
+....................       } 
+....................    } 
+....................  
+....................    if (base == 10 && sign == 1) 
+....................       result = -result; 
+....................  
+....................    return(result); 
+.................... } 
+....................  
+.................... /* A fast routine to multiply by 10 
+....................  */ 
+.................... signed int32 mult_with10(int32 num) 
+.................... { 
+....................    return ( (num << 1) + (num << 3) ); 
+.................... } 
+....................  
+.................... #if sizeof(long)==2 
+.................... signed int32 atoi32(char *s) 
+.................... { 
+....................    signed int32 result; 
+....................    int8 sign, base, index; 
+....................    char c; 
+....................  
+....................    index = 0; 
+....................    sign = 0; 
+....................    base = 10; 
+....................    result = 0; 
+....................  
+....................    if (!s) 
+....................       return 0; 
+....................    c = s[index++]; 
+....................  
+....................    // increase index if either positive or negative sign is detected 
+....................    if (c == '-') 
+....................    { 
+....................       sign = 1;         // Set the sign to negative 
+....................       c = s[index++]; 
+....................    } 
+....................    else if (c == '+') 
+....................    { 
+....................       c = s[index++]; 
+....................    } 
+....................  
+....................    if (c >= '0' && c <= '9') 
+....................    { 
+....................       if (c == '0' && (s[index] == 'x' || s[index] == 'X')) 
+....................       { 
+....................          base = 16; 
+....................          index++; 
+....................          c = s[index++]; 
+....................       } 
+....................  
+....................       // The number is a decimal number 
+....................       if (base == 10) 
+....................       { 
+....................          while (c >= '0' && c <= '9') { 
+....................             result = (result << 1) + (result << 3);  // result *= 10; 
+....................             result += (c - '0'); 
+....................             c = s[index++]; 
+....................          } 
+....................       } 
+....................       else if (base == 16)    // The number is a hexa number 
+....................       { 
+....................          c = toupper(c); 
+....................          while ((c >= '0' && c <= '9') || (c >= 'A' && c <='F')) 
+....................          { 
+....................             if (c >= '0' && c <= '9') 
+....................                result = (result << 4) + (c - '0'); 
+....................             else 
+....................                result = (result << 4) + (c - 'A' + 10); 
+....................  
+....................             c = s[index++];c = toupper(c); 
+....................          } 
+....................       } 
+....................    } 
+....................  
+....................    if (base == 10 && sign == 1) 
+....................       result = -result; 
+....................  
+....................    return(result); 
+.................... } 
+.................... #endif 
+....................  
+.................... #if defined(__PCD__) 
+....................  
+.................... signed int48 atoi48(char *s) 
+.................... { 
+....................    signed int48 result; 
+....................    int8 sign, base, index; 
+....................    char c; 
+....................  
+....................    index = 0; 
+....................    sign = 0; 
+....................    base = 10; 
+....................    result = 0; 
+....................  
+....................    if (!s) 
+....................       return 0; 
+....................    c = s[index++]; 
+....................  
+....................    // increase index if either positive or negative sign is detected 
+....................    if (c == '-') 
+....................    { 
+....................       sign = 1;         // Set the sign to negative 
+....................       c = s[index++]; 
+....................    } 
+....................    else if (c == '+') 
+....................    { 
+....................       c = s[index++]; 
+....................    } 
+....................  
+....................    if (c >= '0' && c <= '9') 
+....................    { 
+....................       if (c == '0' && (s[index] == 'x' || s[index] == 'X')) 
+....................       { 
+....................          base = 16; 
+....................          index++; 
+....................          c = s[index++]; 
+....................       } 
+....................  
+....................       // The number is a decimal number 
+....................       if (base == 10) 
+....................       { 
+....................          while (c >= '0' && c <= '9') { 
+....................             result = (result << 1) + (result << 3);  // result *= 10; 
+....................             result += (c - '0'); 
+....................             c = s[index++]; 
+....................          } 
+....................       } 
+....................       else if (base == 16)    // The number is a hexa number 
+....................       { 
+....................          c = toupper(c); 
+....................          while ((c >= '0' && c <= '9') || (c >= 'A' && c <='F')) 
+....................          { 
+....................             if (c >= '0' && c <= '9') 
+....................                result = (result << 4) + (c - '0'); 
+....................             else 
+....................                result = (result << 4) + (c - 'A' + 10); 
+....................  
+....................             c = s[index++];c = toupper(c); 
+....................          } 
+....................       } 
+....................    } 
+....................  
+....................    if (base == 10 && sign == 1) 
+....................       result = -result; 
+....................  
+....................    return(result); 
+.................... } 
+....................  
+.................... signed int64 atoi64(char *s) 
+.................... { 
+....................    signed int64 result; 
+....................    int8 sign, base, index; 
+....................    char c; 
+....................  
+....................    index = 0; 
+....................    sign = 0; 
+....................    base = 10; 
+....................    result = 0; 
+....................  
+....................    if (!s) 
+....................       return 0; 
+....................    c = s[index++]; 
+....................  
+....................    // increase index if either positive or negative sign is detected 
+....................    if (c == '-') 
+....................    { 
+....................       sign = 1;         // Set the sign to negative 
+....................       c = s[index++]; 
+....................    } 
+....................    else if (c == '+') 
+....................    { 
+....................       c = s[index++]; 
+....................    } 
+....................  
+....................    if (c >= '0' && c <= '9') 
+....................    { 
+....................       if (c == '0' && (s[index] == 'x' || s[index] == 'X')) 
+....................       { 
+....................          base = 16; 
+....................          index++; 
+....................          c = s[index++]; 
+....................       } 
+....................  
+....................       // The number is a decimal number 
+....................       if (base == 10) 
+....................       { 
+....................          while (c >= '0' && c <= '9') { 
+....................             result = (result << 1) + (result << 3);  // result *= 10; 
+....................             result += (c - '0'); 
+....................             c = s[index++]; 
+....................          } 
+....................       } 
+....................       else if (base == 16)    // The number is a hexa number 
+....................       { 
+....................          c = toupper(c); 
+....................          while ((c >= '0' && c <= '9') || (c >= 'A' && c <='F')) 
+....................          { 
+....................             if (c >= '0' && c <= '9') 
+....................                result = (result << 4) + (c - '0'); 
+....................             else 
+....................                result = (result << 4) + (c - 'A' + 10); 
+....................  
+....................             c = s[index++];c = toupper(c); 
+....................          } 
+....................       } 
+....................    } 
+....................  
+....................    if (base == 10 && sign == 1) 
+....................       result = -result; 
+....................  
+....................    return(result); 
+.................... } 
+.................... #endif 
+....................  
+.................... char * itoa(signed int32 num, unsigned int base, char * s) 
+.................... { 
+....................      unsigned int32 temp=1; 
+....................      unsigned int8 i,sign=0,cnt=0; 
+....................      char c; 
+....................  
+....................      if(num<0) { 
+....................          sign=1;        // Check for negative number 
+....................          num*=-1; 
+....................      } 
+....................  
+....................      while(temp>0) { 
+....................          temp=(num/base); 
+....................          s[cnt]=(num%base)+'0';    // Conversion 
+....................  
+....................          if(s[cnt]>0x39) 
+....................             s[cnt]+=0x7; 
+....................  
+....................          cnt++; 
+....................          num=temp; 
+....................      } 
+....................  
+....................      if(sign==1) { 
+....................          s[cnt]=0x2D;      // Negative sign 
+....................          cnt++; 
+....................      } 
+....................  
+....................      for(i = 0;i<(int8)(cnt/2);i++) { 
+....................  
+....................          c=s[i]; 
+....................          s[i]=s[cnt-i-1];        // Reverse the number 
+....................          s[cnt-i-1]=c; 
+....................      } 
+....................      s[cnt]='\0';     // End the string 
+....................      return s; 
+.................... } 
+....................  
+.................... #if !defined(__PCD__) 
+.................... float32 strtod(char *s,char *endptr) { 
+....................    float32 pow10 = 1.0; 
+....................    float32 result = 0.0; 
+....................    unsigned int8 sign = 0, point = 0; 
+....................    char c; 
+....................    unsigned int8 ptr = 0; 
+....................  
+....................    if (!s) 
+....................       return 0; 
+....................    c=s[ptr++]; 
+....................  
+....................  
+....................    while((c>='0' && c<='9') || c=='+' || c=='-' || c=='.') { 
+....................       if(c == '-') { 
+....................          sign = 1; 
+....................          c = s[ptr++]; 
+....................       } 
+....................  
+....................       while((c >= '0' && c <= '9') && point == 0) { 
+....................          result = 10*result + c - '0'; 
+....................          c = s[ptr++]; 
+....................       } 
+....................  
+....................       if (c == '.') { 
+....................          point = 1; 
+....................          c = s[ptr++]; 
+....................       } 
+....................  
+....................       while((c >= '0' && c <= '9') && point == 1) { 
+....................          pow10 = pow10*10; 
+....................          result += (c - '0')/pow10; 
+....................          c = s[ptr++]; 
+....................       } 
+....................  
+....................       if (c == '+') { 
+....................          c = s[ptr++]; 
+....................       } 
+....................    } 
+....................  
+....................    if (sign == 1) 
+....................       result = -1*result; 
+....................    if(endptr) 
+....................    { 
+....................       if (ptr) { 
+....................          ptr--; 
+....................        #IF LONG_POINTERS  
+....................          *((long *)endptr)= s+ptr;  
+....................        #ELSE 
+....................          *((char *)endptr)=s+ptr; 
+....................        #ENDIF 
+....................       } 
+....................       else 
+....................       { 
+....................       #IF LONG_POINTERS 
+....................       *((long *)endptr)= s;  
+....................       #ELSE 
+....................       *((char *)endptr)=s; 
+....................       #ENDIF 
+....................       } 
+....................    } 
+....................  
+....................    return(result); 
+.................... } 
+.................... #endif 
+....................  
+.................... #if defined(__PCD__) 
+.................... float32 strtof(char *s,char *endptr) 
+.................... { 
+....................    float32 pow10 = 1.0; 
+....................    float32 result = 0.0; 
+....................    unsigned int8 sign = 0, point = 0; 
+....................    char c; 
+....................    unsigned int8 ptr = 0; 
+....................  
+....................    if (!s) 
+....................       return 0; 
+....................    c=s[ptr++]; 
+....................  
+....................  
+....................    while((c>='0' && c<='9') || c=='+' || c=='-' || c=='.') { 
+....................       if(c == '-') { 
+....................          sign = 1; 
+....................          c = s[ptr++]; 
+....................       } 
+....................  
+....................       while((c >= '0' && c <= '9') && point == 0) { 
+....................          result = 10*result + c - '0'; 
+....................          c = s[ptr++]; 
+....................       } 
+....................  
+....................       if (c == '.') { 
+....................          point = 1; 
+....................          c = s[ptr++]; 
+....................       } 
+....................  
+....................       while((c >= '0' && c <= '9') && point == 1) { 
+....................          pow10 = pow10*10; 
+....................          result += (c - '0')/pow10; 
+....................          c = s[ptr++]; 
+....................       } 
+....................  
+....................       if (c == '+') { 
+....................          c = s[ptr++]; 
+....................       } 
+....................    } 
+....................  
+....................    if (sign == 1) 
+....................       result = -1*result; 
+....................    if(endptr) 
+....................    { 
+....................       if (ptr) { 
+....................          ptr--; 
+....................        #IF LONG_POINTERS  
+....................          *((long *)endptr)= s+ptr;  
+....................        #ELSE 
+....................          *((char *)endptr)=s+ptr; 
+....................        #ENDIF 
+....................       } 
+....................       else 
+....................       { 
+....................       #IF LONG_POINTERS 
+....................       *((long *)endptr)= s;  
+....................       #ELSE 
+....................       *((char *)endptr)=s; 
+....................       #ENDIF 
+....................       } 
+....................    } 
+....................  
+....................    return(result); 
+.................... } 
+....................  
+.................... float48 strtof48(char *s,char *endptr) 
+.................... { 
+....................    float48 pow10 = 1.0; 
+....................    float48 result = 0.0; 
+....................    unsigned int8 sign = 0, point = 0; 
+....................    char c; 
+....................    unsigned int8 ptr = 0; 
+....................  
+....................    if (!s) 
+....................       return 0; 
+....................    c=s[ptr++]; 
+....................  
+....................  
+....................    while((c>='0' && c<='9') || c=='+' || c=='-' || c=='.') { 
+....................       if(c == '-') { 
+....................          sign = 1; 
+....................          c = s[ptr++]; 
+....................       } 
+....................  
+....................       while((c >= '0' && c <= '9') && point == 0) { 
+....................          result = 10*result + c - '0'; 
+....................          c = s[ptr++]; 
+....................       } 
+....................  
+....................       if (c == '.') { 
+....................          point = 1; 
+....................          c = s[ptr++]; 
+....................       } 
+....................  
+....................       while((c >= '0' && c <= '9') && point == 1) { 
+....................          pow10 = pow10*10; 
+....................          result += (c - '0')/pow10; 
+....................          c = s[ptr++]; 
+....................       } 
+....................  
+....................       if (c == '+') { 
+....................          c = s[ptr++]; 
+....................       } 
+....................    } 
+....................  
+....................    if (sign == 1) 
+....................       result = -1*result; 
+....................    if(endptr) 
+....................    { 
+....................       if (ptr) { 
+....................          ptr--; 
+....................        #IF LONG_POINTERS  
+....................          *((long *)endptr)= s+ptr;  
+....................        #ELSE 
+....................          *((char *)endptr)=s+ptr; 
+....................        #ENDIF 
+....................       } 
+....................       else 
+....................       { 
+....................       #IF LONG_POINTERS 
+....................       *((long *)endptr)= s;  
+....................       #ELSE 
+....................       *((char *)endptr)=s; 
+....................       #ENDIF 
+....................       } 
+....................    } 
+....................  
+....................    return(result); 
+.................... } 
+....................  
+.................... float64 strtod(char *s,char *endptr) 
+.................... { 
+....................    float64 pow10 = 1.0; 
+....................    float64 result = 0.0; 
+....................    unsigned int8 sign = 0, point = 0; 
+....................    char c; 
+....................    unsigned int8 ptr = 0; 
+....................  
+....................    if (!s) 
+....................       return 0; 
+....................    c=s[ptr++]; 
+....................  
+....................  
+....................    while((c>='0' && c<='9') || c=='+' || c=='-' || c=='.') { 
+....................       if(c == '-') { 
+....................          sign = 1; 
+....................          c = s[ptr++]; 
+....................       } 
+....................  
+....................       while((c >= '0' && c <= '9') && point == 0) { 
+....................          result = 10*result + c - '0'; 
+....................          c = s[ptr++]; 
+....................       } 
+....................  
+....................       if (c == '.') { 
+....................          point = 1; 
+....................          c = s[ptr++]; 
+....................       } 
+....................  
+....................       while((c >= '0' && c <= '9') && point == 1) { 
+....................          pow10 = pow10*10; 
+....................          result += (c - '0')/pow10; 
+....................          c = s[ptr++]; 
+....................       } 
+....................  
+....................       if (c == '+') { 
+....................          c = s[ptr++]; 
+....................       } 
+....................    } 
+....................  
+....................    if (sign == 1) 
+....................       result = -1*result; 
+....................    if(endptr) 
+....................    { 
+....................       if (ptr) { 
+....................          ptr--; 
+....................        #IF LONG_POINTERS  
+....................          *((long *)endptr)= s+ptr;  
+....................        #ELSE 
+....................          *((char *)endptr)=s+ptr; 
+....................        #ENDIF 
+....................       } 
+....................       else 
+....................       { 
+....................       #IF LONG_POINTERS 
+....................       *((long *)endptr)= s;  
+....................       #ELSE 
+....................       *((char *)endptr)=s; 
+....................       #ENDIF 
+....................       } 
+....................    } 
+....................  
+....................    return(result); 
+.................... } 
+.................... #endif 
+....................  
+.................... unsigned long strtoul(char *s, char *endptr, signed int base) 
+.................... { 
+....................    char *sc,*s1,*sd; 
+....................    unsigned long x=0; 
+....................    char sign; 
+....................    char digits[]="0123456789abcdefghijklmnopqstuvwxyz"; 
+....................    for(sc=s;isspace(*sc);++sc); 
+....................    sign=*sc=='-'||*sc=='+'?*sc++:'+'; 
+....................    if(sign=='-' || base <0 || base ==1|| base >36) // invalid base 
+....................    goto StrtoulGO; 
+....................  
+....................    else if (base) 
+....................    { 
+....................       if(base==16 && *sc =='0'&&(sc[1]=='x' || sc[1]=='X')) 
+....................          sc+=2; 
+....................       if(base==8 && *sc =='0') 
+....................          sc+=1; 
+....................       if(base==2 && *sc =='0'&&sc[1]=='b') 
+....................          sc+=2; 
+....................  
+....................    } 
+....................    else if(*sc!='0') // base is 0, find base 
+....................       base=10; 
+....................    else if (sc[1]=='x' || sc[1]=='X') 
+....................       base =16,sc+=2; 
+....................    else if(sc[1]=='b') 
+....................       base=2,sc+=2; 
+....................    else 
+....................       base=8; 
+....................    for (s1=sc;*sc=='0';++sc);// skip leading zeroes 
+....................    sd=memchr(digits,tolower(*sc),base); 
+....................    for(; sd!=0; ) 
+....................    { 
+....................       x=x*base+(int16)(sd-digits); 
+....................       ++sc; 
+....................       sd=memchr(digits,tolower(*sc),base); 
+....................    } 
+....................    if(s1==sc) 
+....................    { 
+....................    StrtoulGO: 
+....................       if (endptr) 
+....................       { 
+....................          #IF LONG_POINTERS 
+....................          *((long *)endptr)= s;  
+....................          #ELSE 
+....................          *((char *)endptr)=s; 
+....................          #ENDIF 
+....................          } 
+....................    return 0; 
+....................    } 
+....................    if (endptr) 
+....................    { 
+....................          #IF LONG_POINTERS 
+....................          *((long *)endptr)= sc;  
+....................          #ELSE 
+....................          *((char *)endptr)=sc;  
+....................          #ENDIF 
+....................    } 
+....................    return x; 
+.................... } 
+....................  
+....................  
+.................... signed long strtol(char *s,char *endptr, signed int base) 
+.................... { 
+....................    char *sc,*s1,*sd; 
+....................    signed long x=0; 
+....................    char sign; 
+....................    char digits[]="0123456789abcdefghijklmnopqstuvwxyz"; 
+....................    for(sc=s;isspace(*sc);++sc); 
+....................    sign=*sc=='-'||*sc=='+'?*sc++:'+'; 
+....................    if (base <0 || base ==1|| base >36) // invalid base 
+....................    goto StrtolGO; 
+....................    else if (base) 
+....................    { 
+....................       if(base==16 && *sc =='0'&&(sc[1]=='x' || sc[1]=='X')) 
+....................          sc+=2; 
+....................       if(base==8 && *sc =='0') 
+....................          sc+=1; 
+....................       if(base==2 && *sc =='0'&&sc[1]=='b') 
+....................          sc+=2; 
+....................  
+....................    } 
+....................    else if(*sc!='0') // base is 0, find base 
+....................       base=10; 
+....................    else if (sc[1]=='x' || sc[1]=='X') 
+....................       base =16,sc+=2; 
+....................    else if(sc[1]=='b') 
+....................       base=2,sc+=2; 
+....................    else 
+....................       base=8; 
+....................    for (s1=sc;*sc=='0';++sc);// skip leading zeroes 
+....................  
+....................    sd=memchr(digits,tolower(*sc),base); 
+....................    for(;sd!=0;) 
+....................    { 
+....................       x=x*base+(int16)(sd-digits); 
+....................       ++sc; 
+....................       sd=memchr(digits,tolower(*sc),base); 
+....................    } 
+....................    if(s1==sc) 
+....................    { 
+....................    StrtolGO: 
+....................       if (endptr) 
+....................       { 
+....................          #IF LONG_POINTERS 
+....................          *((long *)endptr)= s;  
+....................          #ELSE 
+....................          *((char *)endptr)=s; 
+....................          #ENDIF 
+....................       } 
+....................    return 0; 
+....................    } 
+....................    if(sign=='-') 
+....................       x  =-x; 
+....................    if (endptr) 
+....................    { 
+....................         #IF LONG_POINTERS 
+....................          *((long *)endptr)= sc;  
+....................         #ELSE 
+....................         *((char *)endptr)=sc; 
+....................         #ENDIF 
+....................    } 
+....................    return x; 
+.................... } 
+....................  
+.................... signed int8 system(char *string) 
+.................... { 
+....................    return 0; 
+.................... } 
+....................  
+.................... int8 mblen(char *s,size_t n) 
+.................... { 
+....................    return strlen(s); 
+.................... } 
+....................  
+.................... int8 mbtowc(wchar_t *pwc,char *s,size_t n) 
+.................... { 
+....................    *pwc=*s; 
+....................    return 1; 
+.................... } 
+....................  
+.................... int8 wctomb(char *s,wchar_t wchar) 
+.................... { 
+....................    *s=wchar; 
+....................    return 1; 
+.................... } 
+....................  
+.................... size_t mbstowcs(wchar_t *pwcs,char *s,size_t n) 
+.................... { 
+....................    strncpy(pwcs,s,n); 
+....................    return strlen(pwcs); 
+.................... } 
+....................  
+.................... size_t wcstombs(char *s,wchar_t *pwcs,size_t n) 
+.................... { 
+....................    strncpy(s,pwcs,n); 
+....................    return strlen(s); 
+.................... } 
+....................  
+.................... //--------------------------------------------------------------------------- 
+.................... // The random number implementation 
+.................... //--------------------------------------------------------------------------- 
+....................  
+.................... unsigned int32 _Randseed; 
+....................  
+.................... unsigned int16 rand(void) 
+.................... { 
+....................    _Randseed = _Randseed * 1103515245 + 12345; 
+....................    return ((unsigned int16)(_Randseed >> 16) % RAND_MAX); 
+.................... } 
+....................  
+.................... void srand(unsigned int32 seed) 
+.................... { 
+....................    _Randseed = seed; 
+.................... } 
+....................  
+.................... //--------------------------------------------------------------------------- 
+.................... // Searching and sorting utilities implementation 
+.................... //--------------------------------------------------------------------------- 
+....................  
+.................... typedef signed int8 (*_Cmpfun)(char * p1,char * p2); 
+....................  
+.................... void qsort(char * qdata, unsigned int qitems, unsigned int qsize, _Cmpfun cmp) { 
+....................    unsigned int m,j,i,l; 
+....................    int1 done; 
+....................    BYTE t[16]; 
+....................  
+....................    m = qitems/2; 
+....................    while( m > 0 ) { 
+....................      for(j=0; j<(qitems-m); ++j) { 
+....................         i = j; 
+....................         do 
+....................         { 
+....................            done=TRUE; 
+....................            l = i+m; 
+....................            if( (*cmp)(qdata+i*qsize, qdata+l*qsize) > 0 ) { 
+....................               memcpy(t, qdata+i*qsize, qsize); 
+....................               memcpy(qdata+i*qsize, qdata+l*qsize, qsize); 
+....................               memcpy(qdata+l*qsize, t, qsize); 
+....................               if(m <= i) 
+....................                 i -= m; 
+....................                 done = FALSE; 
+....................            } 
+....................         } while(!done); 
+....................      } 
+....................      m = m/2; 
+....................    } 
+.................... } 
+....................  
+....................  
+.................... char *bsearch(char *key, char *base, size_t num, size_t width,_Cmpfun cmp) 
+.................... { 
+....................    char *p, *q; 
+....................    size_t n; 
+....................    size_t pivot; 
+....................    signed int val; 
+....................  
+....................    p = base; 
+....................    n = num; 
+....................  
+....................    while (n > 0) 
+....................    { 
+....................       pivot = n >> 1; 
+....................       q = p + width * pivot; 
+....................  
+....................       val = (*cmp)(key, q); 
+....................  
+....................       if (val < 0) 
+....................          n = pivot; 
+....................       else if (val == 0) 
+....................          return ((char *)q); 
+....................       else { 
+....................          p = q + width; 
+....................          n -= pivot + 1; 
+....................       } 
+....................    } 
+....................  
+....................    return NULL;      // There's no match 
+.................... } 
+....................  
+....................  
+.................... #endif 
+....................  
+....................  
+....................  //media library, a compatable media library is required for FAT. 
+....................  #use fast_io(c) 
+....................  #define MMCSD_PIN_SCL     PIN_B1 //o MODIFIED  THIS WAS A HUGE PROBLEM, C3 DIDN'T WORK 
+....................  #define MMCSD_PIN_SDI     PIN_B0 //i 
+....................  #define MMCSD_PIN_SDO     PIN_C0 //o 
+....................  #define MMCSD_PIN_SELECT  PIN_C2 //o 
+....................  #include <mmcsd.c> 
+.................... ///////////////////////////////////////////////////////////////////////// 
+.................... ////                           MMCSD.c                               //// 
+.................... ////                                                                 //// 
+.................... ////    This is a low-level driver for MMC and SD cards.             //// 
+.................... ////                                                                 //// 
+.................... //// --User Functions--                                              //// 
+.................... ////                                                                 //// 
+.................... //// mmcsd_init(): Initializes the media.                            //// 
+.................... ////                                                                 //// 
+.................... //// mmcsd_read_byte(a, p)                                           //// 
+.................... ////  Reads a byte from the MMC/SD card at location a, saves to      //// 
+.................... ////  pointer p.  Returns 0 if OK, non-zero if error.                //// 
+.................... ////                                                                 //// 
+.................... //// mmcsd_read_data(a, n, p)                                        //// 
+.................... ////  Reads n bytes of data from the MMC/SD card starting at address //// 
+.................... ////  a, saves result to pointer p.  Returns 0 if OK, non-zero if    //// 
+.................... ////  error.                                                         //// 
+.................... ////                                                                 //// 
+.................... //// mmcsd_flush_buffer()                                            //// 
+.................... ////  The two user write functions (mmcsd_write_byte() and           //// 
+.................... ////  mmcsd_write_data()) maintain a buffer to speed up the writing  //// 
+.................... ////  process.  Whenever a read or write is performed, the write     //// 
+.................... ////  buffer is loaded with the specified page and only the          //// 
+.................... ////  contents of this buffer is changed.  If any future writes      //// 
+.................... ////  cross a page boundary then the buffer in RAM is written        //// 
+.................... ////  to the MMC/SD and then the next page is loaded into the        //// 
+.................... ////  buffer.  mmcsd_flush_buffer() forces the contents in RAM       //// 
+.................... ////  to the MMC/SD card.  Returns 0 if OK, non-zero if errror.      //// 
+.................... ////                                                                 //// 
+.................... //// mmcsd_write_byte(a, d)                                          //// 
+.................... ////  Writes data byte d to the MMC/SD address a.  Intelligently     //// 
+.................... ////  manages a write buffer, therefore you may need to call         //// 
+.................... ////  mmcsd_flush_buffer() to flush the buffer.                      //// 
+.................... ////                                                                 //// 
+.................... //// mmcsd_write_data(a, n, p)                                       //// 
+.................... ////  Writes n bytes of data from pointer p to the MMC/SD card       //// 
+.................... ////  starting at address a.  This function intelligently manages    //// 
+.................... ////  a write buffer, therefore if you may need to call              //// 
+.................... ////  mmcsd_flush_buffer() to flush any buffered characters.         //// 
+.................... ////  returns 0 if OK, non-zero if error.                            //// 
+.................... ////                                                                 //// 
+.................... //// mmcsd_read_block(a, s, p)                                       //// 
+.................... ////  Reads an entire page from the SD/MMC.  Keep in mind that the   //// 
+.................... ////  start of the read has to be aligned to a block                 //// 
+.................... ////  (Address % 512 = 0).  Therefore s must be evenly divisible by  //// 
+.................... ////  512.  At the application level it is much more effecient to    //// 
+.................... ////  to use mmcsd_read_data() or mmcsd_read_byte().  Returns 0      //// 
+.................... ////  if successful, non-zero if error.                              //// 
+.................... ////                                                                 //// 
+.................... //// mmcsd_write_block(a, s, p):                                     //// 
+.................... ////  Writes an entire page to the SD/MMC.  This will write an       //// 
+.................... ////  entire page to the SD/MMC, so the address and size must be     //// 
+.................... ////  evenly  divisble by 512.  At the application level it is much  //// 
+.................... ////  more effecient to use mmcsd_write_data() or mmcsd_write_byte().//// 
+.................... ////  Returns 0 if successful, non-zero if error.                    //// 
+.................... ////                                                                 //// 
+.................... //// mmcsd_print_cid(): Displays all data in the Card Identification //// 
+.................... ////                     Register. Note this only works on SD cards. //// 
+.................... ////                                                                 //// 
+.................... //// mmcsd_print_csd(): Displays all data in the Card Specific Data  //// 
+.................... ////                     Register. Note this only works on SD cards. //// 
+.................... ////                                                                 //// 
+.................... ////                                                                 //// 
+.................... //// --Non-User Functions--                                          //// 
+.................... ////                                                                 //// 
+.................... //// mmcsd_go_idle_state(): Sends the GO_IDLE_STATE command to the   //// 
+.................... ////                        SD/MMC.                                  //// 
+.................... //// mmcsd_send_op_cond(): Sends the SEND_OP_COND command to the     //// 
+.................... ////                        SD. Note this command only works on SD.  //// 
+.................... //// mmcsd_send_if_cond(): Sends the SEND_IF_COND command to the     //// 
+.................... ////                        SD. Note this command only works on SD.  //// 
+.................... //// mmcsd_sd_status(): Sends the SD_STATUS command to the SD. Note  //// 
+.................... ////                     This command only works on SD cards.        //// 
+.................... //// mmcsd_send_status(): Sends the SEND_STATUS command to the       //// 
+.................... ////                       SD/MMC.                                   //// 
+.................... //// mmcsd_set_blocklen(): Sends the SET_BLOCKLEN command along with //// 
+.................... ////                        the desired block length.                //// 
+.................... //// mmcsd_app_cmd(): Sends the APP_CMD command to the SD. This only //// 
+.................... ////                   works on SD cards and is used just before any //// 
+.................... ////                   SD-only command (e.g. send_op_cond()).        //// 
+.................... //// mmcsd_read_ocr(): Sends the READ_OCR command to the SD/MMC.     //// 
+.................... //// mmcsd_crc_on_off(): Sends the CRC_ON_OFF command to the SD/MMC  //// 
+.................... ////                      along with a bit to turn the CRC on/off.   //// 
+.................... //// mmcsd_send_cmd(): Sends a command and argument to the SD/MMC.   //// 
+.................... //// mmcsd_get_r1(): Waits for an R1 response from the SD/MMC and    //// 
+.................... ////                  then saves the response to a buffer.           //// 
+.................... //// mmcsd_get_r2(): Waits for an R2 response from the SD/MMC and    //// 
+.................... ////                  then saves the response to a buffer.           //// 
+.................... //// mmcsd_get_r3(): Waits for an R3 response from the SD/MMC and    //// 
+.................... ////                  then saves the response to a buffer.           //// 
+.................... //// mmcsd_get_r7(): Waits for an R7 response from the SD/MMC and    //// 
+.................... ////                  then saves the response to a buffer.           //// 
+.................... //// mmcsd_wait_for_token(): Waits for a specified token from the    //// 
+.................... ////                          SD/MMC.                                //// 
+.................... //// mmcsd_crc7(): Generates a CRC7 using a pointer to some data,    //// 
+.................... ////                and how many bytes long the data is.             //// 
+.................... //// mmcsd_crc16(): Generates a CRC16 using a pointer to some data,  //// 
+.................... ////                and how many bytes long the data is.             //// 
+.................... ////                                                                 //// 
+.................... ///////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 2007 Custom Computer Services              //// 
+.................... //// This source code may only be used by licensed users of the CCS  //// 
+.................... //// C compiler.  This source code may only be distributed to other  //// 
+.................... //// licensed users of the CCS C compiler.  No other use,            //// 
+.................... //// reproduction or distribution is permitted without written       //// 
+.................... //// permission.  Derivative programs created using this software    //// 
+.................... //// in object code form are not restricted in any way.              //// 
+.................... ///////////////////////////////////////////////////////////////////////// 
+....................  
+.................... #ifndef MMCSD_C 
+.................... #define MMCSD_C 
+....................  
+.................... ///////////////////// 
+.................... ////             //// 
+.................... //// User Config //// 
+.................... ////             //// 
+.................... ///////////////////// 
+....................  
+.................... #ifndef MMCSD_PIN_SCL 
+....................  #define MMCSD_PIN_SCL     PIN_C3 //o 
+....................  #define MMCSD_PIN_SDI     PIN_C4 //i 
+....................  #define MMCSD_PIN_SDO     PIN_C5 //o 
+....................  #define MMCSD_PIN_SELECT  PIN_C2 //o 
+.................... #endif 
+....................  
+.................... #use spi(MASTER, DI=MMCSD_PIN_SDI, DO=MMCSD_PIN_SDO, CLK=MMCSD_PIN_SCL, BITS=8, MSB_FIRST, IDLE=1, stream=mmcsd_spi) 
+*
+0218:  MOVLB  2
+021A:  MOVF   x41,W
+021C:  SUBLW  08
+021E:  BZ    0228
+0220:  MOVWF  x42
+0222:  RLCF   x40,F
+0224:  DECFSZ x42,F
+0226:  BRA    0222
+0228:  BSF    F93.0
+022A:  BCF    F93.1
+022C:  BSF    F8A.1
+022E:  MOVFF  241,242
+0232:  BTFSS  x40.7
+0234:  BCF    F8B.0
+0236:  BTFSC  x40.7
+0238:  BSF    F8B.0
+023A:  RLCF   x40,F
+023C:  BCF    F8A.1
+023E:  RLCF   01,F
+0240:  BTFSS  F81.0
+0242:  BCF    01.0
+0244:  BTFSC  F81.0
+0246:  BSF    01.0
+0248:  BSF    F8A.1
+024A:  DECFSZ x42,F
+024C:  BRA    0232
+024E:  MOVLB  0
+0250:  RETLW  00
+....................  
+.................... //////////////////////// 
+.................... ////                //// 
+.................... //// Useful Defines //// 
+.................... ////                //// 
+.................... //////////////////////// 
+....................  
+.................... enum MMCSD_err 
+....................    {MMCSD_GOODEC = 0, 
+....................    MMCSD_IDLE = 0x01, 
+....................    MMCSD_ERASE_RESET = 0x02, 
+....................    MMCSD_ILLEGAL_CMD = 0x04, 
+....................    MMCSD_CRC_ERR = 0x08, 
+....................    MMCSD_ERASE_SEQ_ERR = 0x10, 
+....................    MMCSD_ADDR_ERR = 0x20, 
+....................    MMCSD_PARAM_ERR = 0x40, 
+....................    RESP_TIMEOUT = 0x80}; 
+....................  
+.................... #define GO_IDLE_STATE 0 
+.................... #define SEND_OP_COND 1 
+.................... #define SEND_IF_COND 8 
+.................... #define SEND_CSD 9 
+.................... #define SEND_CID 10 
+.................... #define SD_STATUS 13 
+.................... #define SEND_STATUS 13 
+.................... #define SET_BLOCKLEN 16 
+.................... #define READ_SINGLE_BLOCK 17 
+.................... #define WRITE_BLOCK 24 
+.................... #define SD_SEND_OP_COND 41 
+.................... #define APP_CMD 55 
+.................... #define READ_OCR 58 
+.................... #define CRC_ON_OFF 59 
+....................  
+.................... #define IDLE_TOKEN 0x01 
+.................... #define DATA_START_TOKEN 0xFE 
+....................  
+.................... #define MMCSD_MAX_BLOCK_SIZE 512 
+....................  
+.................... //////////////////////// 
+.................... ///                  /// 
+.................... /// Global Variables /// 
+.................... ///                  /// 
+.................... //////////////////////// 
+....................  
+.................... int g_mmcsd_buffer[MMCSD_MAX_BLOCK_SIZE]; 
+....................  
+.................... int1 g_CRC_enabled; 
+.................... int1 g_MMCSDBufferChanged; 
+....................  
+.................... int32 g_mmcsdBufferAddress; 
+....................  
+.................... enum _card_type{SD, MMC} g_card_type; 
+....................  
+.................... ///////////////////////////// 
+.................... ////                     //// 
+.................... //// Function Prototypes //// 
+.................... ////                     //// 
+.................... ///////////////////////////// 
+....................  
+.................... MMCSD_err mmcsd_init(); 
+.................... MMCSD_err mmcsd_read_data(int32 address, int16 size, int* ptr); 
+.................... MMCSD_err mmcsd_read_block(int32 address, int16 size, int* ptr); 
+.................... MMCSD_err mmcsd_write_data(int32 address, int16 size, int* ptr); 
+.................... MMCSD_err mmcsd_write_block(int32 address, int16 size, int* ptr); 
+.................... MMCSD_err mmcsd_go_idle_state(void); 
+.................... MMCSD_err mmcsd_send_op_cond(void); 
+.................... MMCSD_err mmcsd_send_if_cond(int r7[]); 
+.................... MMCSD_err mmcsd_print_csd(); 
+.................... MMCSD_err mmcsd_print_cid(); 
+.................... MMCSD_err mmcsd_sd_status(int r2[]); 
+.................... MMCSD_err mmcsd_send_status(int r2[]); 
+.................... MMCSD_err mmcsd_set_blocklen(int32 blocklen); 
+.................... MMCSD_err mmcsd_read_single_block(int32 address); 
+.................... MMCSD_err mmcsd_write_single_block(int32 address); 
+.................... MMCSD_err mmcsd_sd_send_op_cond(void); 
+.................... MMCSD_err mmcsd_app_cmd(void); 
+.................... MMCSD_err mmcsd_read_ocr(int* r1); 
+.................... MMCSD_err mmcsd_crc_on_off(int1 crc_enabled); 
+.................... MMCSD_err mmcsd_send_cmd(int cmd, int32 arg); 
+.................... MMCSD_err mmcsd_get_r1(void); 
+.................... MMCSD_err mmcsd_get_r2(int r2[]); 
+.................... MMCSD_err mmcsd_get_r3(int r3[]); 
+.................... MMCSD_err mmcsd_get_r7(int r7[]); 
+.................... MMCSD_err mmcsd_wait_for_token(int token); 
+.................... unsigned int8 mmcsd_crc7(char *data, unsigned int8 length); 
+.................... unsigned int16 mmcsd_crc16(char *data, unsigned int8 length); 
+.................... void mmcsd_select(); 
+.................... void mmcsd_deselect(); 
+....................  
+.................... /// Fast Functions ! /// 
+....................  
+.................... MMCSD_err mmcsd_load_buffer(void); 
+.................... MMCSD_err mmcsd_flush_buffer(void); 
+.................... MMCSD_err mmcsd_move_buffer(int32 new_addr); 
+.................... MMCSD_err mmcsd_read_byte(int32 addr, char* data); 
+.................... MMCSD_err mmcsd_write_byte(int32 addr, char data); 
+....................  
+.................... ////////////////////////////////// 
+.................... ////                          //// 
+.................... //// Function Implementations //// 
+.................... ////                          //// 
+.................... ////////////////////////////////// 
+....................  
+.................... MMCSD_err mmcsd_init() 
+.................... { 
+....................    int 
+....................       i, 
+....................       r1; 
+....................  
+....................    g_CRC_enabled = TRUE; 
+*
+0642:  MOVLB  2
+0644:  BSF    x0B.0
+....................    g_mmcsdBufferAddress = 0; 
+0646:  CLRF   x0F
+0648:  CLRF   x0E
+064A:  CLRF   x0D
+064C:  CLRF   x0C
+....................  
+....................    output_drive(MMCSD_PIN_SCL); 
+064E:  BCF    F93.1
+....................    output_drive(MMCSD_PIN_SDO); 
+0650:  BCF    F94.0
+....................    output_drive(MMCSD_PIN_SELECT); 
+0652:  BCF    F94.2
+....................    output_float(MMCSD_PIN_SDI); 
+0654:  BSF    F93.0
+....................  
+....................    mmcsd_deselect(); 
+0656:  MOVLB  0
+0658:  RCALL  0252
+....................    delay_ms(15); 
+065A:  MOVLW  0F
+065C:  MOVLB  2
+065E:  MOVWF  x18
+0660:  MOVLB  0
+0662:  RCALL  0264
+....................     
+....................    /* begin initialization */ 
+....................    i = 0; 
+0664:  MOVLB  2
+0666:  CLRF   x16
+....................    do 
+....................    { 
+....................       delay_ms(1); 
+0668:  MOVLW  01
+066A:  MOVWF  x18
+066C:  MOVLB  0
+066E:  RCALL  0264
+....................       mmcsd_select(); 
+0670:  RCALL  028C
+....................       r1=mmcsd_go_idle_state(); 
+0672:  BRA    03AE
+0674:  MOVFF  01,217
+....................       mmcsd_deselect(); 
+0678:  RCALL  0252
+....................       i++; 
+067A:  MOVLB  2
+067C:  INCF   x16,F
+....................       if(i == 0xFF) 
+067E:  INCFSZ x16,W
+0680:  BRA    068E
+....................       { 
+....................          mmcsd_deselect(); 
+0682:  MOVLB  0
+0684:  RCALL  0252
+....................          return r1; 
+0686:  MOVLB  2
+0688:  MOVFF  217,01
+068C:  BRA    073C
+....................       } 
+....................    } while(!bit_test(r1, 0)); 
+068E:  BTFSS  x17.0
+0690:  BRA    0668
+....................  
+....................    i = 0; 
+0692:  CLRF   x16
+....................    do 
+....................    { 
+....................       delay_ms(1); 
+0694:  MOVLW  01
+0696:  MOVWF  x18
+0698:  MOVLB  0
+069A:  RCALL  0264
+....................       mmcsd_select(); 
+069C:  RCALL  028C
+....................       r1=mmcsd_send_op_cond(); 
+069E:  BRA    03C6
+06A0:  MOVFF  01,217
+....................       mmcsd_deselect(); 
+06A4:  RCALL  0252
+....................       i++; 
+06A6:  MOVLB  2
+06A8:  INCF   x16,F
+....................       if(i == 0xFF) 
+06AA:  INCFSZ x16,W
+06AC:  BRA    06BA
+....................       { 
+....................          mmcsd_deselect(); 
+06AE:  MOVLB  0
+06B0:  RCALL  0252
+....................          return r1; 
+06B2:  MOVLB  2
+06B4:  MOVFF  217,01
+06B8:  BRA    073C
+....................       } 
+....................    } while(r1 & MMCSD_IDLE); 
+06BA:  BTFSC  x17.0
+06BC:  BRA    0694
+....................  
+....................    /* figure out if we have an SD or MMC */ 
+....................    mmcsd_select(); 
+06BE:  MOVLB  0
+06C0:  RCALL  028C
+....................    r1=mmcsd_app_cmd(); 
+06C2:  BRA    03E0
+06C4:  MOVFF  01,217
+....................    r1=mmcsd_sd_send_op_cond(); 
+06C8:  BRA    03FA
+06CA:  MOVFF  01,217
+....................    mmcsd_deselect(); 
+06CE:  RCALL  0252
+....................  
+....................    /* an mmc will return an 0x04 here */ 
+....................    if(r1 == 0x04) 
+06D0:  MOVLB  2
+06D2:  MOVF   x17,W
+06D4:  SUBLW  04
+06D6:  BNZ   06DC
+....................       g_card_type = MMC; 
+06D8:  BSF    x0B.2
+....................    else 
+06DA:  BRA    06DE
+....................       g_card_type = SD; 
+06DC:  BCF    x0B.2
+....................  
+....................    /* set block length to 512 bytes */ 
+....................    mmcsd_select(); 
+06DE:  MOVLB  0
+06E0:  RCALL  028C
+....................    r1 = mmcsd_set_blocklen(MMCSD_MAX_BLOCK_SIZE); 
+06E2:  MOVLB  2
+06E4:  CLRF   x1B
+06E6:  CLRF   x1A
+06E8:  MOVLW  02
+06EA:  MOVWF  x19
+06EC:  CLRF   x18
+06EE:  MOVLB  0
+06F0:  BRA    0414
+06F2:  MOVFF  01,217
+....................    if(r1 != MMCSD_GOODEC) 
+06F6:  MOVLB  2
+06F8:  MOVF   x17,F
+06FA:  BZ    0708
+....................    { 
+....................       mmcsd_deselect(); 
+06FC:  MOVLB  0
+06FE:  RCALL  0252
+....................       return r1; 
+0700:  MOVLB  2
+0702:  MOVFF  217,01
+0706:  BRA    073C
+....................    } 
+....................    mmcsd_deselect(); 
+0708:  MOVLB  0
+070A:  RCALL  0252
+....................  
+....................    /* turn CRCs off to speed up reading/writing */ 
+....................    mmcsd_select(); 
+070C:  RCALL  028C
+....................    r1 = mmcsd_crc_on_off(0); 
+070E:  MOVLB  2
+0710:  CLRF   x18
+0712:  MOVLB  0
+0714:  BRA    0436
+0716:  MOVFF  01,217
+....................    if(r1 != MMCSD_GOODEC) 
+071A:  MOVLB  2
+071C:  MOVF   x17,F
+071E:  BZ    072C
+....................    { 
+....................       mmcsd_deselect(); 
+0720:  MOVLB  0
+0722:  RCALL  0252
+....................       return r1; 
+0724:  MOVLB  2
+0726:  MOVFF  217,01
+072A:  BRA    073C
+....................    } 
+....................    mmcsd_deselect(); 
+072C:  MOVLB  0
+072E:  RCALL  0252
+....................  
+....................    r1 = mmcsd_load_buffer(); 
+0730:  RCALL  061A
+0732:  MOVFF  01,217
+....................  
+....................    return r1; 
+0736:  MOVLB  2
+0738:  MOVFF  217,01
+.................... } 
+073C:  MOVLB  0
+073E:  GOTO   0CF0 (RETURN)
+....................  
+.................... MMCSD_err mmcsd_read_data(int32 address, int16 size, int* ptr) 
+.................... { 
+....................    MMCSD_err r1; 
+....................    int16 i;  // counter for loops 
+....................  
+....................    for(i = 0; i < size; i++) 
+....................    { 
+....................       r1 = mmcsd_read_byte(address++, ptr++); 
+....................       if(r1 != MMCSD_GOODEC) 
+....................          return r1; 
+....................    } 
+....................     
+....................    return MMCSD_GOODEC; 
+.................... } 
+....................  
+.................... MMCSD_err mmcsd_read_block(int32 address, int16 size, int* ptr) 
+.................... {   
+....................    MMCSD_err ec; 
+....................    int16 i; // counter for loops 
+....................  
+....................    // send command 
+....................    mmcsd_select(); 
+*
+050C:  RCALL  028C
+....................    ec = mmcsd_read_single_block(address); 
+050E:  MOVFF  229,234
+0512:  MOVFF  228,233
+0516:  MOVFF  227,232
+051A:  MOVFF  226,231
+051E:  BRA    045C
+0520:  MOVFF  01,22E
+....................    if(ec != MMCSD_GOODEC) 
+0524:  MOVLB  2
+0526:  MOVF   x2E,F
+0528:  BZ    0536
+....................    { 
+....................       mmcsd_deselect(); 
+052A:  MOVLB  0
+052C:  RCALL  0252
+....................       return ec; 
+052E:  MOVLB  2
+0530:  MOVFF  22E,01
+0534:  BRA    0614
+....................    } 
+....................     
+....................    // wait for the data start token 
+....................    ec = mmcsd_wait_for_token(DATA_START_TOKEN); 
+0536:  MOVLW  FE
+0538:  MOVWF  x31
+053A:  MOVLB  0
+053C:  RCALL  047E
+053E:  MOVFF  01,22E
+....................    if(ec != MMCSD_GOODEC) 
+0542:  MOVLB  2
+0544:  MOVF   x2E,F
+0546:  BZ    0554
+....................    { 
+....................       mmcsd_deselect(); 
+0548:  MOVLB  0
+054A:  RCALL  0252
+....................       return ec; 
+054C:  MOVLB  2
+054E:  MOVFF  22E,01
+0552:  BRA    0614
+....................    } 
+....................     
+....................    // read in the data 
+....................    for(i = 0; i < size; i += 1) 
+0554:  CLRF   x30
+0556:  CLRF   x2F
+0558:  MOVF   x30,W
+055A:  SUBWF  x2B,W
+055C:  BNC   0590
+055E:  BNZ   0566
+0560:  MOVF   x2A,W
+0562:  SUBWF  x2F,W
+0564:  BC    0590
+....................       ptr[i] = spi_xfer(mmcsd_spi, 0xFF); 
+0566:  MOVF   x2C,W
+0568:  ADDWF  x2F,W
+056A:  MOVWF  FE9
+056C:  MOVF   x2D,W
+056E:  ADDWFC x30,W
+0570:  MOVWF  FEA
+0572:  MOVLW  FF
+0574:  MOVWF  x40
+0576:  MOVLW  08
+0578:  MOVWF  x41
+057A:  MOVLB  0
+057C:  RCALL  0218
+057E:  MOVF   01,W
+0580:  MOVFF  01,FEF
+0584:  MOVLW  01
+0586:  MOVLB  2
+0588:  ADDWF  x2F,F
+058A:  MOVLW  00
+058C:  ADDWFC x30,F
+058E:  BRA    0558
+....................  
+....................    if(g_CRC_enabled) 
+0590:  BTFSS  x0B.0
+0592:  BRA    05F0
+....................    { 
+....................       /* check the crc */ 
+....................       if(make16(spi_xfer(mmcsd_spi, 0xFF), spi_xfer(mmcsd_spi, 0xFF)) != mmcsd_crc16(g_mmcsd_buffer, MMCSD_MAX_BLOCK_SIZE)) 
+0594:  MOVLW  FF
+0596:  MOVWF  x40
+0598:  MOVLW  08
+059A:  MOVWF  x41
+059C:  MOVLB  0
+059E:  RCALL  0218
+05A0:  MOVF   01,W
+05A2:  MOVFF  01,231
+05A6:  MOVLW  FF
+05A8:  MOVLB  2
+05AA:  MOVWF  x40
+05AC:  MOVLW  08
+05AE:  MOVWF  x41
+05B0:  MOVLB  0
+05B2:  RCALL  0218
+05B4:  MOVF   01,W
+05B6:  MOVFF  01,232
+05BA:  MOVFF  231,234
+05BE:  MOVFF  01,233
+05C2:  MOVLB  2
+05C4:  CLRF   x36
+05C6:  MOVLW  0B
+05C8:  MOVWF  x35
+05CA:  CLRF   x37
+05CC:  MOVLB  0
+05CE:  RCALL  049A
+05D0:  MOVFF  02,03
+05D4:  MOVF   01,W
+05D6:  MOVLB  2
+05D8:  SUBWF  x33,W
+05DA:  BNZ   05E2
+05DC:  MOVF   03,W
+05DE:  SUBWF  x34,W
+05E0:  BZ    05EE
+....................       { 
+....................          mmcsd_deselect(); 
+05E2:  MOVLB  0
+05E4:  RCALL  0252
+....................          return MMCSD_CRC_ERR; 
+05E6:  MOVLW  08
+05E8:  MOVWF  01
+05EA:  MOVLB  2
+05EC:  BRA    0614
+....................       } 
+....................    } 
+....................    else 
+05EE:  BRA    060A
+....................    { 
+....................       /* have the card transmit the CRC, but ignore it */ 
+....................       spi_xfer(mmcsd_spi, 0xFF); 
+05F0:  MOVLW  FF
+05F2:  MOVWF  x40
+05F4:  MOVLW  08
+05F6:  MOVWF  x41
+05F8:  MOVLB  0
+05FA:  RCALL  0218
+....................       spi_xfer(mmcsd_spi, 0xFF); 
+05FC:  MOVLW  FF
+05FE:  MOVLB  2
+0600:  MOVWF  x40
+0602:  MOVLW  08
+0604:  MOVWF  x41
+0606:  MOVLB  0
+0608:  RCALL  0218
+....................    } 
+....................    mmcsd_deselect(); 
+060A:  MOVLB  0
+060C:  RCALL  0252
+....................  
+....................    return MMCSD_GOODEC; 
+060E:  MOVLW  00
+0610:  MOVWF  01
+0612:  MOVLB  2
+.................... } 
+0614:  MOVLB  0
+0616:  GOTO   063E (RETURN)
+....................  
+.................... MMCSD_err mmcsd_write_data(int32 address, int16 size, int* ptr) 
+.................... { 
+....................    MMCSD_err ec; 
+....................    int16 i;  // counter for loops 
+....................    
+....................    for(i = 0; i < size; i++) 
+....................    { 
+....................       ec = mmcsd_write_byte(address++, *ptr++); 
+....................       if(ec != MMCSD_GOODEC) 
+....................          return ec; 
+....................    } 
+....................     
+....................    return MMCSD_GOODEC; 
+.................... } 
+....................  
+.................... MMCSD_err mmcsd_write_block(int32 address, int16 size, int* ptr) 
+.................... {  
+....................    MMCSD_err ec; 
+....................    int16 i; 
+....................  
+....................    // send command 
+....................    mmcsd_select(); 
+*
+0A3C:  RCALL  028C
+....................    ec = mmcsd_write_single_block(address); 
+0A3E:  MOVFF  229,234
+0A42:  MOVFF  228,233
+0A46:  MOVFF  227,232
+0A4A:  MOVFF  226,231
+0A4E:  BRA    0A1A
+0A50:  MOVFF  01,22E
+....................    if(ec != MMCSD_GOODEC) 
+0A54:  MOVLB  2
+0A56:  MOVF   x2E,F
+0A58:  BZ    0A68
+....................    { 
+....................       mmcsd_deselect(); 
+0A5A:  MOVLB  0
+0A5C:  CALL   0252
+....................       return ec; 
+0A60:  MOVLB  2
+0A62:  MOVFF  22E,01
+0A66:  BRA    0B40
+....................    } 
+....................     
+....................    // send a data start token 
+....................    spi_xfer(mmcsd_spi, DATA_START_TOKEN); 
+0A68:  MOVLW  FE
+0A6A:  MOVWF  x40
+0A6C:  MOVLW  08
+0A6E:  MOVWF  x41
+0A70:  MOVLB  0
+0A72:  CALL   0218
+....................     
+....................    // send all the data 
+....................    for(i = 0; i < size; i += 1) 
+0A76:  MOVLB  2
+0A78:  CLRF   x30
+0A7A:  CLRF   x2F
+0A7C:  MOVF   x30,W
+0A7E:  SUBWF  x2B,W
+0A80:  BNC   0AB4
+0A82:  BNZ   0A8A
+0A84:  MOVF   x2A,W
+0A86:  SUBWF  x2F,W
+0A88:  BC    0AB4
+....................       spi_xfer(mmcsd_spi, ptr[i]); 
+0A8A:  MOVF   x2C,W
+0A8C:  ADDWF  x2F,W
+0A8E:  MOVWF  FE9
+0A90:  MOVF   x2D,W
+0A92:  ADDWFC x30,W
+0A94:  MOVWF  FEA
+0A96:  MOVFF  FEF,231
+0A9A:  MOVFF  231,240
+0A9E:  MOVLW  08
+0AA0:  MOVWF  x41
+0AA2:  MOVLB  0
+0AA4:  CALL   0218
+0AA8:  MOVLW  01
+0AAA:  MOVLB  2
+0AAC:  ADDWF  x2F,F
+0AAE:  MOVLW  00
+0AB0:  ADDWFC x30,F
+0AB2:  BRA    0A7C
+....................  
+....................    // if the CRC is enabled we have to calculate it, otherwise just send an 0xFFFF 
+....................    if(g_CRC_enabled) 
+0AB4:  BTFSS  x0B.0
+0AB6:  BRA    0AE4
+....................       spi_xfer(mmcsd_spi, mmcsd_crc16(ptr, size)); 
+0AB8:  MOVFF  22D,236
+0ABC:  MOVFF  22C,235
+0AC0:  MOVFF  22A,237
+0AC4:  MOVLB  0
+0AC6:  RCALL  049A
+0AC8:  MOVFF  02,232
+0ACC:  MOVFF  01,231
+0AD0:  MOVFF  01,240
+0AD4:  MOVLW  08
+0AD6:  MOVLB  2
+0AD8:  MOVWF  x41
+0ADA:  MOVLB  0
+0ADC:  CALL   0218
+....................    else 
+0AE0:  BRA    0B02
+0AE2:  MOVLB  2
+....................    { 
+....................       spi_xfer(mmcsd_spi, 0xFF); 
+0AE4:  MOVLW  FF
+0AE6:  MOVWF  x40
+0AE8:  MOVLW  08
+0AEA:  MOVWF  x41
+0AEC:  MOVLB  0
+0AEE:  CALL   0218
+....................       spi_xfer(mmcsd_spi, 0xFF); 
+0AF2:  MOVLW  FF
+0AF4:  MOVLB  2
+0AF6:  MOVWF  x40
+0AF8:  MOVLW  08
+0AFA:  MOVWF  x41
+0AFC:  MOVLB  0
+0AFE:  CALL   0218
+....................    } 
+....................     
+....................    // get the error code back from the card; "data accepted" is 0bXXX00101 
+....................    ec = mmcsd_get_r1(); 
+0B02:  RCALL  0376
+0B04:  MOVFF  01,22E
+....................    if(ec & 0x0A) 
+0B08:  MOVLB  2
+0B0A:  MOVF   x2E,W
+0B0C:  ANDLW  0A
+0B0E:  BZ    0B1E
+....................    { 
+....................       mmcsd_deselect(); 
+0B10:  MOVLB  0
+0B12:  CALL   0252
+....................       return ec; 
+0B16:  MOVLB  2
+0B18:  MOVFF  22E,01
+0B1C:  BRA    0B40
+....................    } 
+....................     
+....................    // wait for the line to go back high, this indicates that the write is complete 
+....................    while(spi_xfer(mmcsd_spi, 0xFF) == 0); 
+0B1E:  MOVLW  FF
+0B20:  MOVWF  x40
+0B22:  MOVLW  08
+0B24:  MOVWF  x41
+0B26:  MOVLB  0
+0B28:  CALL   0218
+0B2C:  MOVF   01,W
+0B2E:  BTFSS  FD8.2
+0B30:  BRA    0B36
+0B32:  MOVLB  2
+0B34:  BRA    0B1E
+....................    mmcsd_deselect(); 
+0B36:  CALL   0252
+....................  
+....................    return MMCSD_GOODEC; 
+0B3A:  MOVLW  00
+0B3C:  MOVWF  01
+0B3E:  MOVLB  2
+.................... } 
+0B40:  MOVLB  0
+0B42:  GOTO   0B6E (RETURN)
+....................  
+.................... MMCSD_err mmcsd_go_idle_state(void) 
+.................... { 
+....................    mmcsd_send_cmd(GO_IDLE_STATE, 0); 
+*
+03AE:  MOVLB  2
+03B0:  CLRF   x35
+03B2:  CLRF   x39
+03B4:  CLRF   x38
+03B6:  CLRF   x37
+03B8:  CLRF   x36
+03BA:  MOVLB  0
+03BC:  RCALL  02E4
+....................     
+....................    return mmcsd_get_r1(); 
+03BE:  RCALL  0376
+03C0:  MOVF   01,W
+.................... } 
+03C2:  GOTO   0674 (RETURN)
+....................  
+.................... MMCSD_err mmcsd_send_op_cond(void) 
+.................... { 
+....................    mmcsd_send_cmd(SEND_OP_COND, 0); 
+03C6:  MOVLW  01
+03C8:  MOVLB  2
+03CA:  MOVWF  x35
+03CC:  CLRF   x39
+03CE:  CLRF   x38
+03D0:  CLRF   x37
+03D2:  CLRF   x36
+03D4:  MOVLB  0
+03D6:  RCALL  02E4
+....................     
+....................    return mmcsd_get_r1(); 
+03D8:  RCALL  0376
+03DA:  MOVF   01,W
+.................... } 
+03DC:  GOTO   06A0 (RETURN)
+....................  
+.................... MMCSD_err mmcsd_send_if_cond(int r7[]) 
+.................... { 
+....................    mmcsd_send_cmd(SEND_IF_COND, 0x45A); 
+....................  
+....................    return mmcsd_get_r7(r7); 
+.................... } 
+....................  
+.................... MMCSD_err mmcsd_print_csd() 
+.................... {   
+....................    int 
+....................       buf[16], 
+....................       i, 
+....................       r1; 
+....................  
+....................    // MMCs don't support this command 
+....................    if(g_card_type == MMC) 
+....................       return MMCSD_PARAM_ERR; 
+....................  
+....................    mmcsd_select();    
+....................    mmcsd_send_cmd(SEND_CSD, 0); 
+....................    r1 = mmcsd_get_r1(); 
+....................    if(r1 != MMCSD_GOODEC) 
+....................    { 
+....................       mmcsd_deselect(); 
+....................       return r1; 
+....................    } 
+....................     
+....................    r1 = mmcsd_wait_for_token(DATA_START_TOKEN); 
+....................    if(r1 != MMCSD_GOODEC) 
+....................    { 
+....................       mmcsd_deselect(); 
+....................       return r1; 
+....................    } 
+....................  
+....................    for(i = 0; i < 16; i++) 
+....................       buf[i] = spi_xfer(mmcsd_spi, 0xFF); 
+....................    mmcsd_deselect(); 
+....................  
+....................    printf("\r\nCSD_STRUCTURE: %X", (buf[0] & 0x0C) >> 2); 
+....................    printf("\r\nTAAC: %X", buf[1]); 
+....................    printf("\r\nNSAC: %X", buf[2]); 
+....................    printf("\r\nTRAN_SPEED: %X", buf[3]); 
+....................    printf("\r\nCCC: %lX", (make16(buf[4], buf[5]) & 0xFFF0) >> 4); 
+....................    printf("\r\nREAD_BL_LEN: %X", buf[5] & 0x0F);    
+....................    printf("\r\nREAD_BL_PARTIAL: %X", (buf[6] & 0x80) >> 7); 
+....................    printf("\r\nWRITE_BLK_MISALIGN: %X", (buf[6] & 0x40) >> 6); 
+....................    printf("\r\nREAD_BLK_MISALIGN: %X", (buf[6] & 0x20) >> 5); 
+....................    printf("\r\nDSR_IMP: %X", (buf[6] & 0x10) >> 4); 
+....................    printf("\r\nC_SIZE: %lX", (((buf[6] & 0x03) << 10) | (buf[7] << 2) | ((buf[8] & 0xC0) >> 6))); 
+....................    printf("\r\nVDD_R_CURR_MIN: %X", (buf[8] & 0x38) >> 3); 
+....................    printf("\r\nVDD_R_CURR_MAX: %X", buf[8] & 0x07); 
+....................    printf("\r\nVDD_W_CURR_MIN: %X", (buf[9] & 0xE0) >> 5); 
+....................    printf("\r\nVDD_W_CURR_MAX: %X", (buf[9] & 0x1C) >> 2); 
+....................    printf("\r\nC_SIZE_MULT: %X", ((buf[9] & 0x03) << 1) | ((buf[10] & 0x80) >> 7)); 
+....................    printf("\r\nERASE_BLK_EN: %X", (buf[10] & 0x40) >> 6); 
+....................    printf("\r\nSECTOR_SIZE: %X", ((buf[10] & 0x3F) << 1) | ((buf[11] & 0x80) >> 7)); 
+....................    printf("\r\nWP_GRP_SIZE: %X", buf[11] & 0x7F); 
+....................    printf("\r\nWP_GRP_ENABLE: %X", (buf[12] & 0x80) >> 7); 
+....................    printf("\r\nR2W_FACTOR: %X", (buf[12] & 0x1C) >> 2); 
+....................    printf("\r\nWRITE_BL_LEN: %X", ((buf[12] & 0x03) << 2) | ((buf[13] & 0xC0) >> 6)); 
+....................    printf("\r\nWRITE_BL_PARTIAL: %X", (buf[13] & 0x20) >> 5); 
+....................    printf("\r\nFILE_FORMAT_GRP: %X", (buf[14] & 0x80) >> 7); 
+....................    printf("\r\nCOPY: %X", (buf[14] & 0x40) >> 6); 
+....................    printf("\r\nPERM_WRITE_PROTECT: %X", (buf[14] & 0x20) >> 5); 
+....................    printf("\r\nTMP_WRITE_PROTECT: %X", (buf[14] & 0x10) >> 4); 
+....................    printf("\r\nFILE_FORMAT: %X", (buf[14] & 0x0C) >> 2); 
+....................    printf("\r\nCRC: %X", buf[15]); 
+....................  
+....................    return r1; 
+.................... } 
+....................  
+.................... MMCSD_err mmcsd_print_cid() 
+.................... { 
+....................    int 
+....................       buf[16], 
+....................       i, 
+....................       r1; 
+....................  
+....................    // MMCs don't support this command 
+....................    if(g_card_type == MMC) 
+*
+0788:  MOVLB  2
+078A:  BTFSS  x0B.2
+078C:  BRA    0794
+....................       return MMCSD_PARAM_ERR; 
+078E:  MOVLW  40
+0790:  MOVWF  01
+0792:  BRA    09A6
+....................     
+....................    mmcsd_select(); 
+0794:  MOVLB  0
+0796:  RCALL  028C
+....................    mmcsd_send_cmd(SEND_CID, 0); 
+0798:  MOVLW  0A
+079A:  MOVLB  2
+079C:  MOVWF  x35
+079E:  CLRF   x39
+07A0:  CLRF   x38
+07A2:  CLRF   x37
+07A4:  CLRF   x36
+07A6:  MOVLB  0
+07A8:  RCALL  02E4
+....................    r1 = mmcsd_get_r1(); 
+07AA:  RCALL  0376
+07AC:  MOVFF  01,227
+....................    if(r1 != MMCSD_GOODEC) 
+07B0:  MOVLB  2
+07B2:  MOVF   x27,F
+07B4:  BZ    07C2
+....................    { 
+....................       mmcsd_deselect(); 
+07B6:  MOVLB  0
+07B8:  RCALL  0252
+....................       return r1; 
+07BA:  MOVLB  2
+07BC:  MOVFF  227,01
+07C0:  BRA    09A6
+....................    } 
+....................    r1 = mmcsd_wait_for_token(DATA_START_TOKEN); 
+07C2:  MOVLW  FE
+07C4:  MOVWF  x31
+07C6:  MOVLB  0
+07C8:  RCALL  047E
+07CA:  MOVFF  01,227
+....................    if(r1 != MMCSD_GOODEC) 
+07CE:  MOVLB  2
+07D0:  MOVF   x27,F
+07D2:  BZ    07E0
+....................    { 
+....................       mmcsd_deselect(); 
+07D4:  MOVLB  0
+07D6:  RCALL  0252
+....................       return r1; 
+07D8:  MOVLB  2
+07DA:  MOVFF  227,01
+07DE:  BRA    09A6
+....................    } 
+....................     
+....................    for(i = 0; i < 16; i++) 
+07E0:  CLRF   x26
+07E2:  MOVF   x26,W
+07E4:  SUBLW  0F
+07E6:  BNC   080E
+....................       buf[i] = spi_xfer(mmcsd_spi, 0xFF); 
+07E8:  CLRF   03
+07EA:  MOVF   x26,W
+07EC:  ADDLW  16
+07EE:  MOVWF  FE9
+07F0:  MOVLW  02
+07F2:  ADDWFC 03,W
+07F4:  MOVWF  FEA
+07F6:  MOVLW  FF
+07F8:  MOVWF  x40
+07FA:  MOVLW  08
+07FC:  MOVWF  x41
+07FE:  MOVLB  0
+0800:  RCALL  0218
+0802:  MOVF   01,W
+0804:  MOVFF  01,FEF
+0808:  MOVLB  2
+080A:  INCF   x26,F
+080C:  BRA    07E2
+....................    mmcsd_deselect(); 
+080E:  MOVLB  0
+0810:  RCALL  0252
+....................     
+....................    printf("\r\nManufacturer ID: %X", buf[0]); 
+0812:  MOVLB  2
+0814:  CLRF   x28
+0816:  MOVF   x28,W
+0818:  MOVLB  0
+081A:  CALL   0004
+081E:  MOVLB  2
+0820:  INCF   x28,F
+0822:  MOVWF  00
+0824:  MOVF   00,W
+0826:  BTFSS  F9E.4
+0828:  BRA    0826
+082A:  MOVWF  FAD
+082C:  MOVLW  13
+082E:  SUBWF  x28,W
+0830:  BNZ   0816
+0832:  MOVFF  216,22A
+0836:  MOVLW  37
+0838:  MOVWF  x2B
+083A:  MOVLB  0
+083C:  RCALL  0742
+....................    printf("\r\nOEM/Application ID: %c%c", buf[1], buf[2]); 
+083E:  MOVLB  2
+0840:  CLRF   x28
+0842:  MOVF   x28,W
+0844:  MOVLB  0
+0846:  CALL   002A
+084A:  MOVLB  2
+084C:  INCF   x28,F
+084E:  MOVWF  00
+0850:  MOVF   00,W
+0852:  BTFSS  F9E.4
+0854:  BRA    0852
+0856:  MOVWF  FAD
+0858:  MOVLW  16
+085A:  SUBWF  x28,W
+085C:  BNZ   0842
+085E:  MOVF   x17,W
+0860:  BTFSS  F9E.4
+0862:  BRA    0860
+0864:  MOVWF  FAD
+0866:  MOVF   x18,W
+0868:  BTFSS  F9E.4
+086A:  BRA    0868
+086C:  MOVWF  FAD
+....................    printf("\r\nOEM/Application ID: %c%c%c%c%c", buf[3], buf[4], buf[5], buf[6], buf[7]); 
+086E:  CLRF   x28
+0870:  MOVF   x28,W
+0872:  MOVLB  0
+0874:  CALL   0056
+0878:  MOVLB  2
+087A:  INCF   x28,F
+087C:  MOVWF  00
+087E:  MOVF   00,W
+0880:  BTFSS  F9E.4
+0882:  BRA    0880
+0884:  MOVWF  FAD
+0886:  MOVLW  16
+0888:  SUBWF  x28,W
+088A:  BNZ   0870
+088C:  MOVF   x19,W
+088E:  BTFSS  F9E.4
+0890:  BRA    088E
+0892:  MOVWF  FAD
+0894:  MOVF   x1A,W
+0896:  BTFSS  F9E.4
+0898:  BRA    0896
+089A:  MOVWF  FAD
+089C:  MOVF   x1B,W
+089E:  BTFSS  F9E.4
+08A0:  BRA    089E
+08A2:  MOVWF  FAD
+08A4:  MOVF   x1C,W
+08A6:  BTFSS  F9E.4
+08A8:  BRA    08A6
+08AA:  MOVWF  FAD
+08AC:  MOVF   x1D,W
+08AE:  BTFSS  F9E.4
+08B0:  BRA    08AE
+08B2:  MOVWF  FAD
+....................    printf("\r\nProduct Revision: %X", buf[8]); 
+08B4:  CLRF   x28
+08B6:  MOVF   x28,W
+08B8:  MOVLB  0
+08BA:  CALL   0088
+08BE:  MOVLB  2
+08C0:  INCF   x28,F
+08C2:  MOVWF  00
+08C4:  MOVF   00,W
+08C6:  BTFSS  F9E.4
+08C8:  BRA    08C6
+08CA:  MOVWF  FAD
+08CC:  MOVLW  14
+08CE:  SUBWF  x28,W
+08D0:  BNZ   08B6
+08D2:  MOVFF  21E,22A
+08D6:  MOVLW  37
+08D8:  MOVWF  x2B
+08DA:  MOVLB  0
+08DC:  RCALL  0742
+....................    printf("\r\nSerial Number: %X%X%X%X", buf[9], buf[10], buf[11], buf[12]); 
+08DE:  MOVLB  2
+08E0:  CLRF   x28
+08E2:  MOVF   x28,W
+08E4:  MOVLB  0
+08E6:  CALL   00B0
+08EA:  MOVLB  2
+08EC:  INCF   x28,F
+08EE:  MOVWF  00
+08F0:  MOVF   00,W
+08F2:  BTFSS  F9E.4
+08F4:  BRA    08F2
+08F6:  MOVWF  FAD
+08F8:  MOVLW  11
+08FA:  SUBWF  x28,W
+08FC:  BNZ   08E2
+08FE:  MOVFF  21F,22A
+0902:  MOVLW  37
+0904:  MOVWF  x2B
+0906:  MOVLB  0
+0908:  RCALL  0742
+090A:  MOVFF  220,22A
+090E:  MOVLW  37
+0910:  MOVLB  2
+0912:  MOVWF  x2B
+0914:  MOVLB  0
+0916:  RCALL  0742
+0918:  MOVFF  221,22A
+091C:  MOVLW  37
+091E:  MOVLB  2
+0920:  MOVWF  x2B
+0922:  MOVLB  0
+0924:  RCALL  0742
+0926:  MOVFF  222,22A
+092A:  MOVLW  37
+092C:  MOVLB  2
+092E:  MOVWF  x2B
+0930:  MOVLB  0
+0932:  RCALL  0742
+....................    printf("\r\nManufacturer Date Code: %X%X", buf[13] & 0x0F, buf[14]); 
+0934:  MOVLB  2
+0936:  MOVF   x23,W
+0938:  ANDLW  0F
+093A:  MOVWF  x28
+093C:  CLRF   x29
+093E:  MOVF   x29,W
+0940:  MOVLB  0
+0942:  CALL   00DA
+0946:  MOVLB  2
+0948:  INCF   x29,F
+094A:  MOVWF  00
+094C:  MOVF   00,W
+094E:  BTFSS  F9E.4
+0950:  BRA    094E
+0952:  MOVWF  FAD
+0954:  MOVLW  1A
+0956:  SUBWF  x29,W
+0958:  BNZ   093E
+095A:  MOVFF  228,22A
+095E:  MOVLW  37
+0960:  MOVWF  x2B
+0962:  MOVLB  0
+0964:  RCALL  0742
+0966:  MOVFF  224,22A
+096A:  MOVLW  37
+096C:  MOVLB  2
+096E:  MOVWF  x2B
+0970:  MOVLB  0
+0972:  RCALL  0742
+....................    printf("\r\nCRC-7 Checksum: %X", buf[15]); 
+0974:  MOVLB  2
+0976:  CLRF   x28
+0978:  MOVF   x28,W
+097A:  MOVLB  0
+097C:  CALL   010A
+0980:  MOVLB  2
+0982:  INCF   x28,F
+0984:  MOVWF  00
+0986:  MOVF   00,W
+0988:  BTFSS  F9E.4
+098A:  BRA    0988
+098C:  MOVWF  FAD
+098E:  MOVLW  12
+0990:  SUBWF  x28,W
+0992:  BNZ   0978
+0994:  MOVFF  225,22A
+0998:  MOVLW  37
+099A:  MOVWF  x2B
+099C:  MOVLB  0
+099E:  RCALL  0742
+....................  
+....................    return r1; 
+09A0:  MOVLB  2
+09A2:  MOVFF  227,01
+.................... } 
+09A6:  MOVLB  0
+09A8:  GOTO   0D1A (RETURN)
+....................  
+.................... MMCSD_err mmcsd_sd_status(int r2[]) 
+.................... { 
+....................    int i; 
+....................  
+....................    mmcsd_select(); 
+....................    mmcsd_send_cmd(APP_CMD, 0); 
+....................    r2[0]=mmcsd_get_r1(); 
+....................    mmcsd_deselect(); 
+....................  
+....................    mmcsd_select(); 
+....................    mmcsd_send_cmd(SD_STATUS, 0); 
+....................  
+....................    for(i = 0; i < 64; i++) 
+....................       spi_xfer(mmcsd_spi, 0xFF);       
+....................  
+....................    mmcsd_deselect(); 
+....................  
+....................    return mmcsd_get_r2(r2); 
+.................... } 
+....................  
+.................... MMCSD_err mmcsd_send_status(int r2[]) 
+.................... { 
+....................    mmcsd_send_cmd(SEND_STATUS, 0);    
+....................     
+....................    return mmcsd_get_r2(r2); 
+.................... } 
+....................  
+.................... MMCSD_err mmcsd_set_blocklen(int32 blocklen) 
+.................... { 
+....................    mmcsd_send_cmd(SET_BLOCKLEN, blocklen); 
+*
+0414:  MOVLW  10
+0416:  MOVLB  2
+0418:  MOVWF  x35
+041A:  MOVFF  21B,239
+041E:  MOVFF  21A,238
+0422:  MOVFF  219,237
+0426:  MOVFF  218,236
+042A:  MOVLB  0
+042C:  RCALL  02E4
+....................     
+....................    return mmcsd_get_r1(); 
+042E:  RCALL  0376
+0430:  MOVF   01,W
+.................... } 
+0432:  GOTO   06F2 (RETURN)
+....................  
+.................... MMCSD_err mmcsd_read_single_block(int32 address) 
+.................... { 
+....................    mmcsd_send_cmd(READ_SINGLE_BLOCK, address); 
+*
+045C:  MOVLW  11
+045E:  MOVLB  2
+0460:  MOVWF  x35
+0462:  MOVFF  234,239
+0466:  MOVFF  233,238
+046A:  MOVFF  232,237
+046E:  MOVFF  231,236
+0472:  MOVLB  0
+0474:  RCALL  02E4
+....................     
+....................    return mmcsd_get_r1(); 
+0476:  RCALL  0376
+0478:  MOVF   01,W
+.................... } 
+047A:  GOTO   0520 (RETURN)
+....................  
+.................... MMCSD_err mmcsd_write_single_block(int32 address) 
+.................... { 
+....................    mmcsd_send_cmd(WRITE_BLOCK, address); 
+*
+0A1A:  MOVLW  18
+0A1C:  MOVLB  2
+0A1E:  MOVWF  x35
+0A20:  MOVFF  234,239
+0A24:  MOVFF  233,238
+0A28:  MOVFF  232,237
+0A2C:  MOVFF  231,236
+0A30:  MOVLB  0
+0A32:  RCALL  02E4
+....................    
+....................    return mmcsd_get_r1(); 
+0A34:  RCALL  0376
+0A36:  MOVF   01,W
+.................... } 
+0A38:  GOTO   0A50 (RETURN)
+....................  
+.................... MMCSD_err mmcsd_sd_send_op_cond(void) 
+.................... { 
+....................    mmcsd_send_cmd(SD_SEND_OP_COND, 0); 
+*
+03FA:  MOVLW  29
+03FC:  MOVLB  2
+03FE:  MOVWF  x35
+0400:  CLRF   x39
+0402:  CLRF   x38
+0404:  CLRF   x37
+0406:  CLRF   x36
+0408:  MOVLB  0
+040A:  RCALL  02E4
+....................     
+....................    return mmcsd_get_r1(); 
+040C:  RCALL  0376
+040E:  MOVF   01,W
+.................... } 
+0410:  GOTO   06CA (RETURN)
+....................  
+.................... MMCSD_err mmcsd_app_cmd(void) 
+.................... { 
+....................    mmcsd_send_cmd(APP_CMD, 0); 
+*
+03E0:  MOVLW  37
+03E2:  MOVLB  2
+03E4:  MOVWF  x35
+03E6:  CLRF   x39
+03E8:  CLRF   x38
+03EA:  CLRF   x37
+03EC:  CLRF   x36
+03EE:  MOVLB  0
+03F0:  RCALL  02E4
+....................     
+....................    return mmcsd_get_r1(); 
+03F2:  RCALL  0376
+03F4:  MOVF   01,W
+.................... } 
+03F6:  GOTO   06C4 (RETURN)
+....................  
+.................... MMCSD_err mmcsd_read_ocr(int r3[]) 
+.................... { 
+....................    mmcsd_send_cmd(READ_OCR, 0); 
+....................     
+....................    return mmcsd_get_r3(r3); 
+.................... } 
+....................  
+.................... MMCSD_err mmcsd_crc_on_off(int1 crc_enabled) 
+.................... { 
+....................    mmcsd_send_cmd(CRC_ON_OFF, crc_enabled); 
+*
+0436:  MOVLW  3B
+0438:  MOVLB  2
+043A:  MOVWF  x35
+043C:  CLRF   x39
+043E:  CLRF   x38
+0440:  CLRF   x37
+0442:  MOVFF  218,236
+0446:  MOVLB  0
+0448:  RCALL  02E4
+....................     
+....................    g_CRC_enabled = crc_enabled; 
+044A:  MOVLB  2
+044C:  BCF    x0B.0
+044E:  BTFSC  x18.0
+0450:  BSF    x0B.0
+....................     
+....................    return mmcsd_get_r1(); 
+0452:  MOVLB  0
+0454:  RCALL  0376
+0456:  MOVF   01,W
+.................... } 
+0458:  GOTO   0716 (RETURN)
+....................  
+.................... MMCSD_err mmcsd_send_cmd(int cmd, int32 arg) 
+.................... {    
+....................    int packet[6]; // the entire command, argument, and crc in one variable 
+....................    
+....................    // construct the packet 
+....................    // every command on an SD card is or'ed with 0x40 
+....................    packet[0] = cmd | 0x40; 
+*
+02E4:  MOVLB  2
+02E6:  MOVF   x35,W
+02E8:  IORLW  40
+02EA:  MOVWF  x3A
+....................    packet[1] = make8(arg, 3); 
+02EC:  MOVFF  239,23B
+....................    packet[2] = make8(arg, 2); 
+02F0:  MOVFF  238,23C
+....................    packet[3] = make8(arg, 1); 
+02F4:  MOVFF  237,23D
+....................    packet[4] = make8(arg, 0); 
+02F8:  MOVFF  236,23E
+....................  
+....................    // calculate the crc if needed 
+....................    if(g_CRC_enabled) 
+02FC:  BTFSS  x0B.0
+02FE:  BRA    0318
+....................       packet[5] = mmcsd_crc7(packet, 5); 
+0300:  MOVLW  02
+0302:  MOVWF  x41
+0304:  MOVLW  3A
+0306:  MOVWF  x40
+0308:  MOVLW  05
+030A:  MOVWF  x42
+030C:  MOVLB  0
+030E:  BRA    0290
+0310:  MOVFF  01,23F
+....................    else 
+0314:  BRA    031C
+0316:  MOVLB  2
+....................       packet[5] = 0xFF; 
+0318:  MOVLW  FF
+031A:  MOVWF  x3F
+....................  
+....................    // transfer the command and argument, with an extra 0xFF hacked in there 
+....................    spi_xfer(mmcsd_spi, packet[0]); 
+031C:  MOVFF  23A,240
+0320:  MOVLW  08
+0322:  MOVLB  2
+0324:  MOVWF  x41
+0326:  MOVLB  0
+0328:  RCALL  0218
+....................    spi_xfer(mmcsd_spi, packet[1]); 
+032A:  MOVFF  23B,240
+032E:  MOVLW  08
+0330:  MOVLB  2
+0332:  MOVWF  x41
+0334:  MOVLB  0
+0336:  RCALL  0218
+....................    spi_xfer(mmcsd_spi, packet[2]); 
+0338:  MOVFF  23C,240
+033C:  MOVLW  08
+033E:  MOVLB  2
+0340:  MOVWF  x41
+0342:  MOVLB  0
+0344:  RCALL  0218
+....................    spi_xfer(mmcsd_spi, packet[3]); 
+0346:  MOVFF  23D,240
+034A:  MOVLW  08
+034C:  MOVLB  2
+034E:  MOVWF  x41
+0350:  MOVLB  0
+0352:  RCALL  0218
+....................    spi_xfer(mmcsd_spi, packet[4]); 
+0354:  MOVFF  23E,240
+0358:  MOVLW  08
+035A:  MOVLB  2
+035C:  MOVWF  x41
+035E:  MOVLB  0
+0360:  RCALL  0218
+....................    spi_xfer(mmcsd_spi, packet[5]); 
+0362:  MOVFF  23F,240
+0366:  MOVLW  08
+0368:  MOVLB  2
+036A:  MOVWF  x41
+036C:  MOVLB  0
+036E:  RCALL  0218
+....................  
+....................    return MMCSD_GOODEC; 
+0370:  MOVLW  00
+0372:  MOVWF  01
+.................... } 
+0374:  RETLW  00
+....................  
+.................... MMCSD_err mmcsd_get_r1(void) 
+.................... { 
+....................    int 
+....................       response = 0,  // place to hold the response coming back from the SPI line 
+0376:  MOVLB  2
+0378:  CLRF   x35
+....................       timeout = 0xFF; // maximum amount loops to wait for idle before getting impatient and leaving the function with an error code 
+037A:  MOVLW  FF
+037C:  MOVWF  x36
+....................      
+....................    // loop until timeout == 0 
+....................    while(timeout) 
+....................    { 
+037E:  MOVF   x36,F
+0380:  BZ    03A6
+....................       // read what's on the SPI line 
+....................       //  the SD/MMC requires that you leave the line high when you're waiting for data from it 
+....................       response = spi_xfer(mmcsd_spi, 0xFF); 
+0382:  MOVLW  FF
+0384:  MOVWF  x40
+0386:  MOVLW  08
+0388:  MOVWF  x41
+038A:  MOVLB  0
+038C:  RCALL  0218
+038E:  MOVF   01,W
+0390:  MOVFF  01,235
+....................        
+....................       // check to see if we got a response 
+....................       if(response != 0xFF) 
+0394:  MOVLB  2
+0396:  INCFSZ x35,W
+0398:  BRA    039C
+039A:  BRA    03A2
+....................       {    
+....................          // fill in the response that we got and leave the function 
+....................          return response; 
+039C:  MOVFF  235,01
+03A0:  BRA    03AA
+....................       } 
+....................  
+....................       // wait for a little bit longer 
+....................       timeout--; 
+03A2:  DECF   x36,F
+....................    } 
+03A4:  BRA    037E
+....................     
+....................    // for some reason, we didn't get a response back from the card 
+....................    //  return the proper error codes 
+....................    return RESP_TIMEOUT; 
+03A6:  MOVLW  80
+03A8:  MOVWF  01
+.................... } 
+03AA:  MOVLB  0
+03AC:  RETLW  00
+....................  
+.................... MMCSD_err mmcsd_get_r2(int r2[]) 
+.................... { 
+....................    r2[1] = mmcsd_get_r1(); 
+....................     
+....................    r2[0] = spi_xfer(mmcsd_spi, 0xFF); 
+....................     
+....................    return 0; 
+.................... } 
+....................  
+.................... MMCSD_err mmcsd_get_r3(int r3[]) 
+.................... { 
+....................    return mmcsd_get_r7(r3); 
+.................... } 
+....................  
+.................... MMCSD_err mmcsd_get_r7(int r7[]) 
+.................... { 
+....................    int i;   // counter for loop 
+....................     
+....................    // the top byte of r7 is r1 
+....................    r7[4]=mmcsd_get_r1(); 
+....................     
+....................    // fill in the other 4 bytes 
+....................    for(i = 0; i < 4; i++) 
+....................       r7[3 - i] = spi_xfer(mmcsd_spi, 0xFF); 
+....................  
+....................    return r7[4]; 
+.................... } 
+....................  
+.................... MMCSD_err mmcsd_wait_for_token(int token) 
+.................... { 
+....................    MMCSD_err r1; 
+....................     
+....................    // get a token 
+....................    r1 = mmcsd_get_r1(); 
+*
+047E:  RCALL  0376
+0480:  MOVFF  01,232
+....................     
+....................    // check to see if the token we recieved was the one that we were looking for 
+....................    if(r1 == token) 
+0484:  MOVLB  2
+0486:  MOVF   x31,W
+0488:  SUBWF  x32,W
+048A:  BNZ   0492
+....................       return MMCSD_GOODEC; 
+048C:  MOVLW  00
+048E:  MOVWF  01
+0490:  BRA    0496
+....................     
+....................    // if that wasn't right, return the error 
+....................    return r1;    
+0492:  MOVFF  232,01
+.................... } 
+0496:  MOVLB  0
+0498:  RETLW  00
+....................  
+.................... unsigned int8 mmcsd_crc7(char *data, unsigned int8 length) 
+.................... { 
+....................    unsigned int8 i, ibit, c, crc; 
+....................      
+....................    crc = 0x00;                                                                // Set initial value 
+*
+0290:  MOVLB  2
+0292:  CLRF   x46
+....................  
+....................    for (i = 0; i < length; i++, data++) 
+0294:  CLRF   x43
+0296:  MOVF   x42,W
+0298:  SUBWF  x43,W
+029A:  BC    02D6
+....................    { 
+....................       c = *data; 
+029C:  MOVFF  240,FE9
+02A0:  MOVFF  241,FEA
+02A4:  MOVFF  FEF,245
+....................  
+....................       for (ibit = 0; ibit < 8; ibit++) 
+02A8:  CLRF   x44
+02AA:  MOVF   x44,W
+02AC:  SUBLW  07
+02AE:  BNC   02C8
+....................       { 
+....................          crc = crc << 1; 
+02B0:  BCF    FD8.0
+02B2:  RLCF   x46,F
+....................          if ((c ^ crc) & 0x80) crc = crc ^ 0x09;                              // ^ is XOR 
+02B4:  MOVF   x45,W
+02B6:  XORWF  x46,W
+02B8:  ANDLW  80
+02BA:  BZ    02C0
+02BC:  MOVLW  09
+02BE:  XORWF  x46,F
+....................          c = c << 1; 
+02C0:  BCF    FD8.0
+02C2:  RLCF   x45,F
+....................       } 
+02C4:  INCF   x44,F
+02C6:  BRA    02AA
+....................  
+....................        crc = crc & 0x7F; 
+02C8:  BCF    x46.7
+....................    } 
+02CA:  MOVF   x43,W
+02CC:  INCF   x43,F
+02CE:  INCF   x40,F
+02D0:  BTFSC  FD8.2
+02D2:  INCF   x41,F
+02D4:  BRA    0296
+....................  
+....................    shift_left(&crc, 1, 1);                                                    // MMC card stores the result in the top 7 bits so shift them left 1 
+02D6:  BSF    FD8.0
+02D8:  RLCF   x46,F
+....................                                                                               // Should shift in a 1 not a 0 as one of the cards I have won't work otherwise 
+....................    return crc; 
+02DA:  MOVFF  246,01
+.................... } 
+02DE:  MOVLB  0
+02E0:  GOTO   0310 (RETURN)
+....................  
+.................... unsigned int16 mmcsd_crc16(char *data, unsigned int8 length) 
+.................... { 
+....................    unsigned int8 i, ibit, c; 
+....................  
+....................    unsigned int16 crc; 
+....................  
+....................    crc = 0x0000;                                                                // Set initial value 
+*
+049A:  MOVLB  2
+049C:  CLRF   x3C
+049E:  CLRF   x3B
+....................  
+....................    for (i = 0; i < length; i++, data++) 
+04A0:  CLRF   x38
+04A2:  MOVF   x37,W
+04A4:  SUBWF  x38,W
+04A6:  BC    04FA
+....................    { 
+....................       c = *data; 
+04A8:  MOVFF  235,FE9
+04AC:  MOVFF  236,FEA
+04B0:  MOVFF  FEF,23A
+....................  
+....................       for (ibit = 0; ibit < 8; ibit++) 
+04B4:  CLRF   x39
+04B6:  MOVF   x39,W
+04B8:  SUBLW  07
+04BA:  BNC   04EC
+....................       { 
+....................          crc = crc << 1; 
+04BC:  BCF    FD8.0
+04BE:  RLCF   x3B,F
+04C0:  RLCF   x3C,F
+....................          if ((c ^ crc) & 0x8000) crc = crc ^ 0x1021;                              // ^ is XOR 
+04C2:  MOVF   x3A,W
+04C4:  XORWF  x3B,W
+04C6:  MOVWF  x3D
+04C8:  MOVF   x3C,W
+04CA:  MOVWF  x3E
+04CC:  ANDLW  00
+04CE:  MOVWF  00
+04D0:  MOVF   x3E,W
+04D2:  ANDLW  80
+04D4:  MOVWF  03
+04D6:  MOVF   00,W
+04D8:  IORWF  03,W
+04DA:  BZ    04E4
+04DC:  MOVLW  21
+04DE:  XORWF  x3B,F
+04E0:  MOVLW  10
+04E2:  XORWF  x3C,F
+....................          c = c << 1; 
+04E4:  BCF    FD8.0
+04E6:  RLCF   x3A,F
+....................       } 
+04E8:  INCF   x39,F
+04EA:  BRA    04B6
+....................  
+....................        crc = crc & 0x7FFF; 
+04EC:  BCF    x3C.7
+....................    } 
+04EE:  MOVF   x38,W
+04F0:  INCF   x38,F
+04F2:  INCF   x35,F
+04F4:  BTFSC  FD8.2
+04F6:  INCF   x36,F
+04F8:  BRA    04A2
+....................  
+....................    shift_left(&crc, 2, 1);                                                    // MMC card stores the result in the top 7 bits so shift them left 1 
+04FA:  BSF    FD8.0
+04FC:  RLCF   x3B,F
+04FE:  RLCF   x3C,F
+....................                                                                               // Should shift in a 1 not a 0 as one of the cards I have won't work otherwise 
+....................    return crc; 
+0500:  MOVFF  23B,01
+0504:  MOVFF  23C,02
+.................... } 
+0508:  MOVLB  0
+050A:  RETLW  00
+....................  
+.................... void mmcsd_select() 
+.................... { 
+....................    output_low(MMCSD_PIN_SELECT); 
+*
+028C:  BCF    F8B.2
+.................... } 
+028E:  RETLW  00
+....................  
+.................... void mmcsd_deselect() 
+.................... { 
+....................    spi_xfer(mmcsd_spi, 0xFF); 
+*
+0252:  MOVLW  FF
+0254:  MOVLB  2
+0256:  MOVWF  x40
+0258:  MOVLW  08
+025A:  MOVWF  x41
+025C:  MOVLB  0
+025E:  RCALL  0218
+....................    output_high(MMCSD_PIN_SELECT); 
+0260:  BSF    F8B.2
+.................... } 
+0262:  RETLW  00
+....................  
+.................... MMCSD_err mmcsd_load_buffer(void) 
+.................... { 
+....................    g_MMCSDBufferChanged = FALSE; 
+*
+061A:  MOVLB  2
+061C:  BCF    x0B.1
+....................    return(mmcsd_read_block(g_mmcsdBufferAddress, MMCSD_MAX_BLOCK_SIZE, g_mmcsd_buffer)); 
+061E:  MOVFF  20F,229
+0622:  MOVFF  20E,228
+0626:  MOVFF  20D,227
+062A:  MOVFF  20C,226
+062E:  MOVLW  02
+0630:  MOVWF  x2B
+0632:  CLRF   x2A
+0634:  CLRF   x2D
+0636:  MOVLW  0B
+0638:  MOVWF  x2C
+063A:  MOVLB  0
+063C:  BRA    050C
+063E:  MOVF   01,W
+.................... } 
+0640:  RETLW  00
+....................  
+.................... MMCSD_err mmcsd_flush_buffer(void) 
+.................... { 
+....................    if (g_MMCSDBufferChanged) 
+*
+0B46:  MOVLB  2
+0B48:  BTFSS  x0B.1
+0B4A:  BRA    0B74
+....................    { 
+....................       g_MMCSDBufferChanged = FALSE; 
+0B4C:  BCF    x0B.1
+....................       return(mmcsd_write_block(g_mmcsdBufferAddress, MMCSD_MAX_BLOCK_SIZE, g_mmcsd_buffer)); 
+0B4E:  MOVFF  20F,229
+0B52:  MOVFF  20E,228
+0B56:  MOVFF  20D,227
+0B5A:  MOVFF  20C,226
+0B5E:  MOVLW  02
+0B60:  MOVWF  x2B
+0B62:  CLRF   x2A
+0B64:  CLRF   x2D
+0B66:  MOVLW  0B
+0B68:  MOVWF  x2C
+0B6A:  MOVLB  0
+0B6C:  BRA    0A3C
+0B6E:  MOVF   01,W
+0B70:  BRA    0B78
+0B72:  MOVLB  2
+....................    } 
+....................    return(0);  //ok 
+0B74:  MOVLW  00
+0B76:  MOVWF  01
+0B78:  MOVLB  0
+.................... } 
+0B7A:  RETLW  00
+....................  
+.................... MMCSD_err mmcsd_move_buffer(int32 new_addr) 
+.................... { 
+....................    MMCSD_err ec = MMCSD_GOODEC; 
+0B7C:  MOVLB  2
+0B7E:  CLRF   x21
+....................    int32 
+....................       //cur_block, 
+....................       new_block; 
+....................     
+....................    // make sure we're still on the same block 
+....................    //cur_block = g_mmcsdBufferAddress - (g_mmcsdBufferAddress % MMCSD_MAX_BLOCK_SIZE); 
+....................    new_block = new_addr - (new_addr % MMCSD_MAX_BLOCK_SIZE); 
+0B80:  MOVF   x1E,W
+0B82:  ANDLW  01
+0B84:  MOVWF  01
+0B86:  CLRF   02
+0B88:  CLRF   03
+0B8A:  MOVF   x1D,W
+0B8C:  SUBWF  x1D,W
+0B8E:  MOVWF  x22
+0B90:  MOVF   01,W
+0B92:  SUBWFB x1E,W
+0B94:  MOVWF  x23
+0B96:  MOVF   02,W
+0B98:  SUBWFB x1F,W
+0B9A:  MOVWF  x24
+0B9C:  MOVF   03,W
+0B9E:  SUBWFB x20,W
+0BA0:  MOVWF  x25
+....................     
+....................    //if(cur_block != new_block) 
+....................    if(g_mmcsdBufferAddress != new_block) 
+0BA2:  MOVF   x22,W
+0BA4:  SUBWF  x0C,W
+0BA6:  BNZ   0BBA
+0BA8:  MOVF   x23,W
+0BAA:  SUBWF  x0D,W
+0BAC:  BNZ   0BBA
+0BAE:  MOVF   x24,W
+0BB0:  SUBWF  x0E,W
+0BB2:  BNZ   0BBA
+0BB4:  MOVF   x25,W
+0BB6:  SUBWF  x0F,W
+0BB8:  BZ    0BEE
+....................    { 
+....................       // dump the old buffer 
+....................       if (g_MMCSDBufferChanged) 
+0BBA:  BTFSS  x0B.1
+0BBC:  BRA    0BD4
+....................       { 
+....................          ec = mmcsd_flush_buffer(); 
+0BBE:  MOVLB  0
+0BC0:  RCALL  0B46
+0BC2:  MOVFF  01,221
+....................          if(ec != MMCSD_GOODEC) 
+0BC6:  MOVLB  2
+0BC8:  MOVF   x21,F
+0BCA:  BZ    0BD2
+....................             return ec; 
+0BCC:  MOVFF  221,01
+0BD0:  BRA    0BF2
+....................          g_MMCSDBufferChanged = FALSE; 
+0BD2:  BCF    x0B.1
+....................       } 
+....................           
+....................       // figure out the best place for a block 
+....................       g_mmcsdBufferAddress = new_block; 
+0BD4:  MOVFF  225,20F
+0BD8:  MOVFF  224,20E
+0BDC:  MOVFF  223,20D
+0BE0:  MOVFF  222,20C
+....................  
+....................       // load up a new buffer 
+....................       ec = mmcsd_load_buffer(); 
+0BE4:  MOVLB  0
+0BE6:  RCALL  061A
+0BE8:  MOVFF  01,221
+0BEC:  MOVLB  2
+....................    } 
+....................     
+....................    return ec; 
+0BEE:  MOVFF  221,01
+.................... } 
+0BF2:  MOVLB  0
+0BF4:  RETLW  00
+....................  
+.................... MMCSD_err mmcsd_read_byte(int32 addr, char* data) 
+.................... { 
+....................    MMCSD_err ec; 
+....................     
+....................    ec = mmcsd_move_buffer(addr); 
+0BF6:  MOVFF  219,220
+0BFA:  MOVFF  218,21F
+0BFE:  MOVFF  217,21E
+0C02:  MOVFF  216,21D
+0C06:  RCALL  0B7C
+0C08:  MOVFF  01,21C
+....................    if(ec != MMCSD_GOODEC) 
+0C0C:  MOVLB  2
+0C0E:  MOVF   x1C,F
+0C10:  BZ    0C18
+....................    { 
+....................      return ec; 
+0C12:  MOVFF  21C,01
+0C16:  BRA    0C42
+....................    } 
+....................   
+....................    *data = g_mmcsd_buffer[addr % MMCSD_MAX_BLOCK_SIZE]; 
+0C18:  MOVF   x17,W
+0C1A:  ANDLW  01
+0C1C:  MOVWF  x20
+0C1E:  CLRF   x21
+0C20:  CLRF   x22
+0C22:  MOVLW  0B
+0C24:  ADDWF  x16,W
+0C26:  MOVWF  FE9
+0C28:  MOVLW  00
+0C2A:  ADDWFC x20,W
+0C2C:  MOVWF  FEA
+0C2E:  MOVFF  FEF,223
+0C32:  MOVFF  21B,FEA
+0C36:  MOVFF  21A,FE9
+0C3A:  MOVFF  223,FEF
+....................  
+....................    return MMCSD_GOODEC; 
+0C3E:  MOVLW  00
+0C40:  MOVWF  01
+.................... } 
+0C42:  MOVLB  0
+0C44:  GOTO   0DE8 (RETURN)
+....................  
+.................... MMCSD_err mmcsd_write_byte(int32 addr, char data) 
+.................... {   
+....................    MMCSD_err ec; 
+....................    ec = mmcsd_move_buffer(addr); 
+0C48:  MOVFF  219,220
+0C4C:  MOVFF  218,21F
+0C50:  MOVFF  217,21E
+0C54:  MOVFF  216,21D
+0C58:  RCALL  0B7C
+0C5A:  MOVFF  01,21B
+....................    if(ec != MMCSD_GOODEC) 
+0C5E:  MOVLB  2
+0C60:  MOVF   x1B,F
+0C62:  BZ    0C6A
+....................      return ec; 
+0C64:  MOVFF  21B,01
+0C68:  BRA    0C8A
+....................     
+....................    g_mmcsd_buffer[addr % MMCSD_MAX_BLOCK_SIZE] = data; 
+0C6A:  MOVF   x17,W
+0C6C:  ANDLW  01
+0C6E:  MOVWF  x1D
+0C70:  CLRF   x1E
+0C72:  CLRF   x1F
+0C74:  MOVLW  0B
+0C76:  ADDWF  x16,W
+0C78:  MOVWF  FE9
+0C7A:  MOVLW  00
+0C7C:  ADDWFC x1D,W
+0C7E:  MOVWF  FEA
+0C80:  MOVFF  21A,FEF
+....................     
+....................    g_MMCSDBufferChanged = TRUE; 
+0C84:  BSF    x0B.1
+....................  
+....................    return MMCSD_GOODEC; 
+0C86:  MOVLW  00
+0C88:  MOVWF  01
+.................... } 
+0C8A:  MOVLB  0
+0C8C:  GOTO   0E78 (RETURN)
+....................  
+.................... #endif 
+....................  
+....................  
+....................  #include <input.c> 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 1996,2003 Custom Computer Services           //// 
+.................... //// This source code may only be used by licensed users of the CCS C  //// 
+.................... //// compiler.  This source code may only be distributed to other      //// 
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction //// 
+.................... //// or distribution is permitted without written permission.          //// 
+.................... //// Derivative programs created using this software in object code    //// 
+.................... //// form are not restricted in any way.                               //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+....................  
+....................  
+.................... #include <ctype.h> 
+.................... //////////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 1996,2003 Custom Computer Services            //// 
+.................... //// This source code may only be used by licensed users of the CCS C   //// 
+.................... //// compiler.  This source code may only be distributed to other       //// 
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction  //// 
+.................... //// or distribution is permitted without written permission.           //// 
+.................... //// Derivative programs created using this software in object code     //// 
+.................... //// form are not restricted in any way.                                //// 
+.................... //////////////////////////////////////////////////////////////////////////// 
+....................  
+.................... #ifndef _CTYPE 
+.................... #define _CTYPE 
+....................  
+.................... #define islower(x)  isamong(x,"abcdefghijklmnopqrstuvwxyz") 
+.................... #define isupper(x)  isamong(x,"ABCDEFGHIJKLMNOPQRSTUVWXYZ") 
+.................... #define isalnum(x)  isamong(x,"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz") 
+.................... #define isalpha(x)  isamong(x,"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz") 
+.................... #define isdigit(x)  isamong(x,"0123456789") 
+.................... #define isspace(x)  ((x)==' ') 
+.................... #define isxdigit(x) isamong(x,"0123456789ABCDEFabcdef") 
+.................... #define iscntrl(x)  ((x)<' ') 
+.................... #define isprint(x)  ((x)>=' ') 
+.................... #define isgraph(x)  ((x)>' ') 
+.................... #define ispunct(x)  (((x)>' ')&&!isalnum(x)) 
+....................  
+.................... #endif 
+....................  
+....................  
+....................  
+.................... BYTE gethex1() { 
+....................    char digit; 
+....................  
+....................    digit = getc(); 
+*
+09AC:  BTFSS  F9E.5
+09AE:  BRA    09AC
+09B0:  MOVFF  FAE,21D
+09B4:  MOVLB  2
+....................  
+....................    putc(digit); 
+09B6:  MOVF   x1D,W
+09B8:  BTFSS  F9E.4
+09BA:  BRA    09B8
+09BC:  MOVWF  FAD
+....................  
+....................    if(digit<='9') 
+09BE:  MOVF   x1D,W
+09C0:  SUBLW  39
+09C2:  BNC   09CE
+....................      return(digit-'0'); 
+09C4:  MOVLW  30
+09C6:  SUBWF  x1D,W
+09C8:  MOVWF  01
+09CA:  BRA    09EA
+....................    else 
+09CC:  BRA    09EA
+....................      return((toupper(digit)-'A')+10); 
+09CE:  MOVF   x1D,W
+09D0:  SUBLW  60
+09D2:  BC    09E0
+09D4:  MOVF   x1D,W
+09D6:  SUBLW  7A
+09D8:  BNC   09E0
+09DA:  MOVF   x1D,W
+09DC:  ANDLW  DF
+09DE:  BRA    09E2
+09E0:  MOVF   x1D,W
+09E2:  ADDLW  BF
+09E4:  ADDLW  0A
+09E6:  MOVWF  01
+09E8:  BRA    09EA
+.................... } 
+09EA:  MOVLB  0
+09EC:  RETLW  00
+....................  
+.................... BYTE gethex() { 
+....................    unsigned int8 lo,hi; 
+....................  
+....................    hi = gethex1(); 
+09EE:  RCALL  09AC
+09F0:  MOVFF  01,21C
+....................    lo = gethex1(); 
+09F4:  RCALL  09AC
+09F6:  MOVFF  01,21B
+....................    if(lo==0xdd) 
+09FA:  MOVLB  2
+09FC:  MOVF   x1B,W
+09FE:  SUBLW  DD
+0A00:  BNZ   0A0A
+....................      return(hi); 
+0A02:  MOVFF  21C,01
+0A06:  BRA    0A16
+....................    else 
+0A08:  BRA    0A16
+....................      return( hi*16+lo ); 
+0A0A:  MOVF   x1C,W
+0A0C:  MULLW  10
+0A0E:  MOVF   FF3,W
+0A10:  ADDWF  x1B,W
+0A12:  MOVWF  01
+0A14:  BRA    0A16
+.................... } 
+0A16:  MOVLB  0
+0A18:  RETLW  00
+....................  
+.................... void get_string(char* s, unsigned int8 max) { 
+....................    unsigned int8 len; 
+....................    char c; 
+....................  
+....................    --max; 
+....................    len=0; 
+....................    do { 
+....................      c=getc(); 
+....................      if(c==8) {  // Backspace 
+....................         if(len>0) { 
+....................           len--; 
+....................           putc(c); 
+....................           putc(' '); 
+....................           putc(c); 
+....................         } 
+....................      } else if ((c>=' ')&&(c<='~')) 
+....................        if(len<=max) { 
+....................          s[len++]=c; 
+....................          putc(c); 
+....................        } 
+....................    } while(c!=13); 
+....................    s[len]=0; 
+.................... } 
+....................  
+.................... // stdlib.h is required for the ato_ conversions 
+.................... // in the following functions 
+.................... #ifdef _STDLIB 
+.................... #if !defined(__PCD__) 
+.................... signed int8 get_int() { 
+....................   char s[5]; 
+....................   signed int8 i; 
+....................  
+....................   get_string(s, 5); 
+....................  
+....................   i=atoi(s); 
+....................   return(i); 
+.................... } 
+.................... #endif 
+....................  
+.................... #if defined(__PCD__) 
+.................... signed int16 get_int() { 
+....................   char s[5]; 
+....................   signed int16 i; 
+....................  
+....................   get_string(s, 7); 
+....................  
+....................   i=atoi(s); 
+....................   return(i); 
+.................... } 
+.................... #endif 
+....................  
+.................... #if !defined(__PCD__) 
+.................... signed int16 get_long() { 
+....................   char s[7]; 
+....................   signed int16 l; 
+....................  
+....................   get_string(s, 7); 
+....................   l=atol(s); 
+....................   return(l); 
+.................... } 
+.................... #endif 
+....................  
+.................... #if defined(__PCD__) 
+.................... signed int32 get_long() { 
+....................   char s[7]; 
+....................   signed int32 l; 
+....................  
+....................   get_string(s, 10); 
+....................   l=atoi32(s); 
+....................   return(l); 
+.................... } 
+.................... #endif 
+....................  
+.................... float get_float() { 
+....................   char s[20]; 
+....................   float f; 
+....................  
+....................   get_string(s, 20); 
+....................   f = atof(s); 
+....................   return(f); 
+.................... } 
+....................  
+.................... #endif 
+....................  
+....................  
+....................  void main(void) 
+....................  { 
+*
+0C90:  CLRF   FF8
+0C92:  BCF    FD0.7
+0C94:  CLRF   FEA
+0C96:  CLRF   FE9
+0C98:  BCF    FB8.3
+0C9A:  MOVLW  0C
+0C9C:  MOVWF  FAF
+0C9E:  MOVLW  A2
+0CA0:  MOVWF  FAC
+0CA2:  MOVLW  90
+0CA4:  MOVWF  FAB
+0CA6:  BSF    F93.0
+0CA8:  BCF    F93.1
+0CAA:  BSF    F8A.1
+0CAC:  MOVF   FC1,W
+0CAE:  ANDLW  C0
+0CB0:  IORLW  0F
+0CB2:  MOVWF  FC1
+0CB4:  MOVLW  07
+0CB6:  MOVWF  FB4
+0CB8:  CLRF   05
+0CBA:  CLRF   06
+....................   BYTE value, cmd; 
+....................   int32 address; 
+....................   printf("Exemplo de utilizacao do SDCARD\r\n"); 
+0CBC:  MOVLB  2
+0CBE:  CLRF   x16
+0CC0:  MOVF   x16,W
+0CC2:  MOVLB  0
+0CC4:  CALL   0130
+0CC8:  MOVLB  2
+0CCA:  INCF   x16,F
+0CCC:  MOVWF  00
+0CCE:  MOVF   00,W
+0CD0:  BTFSS  F9E.4
+0CD2:  BRA    0CD0
+0CD4:  MOVWF  FAD
+0CD6:  MOVLW  21
+0CD8:  SUBWF  x16,W
+0CDA:  BNZ   0CC0
+....................   printf("\r\n"); 
+0CDC:  MOVLW  0D
+0CDE:  BTFSS  F9E.4
+0CE0:  BRA    0CDE
+0CE2:  MOVWF  FAD
+0CE4:  MOVLW  0A
+0CE6:  BTFSS  F9E.4
+0CE8:  BRA    0CE6
+0CEA:  MOVWF  FAD
+....................  
+....................   if (mmcsd_init()) 
+0CEC:  MOVLB  0
+0CEE:  BRA    0642
+0CF0:  MOVF   01,F
+0CF2:  BZ    0D18
+....................   { 
+....................      printf("Nao foi possivel inicializar o MMC/SD!!!!"); 
+0CF4:  MOVLB  2
+0CF6:  CLRF   x16
+0CF8:  MOVF   x16,W
+0CFA:  MOVLB  0
+0CFC:  CALL   0162
+0D00:  MOVLB  2
+0D02:  INCF   x16,F
+0D04:  MOVWF  00
+0D06:  MOVF   00,W
+0D08:  BTFSS  F9E.4
+0D0A:  BRA    0D08
+0D0C:  MOVWF  FAD
+0D0E:  MOVLW  29
+0D10:  SUBWF  x16,W
+0D12:  BNZ   0CF8
+....................      while(TRUE); 
+0D14:  BRA    0D14
+0D16:  MOVLB  0
+....................   } 
+....................   mmcsd_print_cid();     // MODIFIED 
+0D18:  BRA    0788
+....................  
+....................   do { 
+....................      do { 
+....................         printf("\r\nEscrever ou Ler: "); 
+0D1A:  MOVLB  2
+0D1C:  CLRF   x16
+0D1E:  MOVF   x16,W
+0D20:  MOVLB  0
+0D22:  CALL   019C
+0D26:  MOVLB  2
+0D28:  INCF   x16,F
+0D2A:  MOVWF  00
+0D2C:  MOVF   00,W
+0D2E:  BTFSS  F9E.4
+0D30:  BRA    0D2E
+0D32:  MOVWF  FAD
+0D34:  MOVLW  13
+0D36:  SUBWF  x16,W
+0D38:  BNZ   0D1E
+....................         cmd=getc(); 
+0D3A:  BTFSS  F9E.5
+0D3C:  BRA    0D3A
+0D3E:  MOVFF  FAE,211
+....................         cmd=toupper(cmd); 
+0D42:  MOVF   x11,W
+0D44:  SUBLW  60
+0D46:  BC    0D54
+0D48:  MOVF   x11,W
+0D4A:  SUBLW  7A
+0D4C:  BNC   0D54
+0D4E:  MOVF   x11,W
+0D50:  ANDLW  DF
+0D52:  BRA    0D56
+0D54:  MOVF   x11,W
+0D56:  MOVWF  x11
+....................         putc(cmd); 
+0D58:  MOVF   x11,W
+0D5A:  BTFSS  F9E.4
+0D5C:  BRA    0D5A
+0D5E:  MOVWF  FAD
+....................      } while ( (cmd!='E') && (cmd!='L') ); 
+0D60:  MOVF   x11,W
+0D62:  SUBLW  45
+0D64:  BZ    0D6C
+0D66:  MOVF   x11,W
+0D68:  SUBLW  4C
+0D6A:  BNZ   0D1C
+....................      printf("\r\nLocal: "); 
+0D6C:  CLRF   x16
+0D6E:  MOVF   x16,W
+0D70:  MOVLB  0
+0D72:  CALL   01C0
+0D76:  MOVLB  2
+0D78:  INCF   x16,F
+0D7A:  MOVWF  00
+0D7C:  MOVF   00,W
+0D7E:  BTFSS  F9E.4
+0D80:  BRA    0D7E
+0D82:  MOVWF  FAD
+0D84:  MOVLW  09
+0D86:  SUBWF  x16,W
+0D88:  BNZ   0D6E
+....................      address = gethex(); 
+0D8A:  MOVLB  0
+0D8C:  RCALL  09EE
+0D8E:  MOVLB  2
+0D90:  CLRF   x15
+0D92:  CLRF   x14
+0D94:  CLRF   x13
+0D96:  MOVFF  01,212
+....................      address = (address<<8)+gethex(); 
+0D9A:  MOVFF  214,21A
+0D9E:  MOVFF  213,219
+0DA2:  MOVFF  212,218
+0DA6:  CLRF   x17
+0DA8:  MOVLB  0
+0DAA:  RCALL  09EE
+0DAC:  MOVF   01,W
+0DAE:  MOVLB  2
+0DB0:  ADDWF  x17,W
+0DB2:  MOVWF  x12
+0DB4:  MOVLW  00
+0DB6:  ADDWFC x18,W
+0DB8:  MOVWF  x13
+0DBA:  MOVLW  00
+0DBC:  ADDWFC x19,W
+0DBE:  MOVWF  x14
+0DC0:  MOVLW  00
+0DC2:  ADDWFC x1A,W
+0DC4:  MOVWF  x15
+....................      if(cmd=='L') 
+0DC6:  MOVF   x11,W
+0DC8:  SUBLW  4C
+0DCA:  BNZ   0E26
+....................      { 
+....................         mmcsd_read_byte(address, &value); 
+0DCC:  MOVFF  215,219
+0DD0:  MOVFF  214,218
+0DD4:  MOVFF  213,217
+0DD8:  MOVFF  212,216
+0DDC:  MOVLW  02
+0DDE:  MOVWF  x1B
+0DE0:  MOVLW  10
+0DE2:  MOVWF  x1A
+0DE4:  MOVLB  0
+0DE6:  BRA    0BF6
+....................         printf("\r\nValor: %X\r\n", value); 
+0DE8:  MOVLB  2
+0DEA:  CLRF   x16
+0DEC:  MOVF   x16,W
+0DEE:  MOVLB  0
+0DF0:  CALL   01DA
+0DF4:  MOVLB  2
+0DF6:  INCF   x16,F
+0DF8:  MOVWF  00
+0DFA:  MOVF   00,W
+0DFC:  BTFSS  F9E.4
+0DFE:  BRA    0DFC
+0E00:  MOVWF  FAD
+0E02:  MOVLW  09
+0E04:  SUBWF  x16,W
+0E06:  BNZ   0DEC
+0E08:  MOVFF  210,22A
+0E0C:  MOVLW  37
+0E0E:  MOVWF  x2B
+0E10:  MOVLB  0
+0E12:  RCALL  0742
+0E14:  MOVLW  0D
+0E16:  BTFSS  F9E.4
+0E18:  BRA    0E16
+0E1A:  MOVWF  FAD
+0E1C:  MOVLW  0A
+0E1E:  BTFSS  F9E.4
+0E20:  BRA    0E1E
+0E22:  MOVWF  FAD
+0E24:  MOVLB  2
+....................      } 
+....................      if(cmd=='E') { 
+0E26:  MOVF   x11,W
+0E28:  SUBLW  45
+0E2A:  BNZ   0E7C
+....................         printf("\r\nNovo valor: "); 
+0E2C:  CLRF   x16
+0E2E:  MOVF   x16,W
+0E30:  MOVLB  0
+0E32:  CALL   01F8
+0E36:  MOVLB  2
+0E38:  INCF   x16,F
+0E3A:  MOVWF  00
+0E3C:  MOVF   00,W
+0E3E:  BTFSS  F9E.4
+0E40:  BRA    0E3E
+0E42:  MOVWF  FAD
+0E44:  MOVLW  0E
+0E46:  SUBWF  x16,W
+0E48:  BNZ   0E2E
+....................         value = gethex(); 
+0E4A:  MOVLB  0
+0E4C:  RCALL  09EE
+0E4E:  MOVFF  01,210
+....................         printf("\r\n"); 
+0E52:  MOVLW  0D
+0E54:  BTFSS  F9E.4
+0E56:  BRA    0E54
+0E58:  MOVWF  FAD
+0E5A:  MOVLW  0A
+0E5C:  BTFSS  F9E.4
+0E5E:  BRA    0E5C
+0E60:  MOVWF  FAD
+....................         mmcsd_write_byte(address, value); 
+0E62:  MOVFF  215,219
+0E66:  MOVFF  214,218
+0E6A:  MOVFF  213,217
+0E6E:  MOVFF  212,216
+0E72:  MOVFF  210,21A
+0E76:  BRA    0C48
+....................         mmcsd_flush_buffer(); 
+0E78:  RCALL  0B46
+0E7A:  MOVLB  2
+....................      } 
+....................   } while (TRUE); 
+.................... } 
+0E7C:  BRA    0D1C
+....................  
+0E7E:  SLEEP 
+
+Configuration Fuses:
+   Word  1: 0C20   NOIESO NOFCMEN HS PLL1 CPUDIV1 USBDIV
+   Word  2: 1E1E   BROWNOUT NOWDT BORV20 PUT WDT32768 NOVREGEN RESERVED
+   Word  3: 8300   PBADEN CCP2C1 MCLR NOLPT1OSC RESERVED
+   Word  4: 0081   STVREN NODEBUG NOLVP NOXINST RESERVED
+   Word  5: C00F   NOPROTECT NOCPD NOCPB
+   Word  6: E00F   NOWRT NOWRTD NOWRTC NOWRTB
+   Word  7: 400F   NOEBTR NOEBTRB

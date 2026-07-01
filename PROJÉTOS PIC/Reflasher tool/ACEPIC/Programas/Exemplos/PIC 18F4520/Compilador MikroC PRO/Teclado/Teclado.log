@@ -1,0 +1,13 @@
+0	1	mikroCPIC1618.exe -MSF -DBG -pP18F4520 -GC -DL -O11111114 -fo8 -N"E:\ACEPIC\Curso MikroC Pro\Projetos MikroC\Teclado\Teclado.mcppi" -SP"C:\Users\Public\Documents\Mikroelektronika\mikroC PRO for PIC\defs\" -SP"C:\Users\Public\Documents\Mikroelektronika\mikroC PRO for PIC\uses\P18\" -SP"E:\ACEPIC\Curso MikroC Pro\Projetos MikroC\Teclado\" "Teclado.c" "__Lib_Math.mcl" "__Lib_MathDouble.mcl" "__Lib_System.mcl" "__Lib_Delays.mcl" "__Lib_LcdConsts.mcl" "__Lib_Lcd.mcl"	 
+hint: 0	1139	Available RAM: 1515 [bytes], Available ROM: 32768 [bytes]	 
+diagnostics: 0	126	All files Preprocessed in 31 ms	 
+diagnostics: 0	122	Compilation Started	16keys.c
+diagnostics: 53	123	Compiled Successfully	Teclado.c
+diagnostics: 0	127	All files Compiled in 125 ms	 
+hint: 0	1144	Used RAM (bytes): 44 (3%)  Free RAM (bytes): 1471 (97%)	Used RAM (bytes): 44 (3%)  Free RAM (bytes): 1471 (97%)
+hint: 0	1144	Used ROM (bytes): 916 (3%)  Free ROM (bytes): 31852 (97%)	Used ROM (bytes): 916 (3%)  Free ROM (bytes): 31852 (97%)
+diagnostics: 0	125	Project Linked Successfully	Teclado.mcppi
+hint: 0	1004	COFF file successfully generated	COFF file successfully generated
+diagnostics: 0	128	Linked in 390 ms	 
+diagnostics: 0	129	Project 'Teclado.mcppi' completed: 577 ms	 
+diagnostics: 0	103	Finished successfully: 12 nov 2010, 09:43:03	Teclado.mcppi

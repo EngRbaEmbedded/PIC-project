@@ -1,0 +1,31 @@
+// SourceBoost Linker Function Resource Usage Dump
+
+#GLOBAL:"global",line = 0,ram = 91.3,rom = 0;
+__div_16_16(unsigned short,unsigned short):"E:\Prg\compiler.trunk\picantc\libc\div.c",line = 116,ram = 9.0,rom = 54;
+Wdt_Delay_Ms(unsigned char):"C:\Program Files\Flowcode\v5\CAL\PIC\PIC_CAL_Delay.c",line = 118,ram = 2.0,rom = 22;
+FCI_DELAYINT_US(unsigned short):"C:\Program Files\Flowcode\v5\CAL\PIC\PIC_CAL_Delay.c",line = 128,ram = 3.0,rom = 54;
+FCI_TOSTRING(signed short,unsigned char*,unsigned char):"C:\Program Files\Flowcode\v5\CAL\PIC\PIC_CAL_String.c",line = 184,ram = 12.0,rom = 238;
+FCI_SHEAD(unsigned char*,unsigned char,unsigned char*,unsigned char,unsigned char*,unsigned char):"C:\Program Files\Flowcode\v5\CAL\PIC\PIC_CAL_String.c",line = 683,ram = 14.0,rom = 474;
+FCI_SCOPY(unsigned char*,unsigned char,unsigned char*,unsigned char):"C:\Program Files\Flowcode\v5\CAL\PIC\PIC_CAL_String.c",line = 745,ram = 9.0,rom = 88;
+FCM_ZeroCross(void):"F:\PIC project\FLOWCODE PROJECT\CR\CR.c",line = 836,ram = 1.0,rom = 80;
+FCM_FanControl(void):"F:\PIC project\FLOWCODE PROJECT\CR\CR.c",line = 884,ram = 17.0,rom = 734;
+FCD_LCDDisplay0_Cursor(unsigned char,unsigned char):"F:\PIC project\FLOWCODE PROJECT\CR\CR.c",line = 620,ram = 2.0,rom = 36;
+FCD_LCDDisplay0_PrintString(unsigned char*,unsigned char):"F:\PIC project\FLOWCODE PROJECT\CR\CR.c",line = 716,ram = 4.0,rom = 54;
+FCD_ADC0_ReadAsByte(void):"F:\PIC project\FLOWCODE PROJECT\CR\CR.c",line = 358,ram = 2.0,rom = 38;
+FCM_Escolha(void):"F:\PIC project\FLOWCODE PROJECT\CR\CR.c",line = 1072,ram = 0.0,rom = 6;
+FCM_Apresentacao(void):"F:\PIC project\FLOWCODE PROJECT\CR\CR.c",line = 1082,ram = 17.0,rom = 308;
+FCD_LCDDisplay0_Clear(void):"F:\PIC project\FLOWCODE PROJECT\CR\CR.c",line = 590,ram = 0.0,rom = 40;
+FCM_Light_Control(void):"F:\PIC project\FLOWCODE PROJECT\CR\CR.c",line = 1171,ram = 16.0,rom = 102;
+FC_CAL_Enable_ADC(unsigned char,unsigned char,unsigned char,unsigned char):"C:\Program Files\Flowcode\v5\CAL\PIC\PIC_CAL_ADC.c",line = 2325,ram = 5.0,rom = 80;
+FC_CAL_Sample_ADC(unsigned char):"C:\Program Files\Flowcode\v5\CAL\PIC\PIC_CAL_ADC.c",line = 2436,ram = 5.0,rom = 66;
+FC_CAL_Disable_ADC(void):"C:\Program Files\Flowcode\v5\CAL\PIC\PIC_CAL_ADC.c",line = 2451,ram = 0.0,rom = 20;
+FCD_LCDDisplay0_RawSend(unsigned char,unsigned char):"F:\PIC project\FLOWCODE PROJECT\CR\CR.c",line = 507,ram = 3.0,rom = 142;
+FCD_LCDDisplay0_Start(void):"F:\PIC project\FLOWCODE PROJECT\CR\CR.c",line = 557,ram = 0.0,rom = 180;
+main(void):"F:\PIC project\FLOWCODE PROJECT\CR\CR.c",line = 1205,ram = 2.0,rom = 108;
+interrupt(void):"F:\PIC project\FLOWCODE PROJECT\CR\CR.c",line = 1331,ram = 0.0,rom = 76;
+delay_us(unsigned char):"NoSourceFile",line = 0,ram = 2.0,rom = 8;
+delay_10us(unsigned char):"NoSourceFile",line = 0,ram = 0.0,rom = 24;
+delay_ms(unsigned char):"NoSourceFile",line = 0,ram = 0.0,rom = 72;
+delay_s(unsigned char):"NoSourceFile",line = 0,ram = 1.0,rom = 40;
+_startup(void):"NoSourceFile",line = 0,ram = 0.0,rom = 124;
+#HEAP_BLOCK: 0, 125, 1411;

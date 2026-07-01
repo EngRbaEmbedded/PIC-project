@@ -1,0 +1,94 @@
+004-005 @READ_PROGRAM_MEMORY8.P1
+004     @WRITE_PROGRAM_MEMORY8.P2
+008     PSP_DATA
+015     CCP_1_LOW
+015     CCP_1
+015     CCP_1_HIGH
+01B     CCP_2
+01B     CCP_2_HIGH
+01B     CCP_2_LOW
+020     tecla
+021.0   tecla_pres
+022     conta
+023     lcd_ini.conta
+023     trata_teclas.t
+023     MAIN.@SCRATCH1
+024     varre_teclas.key
+024     lcd_escreve.c
+024     trata_teclas.@SCRATCH1
+025     @delay_ms1.P1
+025     lcd_pos_xy.x
+026     lcd_pos_xy.y
+027     lcd_pos_xy.endereco
+028     lcd_envia_byte.endereco
+029     lcd_envia_byte.dado
+02A     lcd_cmd.cmd
+077     @SCRATCH
+078     @SCRATCH
+078     _RETURN_
+079     @SCRATCH
+07A     @SCRATCH
+07B     @SCRATCH
+09C.6   C1OUT
+09C.7   C2OUT
+10D-10E @WRITE_PROGRAM_MEMORY8.P1
+10D-10E @READ_PROGRAM_MEMORY8.P2
+
+ROM Allocation:
+017B  @delay_ms1
+018F  lcd_cmd
+01CC  lcd_envia_byte
+01E4  lcd_pos_xy
+01F4  lcd_escreve
+019D  lcd_ini
+021C  varre_teclas
+02BD  trata_teclas
+02DA  MAIN
+0004  @const82
+002C  @const83
+0050  @const84
+007B  @const85
+00A1  @const86
+00BC  @const87
+00D0  @const89
+0106  @const90
+012E  @const91
+0141  @const92
+0153  @const93
+0159  @const94
+0166  @const95
+02DA  @cinit
+
+
+User Memory space: 
+
+Project Directory:
+    D:\CDs Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 16F877A\Teclado\
+
+Project Files:
+    Teclado.c
+    C:\Arquivos de programas\PICC\devices\16F877A.h
+    LCD8B.c
+    12Keys.c
+
+Units:
+    D:\CDs Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 16F877A\Teclado\Teclado.c (main)
+
+Compiler Settings:
+    Processor:      PIC16F877A
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    Errors:      Teclado.err
+    Ext Symbols: Teclado.esym
+    INHX8:       Teclado.hex
+    Symbols:     Teclado.sym
+    List:        Teclado.lst
+    Debug/COFF:  Teclado.cof
+    Project:     Teclado.PJT
+    Call Tree:   Teclado.tre
+    Statistics:  Teclado.sta

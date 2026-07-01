@@ -1,0 +1,192 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004     @SCRATCH
+005     rs232_errors
+006-007 strtok.save
+008-00B _Randseed
+00C-20B g_mmcsd_buffer
+20C.0   g_CRC_enabled
+20C.1   g_MMCSDBufferChanged
+20C.2   g_card_type
+20D-210 g_mmcsdBufferAddress
+211     MAIN.value
+212     MAIN.cmd
+213-216 MAIN.address
+217-21A mmcsd_read_byte.addr
+217     mmcsd_init.i
+217-21A mmcsd_write_byte.addr
+217     MAIN.@SCRATCH1
+218     @PRINTF_X_9600_31766_31767.P1
+218     mmcsd_init.r1
+218     MAIN.@SCRATCH2
+219     @delay_ms1.P1
+219     mmcsd_crc_on_off.crc_enabled
+219     @PRINTF_X_9600_31766_31767.P1
+219-21C mmcsd_set_blocklen.blocklen
+219     MAIN.@SCRATCH3
+21A     MAIN.@SCRATCH4
+21B     mmcsd_write_byte.data
+21B-21C mmcsd_read_byte.data
+21B     MAIN.@SCRATCH5
+21C     mmcsd_write_byte.ec
+21C     gethex.lo
+21D     mmcsd_read_byte.ec
+21D     gethex.hi
+21D     mmcsd_write_byte.@SCRATCH1
+21E-221 mmcsd_move_buffer.new_addr
+21E     gethex1.digit
+21E     mmcsd_read_byte.@SCRATCH1
+21E     mmcsd_write_byte.@SCRATCH2
+21E     gethex.@SCRATCH1
+21F     mmcsd_read_byte.@SCRATCH2
+21F     mmcsd_write_byte.@SCRATCH3
+21F     gethex1.@SCRATCH1
+220     mmcsd_read_byte.@SCRATCH3
+220     mmcsd_write_byte.@SCRATCH4
+220     gethex1.@SCRATCH2
+221     mmcsd_read_byte.@SCRATCH4
+221     mmcsd_write_byte.@SCRATCH5
+222     mmcsd_move_buffer.ec
+222     mmcsd_read_byte.@SCRATCH5
+222     mmcsd_write_byte.@SCRATCH6
+223-226 mmcsd_move_buffer.new_block
+223     mmcsd_read_byte.@SCRATCH6
+224     mmcsd_read_byte.@SCRATCH7
+227-22A mmcsd_read_block.address
+227-22A mmcsd_write_block.address
+22B-22C mmcsd_write_block.size
+22B-22C mmcsd_read_block.size
+22D-22E mmcsd_write_block.ptr
+22D-22E mmcsd_read_block.ptr
+22F     mmcsd_write_block.ec
+22F     mmcsd_read_block.ec
+230-231 mmcsd_read_block.i
+230-231 mmcsd_write_block.i
+232-235 mmcsd_write_single_block.address
+232     mmcsd_wait_for_token.token
+232-235 mmcsd_read_single_block.address
+232     mmcsd_read_block.@SCRATCH1
+232     mmcsd_write_block.@SCRATCH1
+233     mmcsd_wait_for_token.r1
+233     mmcsd_read_block.@SCRATCH2
+233     mmcsd_write_block.@SCRATCH2
+234     mmcsd_read_block.@SCRATCH3
+235     mmcsd_read_block.@SCRATCH4
+236-237 mmcsd_crc16.data
+236     mmcsd_get_r1.response
+236     mmcsd_send_cmd.cmd
+237-23A mmcsd_send_cmd.arg
+237     mmcsd_get_r1.timeout
+238     mmcsd_crc16.length
+239     mmcsd_crc16.i
+23A     mmcsd_crc16.ibit
+23B-240 mmcsd_send_cmd.packet
+23B     mmcsd_crc16.c
+23C-23D mmcsd_crc16.crc
+23E     mmcsd_crc16.@SCRATCH1
+23F     mmcsd_crc16.@SCRATCH2
+241     @SPI_XFER_5.P1
+241-242 mmcsd_crc7.data
+242     @SPI_XFER_5.P1
+243     mmcsd_crc7.length
+243     @SPI_XFER_5.@SCRATCH1
+244     mmcsd_crc7.i
+244     @SPI_XFER_5.@SCRATCH2
+245     mmcsd_crc7.ibit
+246     mmcsd_crc7.c
+247     mmcsd_crc7.crc
+248     mmcsd_crc7.@SCRATCH1
+F83     PSP_DATA
+FBB     CCP_2
+FBB     CCP_2_LOW
+FBB     CCP_2_HIGH
+FBE     CCP_1
+FBE     CCP_1_LOW
+FBE     CCP_1_HIGH
+FE9-FEA @READ_PROGRAM_MEMORY.P1
+FE9-FEA @WRITE_PROGRAM_MEMORY.P2
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P1
+FF6-FF8 @READ_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+0120  @delay_ms1
+00D0  @PUTCHARI_BIU_1
+0600  @GETCH_BIU_1
+00D8  @SPI_XFER_5
+0500  mmcsd_init
+03CA  mmcsd_read_block
+06A4  mmcsd_write_block
+026A  mmcsd_go_idle_state
+0282  mmcsd_send_op_cond
+089E  @PRINTF_X_9600_31766_31767
+02D0  mmcsd_set_blocklen
+0318  mmcsd_read_single_block
+0682  mmcsd_write_single_block
+02B6  mmcsd_sd_send_op_cond
+029C  mmcsd_app_cmd
+02F2  mmcsd_crc_on_off
+01A0  mmcsd_send_cmd
+0232  mmcsd_get_r1
+033A  mmcsd_wait_for_token
+014C  mmcsd_crc7
+0358  mmcsd_crc16
+0148  mmcsd_select
+010E  mmcsd_deselect
+04D8  mmcsd_load_buffer
+079C  mmcsd_flush_buffer
+07D2  mmcsd_move_buffer
+084C  mmcsd_read_byte
+08E6  mmcsd_write_byte
+0616  gethex1
+0656  gethex
+092E  MAIN
+0004  @const516
+0026  @const517
+0054  @const518
+0076  @const519
+0094  @const520
+00B2  @const521
+092E  @cinit
+0136  StrtoulGO
+0136  StrtolGO
+
+
+User Memory space: 
+
+Project Directory:
+    G:\CDS Kits ACEPIC\CD ACEPIC SD\Exemplos\PIC18F452\SD_CARD_2\
+
+Project Files:
+    SD_CARD.c
+    C:\Arquivos de programas\PICC\devices\18F452.h
+    C:\Arquivos de programas\PICC\drivers\stdlib.h
+    C:\Arquivos de programas\PICC\drivers\stddef.h
+    C:\Arquivos de programas\PICC\drivers\string.h
+    C:\Arquivos de programas\PICC\drivers\ctype.h
+    C:\Arquivos de programas\PICC\drivers\mmcsd.c
+    C:\Arquivos de programas\PICC\drivers\input.c
+
+Units:
+    G:\CDS Kits ACEPIC\CD ACEPIC SD\Exemplos\PIC18F452\SD_CARD_2\SD_CARD.c (main)
+
+Compiler Settings:
+    Processor:      PIC18F452
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    Errors:      SD_CARD.err
+    Ext Symbols: SD_CARD.esym
+    INHX32:      SD_CARD.hex
+    Symbols:     SD_CARD.sym
+    List:        SD_CARD.lst
+    Debug/COFF:  SD_CARD.cof
+    Project:     SD_CARD.PJT
+    Call Tree:   SD_CARD.tre
+    Statistics:  SD_CARD.sta

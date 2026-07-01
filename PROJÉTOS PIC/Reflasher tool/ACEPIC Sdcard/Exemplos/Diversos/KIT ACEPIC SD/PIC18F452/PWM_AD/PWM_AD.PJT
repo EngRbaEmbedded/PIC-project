@@ -1,0 +1,39 @@
+[PROJECT]
+Target=PWM_AD.HEX
+Development_Mode=2
+Processor=0x452F
+Processor_Text=PIC18F452
+ToolSuite=CCS
+
+[Directories]
+Include=
+Library=
+LinkerScript=
+
+[Target Data]
+FileList=G:\CDS Kits ACEPIC\CD ACEPIC SD\Exemplos\PIC18F452\PWM_AD\PWM_AD.c
+BuildTool=C-COMPILER
+OptionString=+FH
+AdditionalOptionString=
+BuildRequired=1
+
+[PWM_AD.c]
+Type=4
+Path=
+FileList=
+BuildTool=
+OptionString=
+AdditionalOptionString=
+
+[mru-list]
+1=PWM_AD.c
+
+[Windows]
+0=0000 PWM_AD.c 0 0 796 451 3 0
+
+[Opened Files]
+1=PWM_AD.c
+2=
+[Units]
+Count=1
+1=PWM_AD.c (main)

@@ -1,0 +1,142 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004     ajuste
+005-01D msg
+01E     MAIN.sec
+01F     MAIN.min
+020     MAIN.hrs
+021     MAIN.day
+022     MAIN.month
+023     MAIN.yr
+024     MAIN.dow
+025     lcd_ini.conta
+025     ds1307_init.seconds
+025     ds1307_set_date_time.day
+025     ds1307_get_date.@SCRATCH1
+025     ds1307_get_time.@SCRATCH1
+025     MAIN.@SCRATCH1
+026     ds1307_set_date_time.mth
+026     ds1307_init.@SCRATCH1
+026     MAIN.@SCRATCH2
+027     ds1307_set_date_time.year
+027     @PRINTF_D_105.P1
+027     @PSTRINGCN_105.P2
+027     @PSTRINGR_105.@SCRATCH1
+028     @PRINTF_D_105.P1
+028     ds1307_set_date_time.dow
+028     @PSTRINGCN_105.@SCRATCH1
+028     @PSTRINGR_105.@SCRATCH2
+029     @I2C_READ_1.P1
+029     ds1307_set_date_time.hr
+029     @PRINTF_D_105.@SCRATCH1
+029     @PSTRINGCN_105.@SCRATCH2
+02A     bcd2bin.bcd_value
+02A     ds1307_set_date_time.min
+02A     @I2C_READ_1.@SCRATCH1
+02A     @PRINTF_D_105.@SCRATCH2
+02B     bcd2bin.temp
+02B     ds1307_set_date_time.sec
+02B     @I2C_READ_1.@SCRATCH2
+02B     @PRINTF_D_105.@SCRATCH3
+02C     bin2bcd.binary_value
+02C     ds1307_set_date_time.@SCRATCH1
+02C     bcd2bin.@SCRATCH1
+02C     @PRINTF_D_105.@SCRATCH4
+02D     @I2C_WRITE_1.P1
+02D     @DIV88.P2
+02D     lcd_escreve.c
+02D     bin2bcd.temp
+02E     @delay_ms1.P1
+02E     lcd_pos_xy.x
+02E     bin2bcd.retval
+02E     @DIV88.P1
+02F     lcd_pos_xy.y
+02F     @DIV88.@SCRATCH1
+030     lcd_pos_xy.endereco
+031     lcd_envia_byte.nivel
+032     lcd_envia_byte.dado
+033     lcd_cmd.cmd
+F83     PSP_DATA
+FB4.6   C1OUT
+FB4.7   C2OUT
+FBB     CCP_2
+FBB     CCP_2_LOW
+FBC     CCP_2_HIGH
+FBE     CCP_1
+FBE     CCP_1_LOW
+FBF     CCP_1_HIGH
+FE1-FE2 @READ_PACKED_MEMORY.P1
+FE1-FE2 @WRITE_PACKED_MEMORY.P2
+FE9-FEA @WRITE_PACKED_MEMORY.P1
+FE9-FEA @WRITE_PROGRAM_MEMORY.P2
+FE9-FEA @READ_PROGRAM_MEMORY.P3
+FE9-FEA @READ_PACKED_MEMORY.P4
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P1
+FF6-FF8 @READ_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+01F6  @delay_ms1
+0082  @I2C_READ_1
+0032  @I2C_WRITE_1
+011A  ds1307_init
+043C  ds1307_set_date_time
+055E  ds1307_get_date
+0600  ds1307_get_time
+00F6  bin2bcd
+00D0  bcd2bin
+021C  lcd_cmd
+027A  lcd_envia_byte
+02A0  lcd_pos_xy
+02C0  lcd_escreve
+022C  lcd_ini
+04F0  MAIN
+0004  @const122
+0308  @DIV88
+0330  @PRINTF_D_105
+03F8  @PSTRINGCN_105
+0416  @PSTRINGR_105
+001A  @const132
+04F0  @cinit
+
+
+User Memory space: 
+
+User Memory space: 
+
+Project Directory:
+    E:\ACEPIC\CDS Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4520\Compilador CCS\RTC\
+
+Project Files:
+    RTC_DS1307.c
+    C:\Program Files\PICC\devices\18F4520.h
+    ds1307.c
+    LCD8B.c
+
+Units:
+    E:\ACEPIC\CDS Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4520\Compilador CCS\RTC\RTC_DS1307 (main)
+
+Compiler Settings:
+    Processor:      PIC18F4520
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+    ICD Provisions: Yes
+    Predefined symbols:
+       #define __DEBUG 1
+       #define __18F4520 TRUE
+
+Output Files:
+    Errors:      RTC_DS1307.err
+    Ext Symbols: RTC_DS1307.esym
+    INHX32:      RTC_DS1307.hex
+    Symbols:     RTC_DS1307.sym
+    List:        RTC_DS1307.lst
+    Debug/COFF:  RTC_DS1307.cof
+    Project:     RTC_DS1307.PJT
+    Call Tree:   RTC_DS1307.tre
+    Statistics:  RTC_DS1307.sta

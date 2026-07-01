@@ -1,0 +1,228 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004     @SCRATCH
+005     @INTERRUPT_AREA
+006     @INTERRUPT_AREA
+007     @INTERRUPT_AREA
+008     @INTERRUPT_AREA
+009     @INTERRUPT_AREA
+00A     @INTERRUPT_AREA
+00B     @INTERRUPT_AREA
+00C     @INTERRUPT_AREA
+00D     @INTERRUPT_AREA
+00E     @INTERRUPT_AREA
+00F     @INTERRUPT_AREA
+010     @INTERRUPT_AREA
+011     @INTERRUPT_AREA
+012     @INTERRUPT_AREA
+013     @INTERRUPT_AREA
+014     @INTERRUPT_AREA
+015     @INTERRUPT_AREA
+016     @INTERRUPT_AREA
+017     @INTERRUPT_AREA
+018.0   theeth
+018.1   start
+018.2   start2
+018.3   phase
+018.4   flag1
+018.5   flag2
+018.6   flag3
+018.7   flag4
+019.0   flag5
+019.1   flag6
+019.2   flag7
+019.3   flag8
+019.4   flag9
+019.5   flag10
+019.6   flag11
+019.7   flag12
+01A-01B RPM
+01C-01D countN
+01E     theethUP
+01F     vale_calibrated
+020     rot_calibrated
+021     counter
+022     Nturns
+023-024 counter2
+025-026 set_counter2
+027-028 set1
+029-02A set2
+02B-02C set3
+02D-02E set4
+02F-030 set5
+031-032 set6
+033-034 set7
+035-036 set8
+037-038 set9
+039-03A set10
+03B-03C set11
+03D-03E set12
+03F-040 set13
+041-042 set14
+043-044 set15
+045-046 set16
+047-048 set17
+049-04A set18
+04B-04C timer1
+04D-04E timer2
+04F-050 timer3
+051-052 set19
+053-054 set20
+055     countingB
+056     select_B0
+057     select_B2
+058     debounce
+059     debounce_B
+05A-05B counting
+05C-05F @DIV3232.P1
+05C     lcd_ini.conta
+05C     MAIN.@SCRATCH1
+05C     PRE_SELECTIONED.@SCRATCH1
+05C     VOLKSWAGEN.@SCRATCH1
+05C     FORD_DURATEC.@SCRATCH1
+05C     NISSAN.@SCRATCH1
+05C     FORD_SIGMA.@SCRATCH1
+05C     HYUNDAI.@SCRATCH1
+05C     GM.@SCRATCH1
+05C     FIAT.@SCRATCH1
+05C     MAN_SELECTIONED.@SCRATCH1
+05D     @PRINTF_U_57.P1
+05D-05E @PRINTF_LU_57.P2
+05D     MAIN.@SCRATCH2
+05D     MAN_SELECTIONED.@SCRATCH2
+05E     @PRINTF_U_57.P1
+05F     @DIV88.P1
+05F     @PRINTF_LU_57.@SCRATCH1
+060     @DIV88.P1
+060-063 @DIV3232.P2
+060     @PRINTF_LU_57.@SCRATCH2
+061     @PRINTF_LU_57.@SCRATCH3
+061     @DIV88.@SCRATCH1
+062     @PRINTF_LU_57.@SCRATCH4
+063     @PRINTF_LU_57.@SCRATCH5
+064     @DIV3232.@SCRATCH1
+064     @PRINTF_LU_57.@SCRATCH6
+065     @DIV3232.@SCRATCH2
+065     @PRINTF_LU_57.@SCRATCH7
+066     lcd_escreve.c
+066     @DIV3232.@SCRATCH3
+067     @delay_ms1.P1
+067     lcd_pos_xy.x
+067     @DIV3232.@SCRATCH4
+068     lcd_pos_xy.y
+068     @DIV3232.@SCRATCH5
+069     lcd_pos_xy.endereco
+06A     lcd_envia_byte.nivel
+06B     lcd_envia_byte.dado
+06C     lcd_cmd.cmd
+06D     EXT1_isr.@SCRATCH1
+F83     PSP_DATA
+FB4.6   C1OUT
+FB4.7   C2OUT
+FBB     CCP_2_LOW
+FBB-FBC CCP_2
+FBC     CCP_2_HIGH
+FBE-FBF CCP_1
+FBE     CCP_1_LOW
+FBF     CCP_1_HIGH
+FE9-FEA @WRITE_PROGRAM_MEMORY.P1
+FE9-FEA @READ_PROGRAM_MEMORY.P2
+FF6-FF8 @READ_PROGRAM_MEMORY.P1
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+095A  @delay_ms1
+0982  lcd_cmd
+09E0  lcd_envia_byte
+0A04  lcd_pos_xy
+0A26  lcd_escreve
+0992  lcd_ini
+075C  EXT2_isr
+077A  EXT_isr
+0798  EXT1_isr
+1920  MAIN
+00B6  @const130
+00F6  @const131
+0A6C  @DIV3232
+0124  @const135
+0AE8  @PRINTF_LU_57
+0152  @const138
+1B5E  @goto10255
+0B9A  PRE_SELECTIONED
+0192  @const140
+0C28  VOLKSWAGEN
+01D2  @const141
+0CCE  FORD_DURATEC
+01FE  @const142
+0D80  NISSAN
+022A  @const143
+0E42  FORD_SIGMA
+0258  @const144
+0EE4  HYUNDAI
+0284  @const145
+0F7E  GM
+02B0  @const146
+1018  FIAT
+02DA  @const147
+1148  MAN_SELECTIONED
+0306  @const148
+0342  @const149
+10BA  @DIV88
+10E2  @PRINTF_U_57
+036E  @const156
+039A  @const157
+03C4  @const158
+03F2  @const159
+0420  @const160
+044E  @const161
+047C  @const162
+04AA  @const163
+04D8  @const164
+0506  @const165
+0534  @const166
+0562  @const167
+0590  @const168
+05BE  @const169
+05EC  @const170
+061A  @const171
+0648  @const172
+0676  @const173
+06A4  @const174
+06D2  @const175
+0700  @const176
+072E  @const177
+1920  @cinit
+
+Project Directory:
+    F:\PIC project\PROJÉTOS PIC\Projéto Simulador\SW\Simulator\
+
+Project Files:
+    main.c
+    main.h
+    C:\PROGRA~1\PICC\devices\18F458.h
+    C:\PROGRA~1\PICC\drivers\LCD8B.c
+
+Units:
+    main.c (main)
+
+Compiler Settings:
+    Processor:      PIC18F458
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    Errors:      main.err
+    Ext Symbols: main.esym
+    INHX32:      main.hex
+    Symbols:     main.sym
+    List:        main.lst
+    Debug/COFF:  main.cof
+    Project:     main.PJT
+    Call Tree:   main.tre
+    Statistics:  main.sta

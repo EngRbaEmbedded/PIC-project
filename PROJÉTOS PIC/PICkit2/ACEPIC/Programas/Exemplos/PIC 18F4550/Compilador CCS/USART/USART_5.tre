@@ -1,0 +1,7 @@
+青CD ACEPIC PRO V2
+   青MAIN  0/166  Ram=2
+      団??0??
+      青trata_serial  0/94  Ram=0
+         団@delay_ms1  0/40  Ram=1
+         団@PSTRINGCN_4800_31766_31767  0/34  Ram=3
+         青@PRINTF_LU_4800_31766_31767  0/166  Ram=9

@@ -1,0 +1,45 @@
+
+ROM used: 202 (1%)
+          202 (1%) including unused fragments
+
+          0 Average locations per line
+          29 Average locations per statement
+
+RAM used: 25 (2%) at main() level
+          25 (2%) worst case
+
+Stack used: 1 worst case (out of 31 total available)
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   34     7 100  Int_ext.c
+  436     0   0  C:\Arquivos de programas\PICC\devices\18F4520.h
+----- -----
+  470     7 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     14   3   0    37  2.0  trata_ext
+0     34   8   0    80  2.4  MAIN
+
+Program metrics:
+    Functions               2
+    Statements              7
+    Comments                117
+    Volume (V)              146
+    Difficilty (D)          4.4
+    Effort to implement (E) 641
+    Time to implement (T)   1 minutes
+    Est Delivered Bugs (B)  0
+    Cyclomatic Complexity   1
+    Maintainability (MI)    95
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-00006     0  4  
+00008-0009C   150  0  
+0009E-07FFE    48  32562  
+
+
+

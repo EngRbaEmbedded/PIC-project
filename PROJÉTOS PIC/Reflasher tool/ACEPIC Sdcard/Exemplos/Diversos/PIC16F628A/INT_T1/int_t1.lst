@@ -1,0 +1,109 @@
+CCS PCM C Compiler, Version 4.084, 41302               16-nov-09 19:10
+
+               Filename: H:\ACEPIC\CDS Kits ACEPIC\CD ACEPIC 18_28\ACEPIC 18_28\Exemplos\Linguagem C\PIC16F628A\INT_T1\int_t1.lst
+
+               ROM used: 44 words (2%)
+                         Largest free fragment is 2004
+               RAM used: 7 (3%) at main() level
+                         7 (3%) worst case
+               Stack:    0 locations
+
+*
+0000:  MOVLW  00
+0001:  MOVWF  0A
+0002:  GOTO   004
+0003:  NOP
+.................... //****************************************************************************** 
+.................... //Kit de desenvolvimento ACEPIC 18_28 
+.................... //Projeto: int_t0.c 
+.................... //Descrição: Ao pressionar o botão TMR0 por 12 vezes, será gerada a interrupção 
+.................... //           pelo sinal externo no TIMER0 fazendo com que o LED se 
+.................... //           alternem entre aceso e apagado dependendo    
+.................... //Desenvolvimento: Eng.: Carlos Eduardo Sandrini Luz 
+.................... //                 ACEPIC Tecnologia e Treinamento LTDA 
+.................... // 
+.................... //Obs.: Colocar em ON as chaves 5 (RA5-MCLR), 3 (RB6-TMR1) e 8 (LED) do DIP SW1 
+.................... //****************************************************************************** 
+....................  
+.................... #include <16F628A.h> 
+.................... //////// Standard Header file for the PIC16F628A device //////////////// 
+.................... #device PIC16F628A 
+.................... #list 
+....................  
+.................... #use delay(clock=4000000) 
+.................... #fuses INTRC_IO,NOWDT,PUT,NOBROWNOUT,NOLVP 
+....................  
+.................... #bit TIMER1IF = 0x0c.0         //Define o bit 0 do resgistrador PIR1 como TIMER1IF 
+....................  
+.................... boolean led=0;         //Declara e inicia variável leds 
+*
+000A:  BCF    20.0
+....................  
+....................  
+.................... void main () 
+.................... { 
+*
+0004:  CLRF   04
+0005:  BCF    03.7
+0006:  MOVLW  1F
+0007:  ANDWF  03,F
+0008:  MOVLW  07
+0009:  MOVWF  1F
+.................... OUTPUT_BIT(PIN_B1, led);       // Apaga todos os leds da porta D  
+*
+000B:  BTFSC  20.0
+000C:  GOTO   00F
+000D:  BCF    06.1
+000E:  GOTO   010
+000F:  BSF    06.1
+0010:  BSF    03.5
+0011:  BCF    06.1
+....................  
+.................... /* Configura o Timer 1 para contagem interna e prescaler de 1:8 */ 
+.................... SETUP_TIMER_1(T1_EXTERNAL|T1_DIV_BY_1); 
+0012:  MOVLW  87
+0013:  BCF    03.5
+0014:  MOVWF  10
+....................  
+.................... /* Inicializa Timer 1 com o valor 3036 */    
+.................... SET_TIMER1(65530); 
+0015:  MOVLW  FF
+0016:  MOVWF  0F
+0017:  MOVLW  FA
+0018:  MOVWF  0E
+....................  
+....................  
+....................  
+.................... while(true)                  //Loop principal 
+....................         { 
+....................         if (TIMER1IF)             //Se o bit T0IF for igual a 1 
+0019:  BTFSS  0C.0
+001A:  GOTO   02A
+....................            { 
+....................            TIMER1IF = 0;      //Faz o bit igual a 0 
+001B:  BCF    0C.0
+....................            SET_TIMER1(65530);   //Retoma o valor inicial do Timer 0 
+001C:  MOVLW  FF
+001D:  MOVWF  0F
+001E:  MOVLW  FA
+001F:  MOVWF  0E
+....................            led = ~led; 
+0020:  MOVLW  01
+0021:  XORWF  20,F
+....................            OUTPUT_BIT(PIN_B1,led);      //Inverte a situação dos Leds 
+0022:  BTFSC  20.0
+0023:  GOTO   026
+0024:  BCF    06.1
+0025:  GOTO   027
+0026:  BSF    06.1
+0027:  BSF    03.5
+0028:  BCF    06.1
+0029:  BCF    03.5
+....................            } 
+....................        } 
+002A:  GOTO   019
+.................... } 
+002B:  SLEEP
+
+Configuration Fuses:
+   Word  1: 3F30   NOWDT PUT NOPROTECT NOBROWNOUT MCLR NOLVP INTRC_IO NOCPD

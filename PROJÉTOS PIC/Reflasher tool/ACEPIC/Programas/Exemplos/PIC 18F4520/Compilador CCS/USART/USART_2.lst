@@ -1,0 +1,92 @@
+CCS PCH C Compiler, Version 4.084, 41302               26-dez-09 11:57
+
+               Filename: D:\CDs Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4520\USART\USART_2.lst
+
+               ROM used: 90 bytes (0%)
+                         Largest free fragment is 32678
+               RAM used: 6 (0%) at main() level
+                         6 (0%) worst case
+               Stack:    1 locations
+
+*
+0000:  GOTO   000E
+.................... /******************************************************************************* 
+.................... *                     Kit de desenvolvimento ACEPIC PRO V2.0                   * 
+.................... *                      ACEPIC Tecnologia e Treinamento LTDA                    * 
+.................... *                               www.acepic.com.br                              *  
+.................... *                                                                              * 
+.................... *Objetivo: Teste Serial                                                        * 
+.................... *Obs.:     Ligar chave 2 do DIP DP2                                            * 
+.................... ********************************************************************************/ 
+.................... #include<18F4520.h>  
+.................... //////// Standard Header file for the PIC18F4520 device //////////////// 
+.................... #device PIC18F4520 
+.................... #list 
+....................  
+.................... #use delay (clock=8000000)         
+.................... #fuses HS, NOWDT, PUT, BROWNOUT, NOLVP  
+.................... #use RS232 (Baud=4800, xmit = PIN_C6, rcv = PIN_C7) 
+0004:  BTFSS  F9E.4
+0006:  BRA    0004
+0008:  MOVWF  FAD
+000A:  GOTO   0040 (RETURN)
+....................  
+.................... char x; 
+....................  
+.................... void main() 
+.................... { 
+000E:  CLRF   FF8
+0010:  BCF    FD0.7
+0012:  CLRF   FEA
+0014:  CLRF   FE9
+0016:  BSF    FB8.3
+0018:  MOVLW  A0
+001A:  MOVWF  FAF
+001C:  MOVLW  01
+001E:  MOVWF  FB0
+0020:  MOVLW  A6
+0022:  MOVWF  FAC
+0024:  MOVLW  90
+0026:  MOVWF  FAB
+0028:  MOVF   FC1,W
+002A:  ANDLW  C0
+002C:  IORLW  0F
+002E:  MOVWF  FC1
+0030:  MOVLW  07
+0032:  MOVWF  FB4
+.................... while(true) 
+....................         { 
+....................          x = getc(); 
+0034:  BTFSS  F9E.5
+0036:  BRA    0034
+0038:  MOVFF  FAE,05
+....................          printf("%c",x); 
+003C:  MOVF   05,W
+003E:  BRA    0004
+....................          if (x=='a') OUTPUT_D(0xFF); 
+0040:  MOVF   05,W
+0042:  SUBLW  61
+0044:  BNZ   004C
+0046:  CLRF   F95
+0048:  MOVLW  FF
+004A:  MOVWF  F8C
+....................          if (x=='b') OUTPUT_D(0x00); 
+004C:  MOVF   05,W
+004E:  SUBLW  62
+0050:  BNZ   0056
+0052:  CLRF   F95
+0054:  CLRF   F8C
+....................           
+....................         }  
+0056:  BRA    0034
+.................... } 
+0058:  SLEEP 
+
+Configuration Fuses:
+   Word  1: 0200   HS NOIESO NOFCMEN RESERVED
+   Word  2: 1E1E   BROWNOUT NOWDT BORV20 PUT WDT32768
+   Word  3: 8300   PBADEN CCP2C1 NOLPT1OSC MCLR RESERVED
+   Word  4: 0081   STVREN NODEBUG NOLVP NOXINST RESERVED
+   Word  5: C00F   NOPROTECT NOCPD NOCPB
+   Word  6: E00F   NOWRT NOWRTD NOWRTC NOWRTB
+   Word  7: 400F   NOEBTR NOEBTRB

@@ -1,0 +1,111 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004     @SCRATCH
+006     MAIN.rd
+007     @PRINTF_X_58.P1
+007-008 write_ext_eeprom.address
+007-008 read_ext_eeprom.address
+007     lcd_ini.conta
+007     MAIN.@SCRATCH1
+008     @PRINTF_X_58.P1
+008     @PRINTF_X_9600_31766_31767.P2
+009     write_ext_eeprom.output_d
+009     read_ext_eeprom.output_d
+009     @PRINTF_X_9600_31766_31767.P1
+009     lcd_escreve.c
+00A     @I2C_READ_1.P1
+00A.0   ext_eeprom_ready.ack
+00A     @delay_ms1.P1
+00A     lcd_pos_xy.x
+00A     write_ext_eeprom.@SCRATCH1
+00A     read_ext_eeprom.@SCRATCH1
+00B     lcd_pos_xy.y
+00B     @I2C_READ_1.@SCRATCH1
+00B     write_ext_eeprom.@SCRATCH2
+00B     read_ext_eeprom.@SCRATCH2
+00C     lcd_pos_xy.endereco
+00C     @I2C_WRITE_1.P1
+00C     @I2C_READ_1.@SCRATCH2
+00D     lcd_envia_byte.endereco
+00E     lcd_envia_byte.dado
+00F     lcd_cmd.cmd
+F83     PSP_DATA
+FBB     CCP_2_LOW
+FBB-FBC CCP_2
+FBC     CCP_2_HIGH
+FBE     CCP_1_LOW
+FBE-FBF CCP_1
+FBF     CCP_1_HIGH
+FE9-FEA @READ_PROGRAM_MEMORY.P1
+FE9-FEA @WRITE_PROGRAM_MEMORY.P2
+FF6-FF8 @READ_PROGRAM_MEMORY.P1
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+0302  @delay_ms1
+0328  lcd_cmd
+038E  lcd_envia_byte
+03B4  lcd_pos_xy
+03D6  lcd_escreve
+0338  lcd_ini
+051A  @I2C_READ_1
+041C  @I2C_WRITE_1
+0386  init_ext_eeprom
+046C  ext_eeprom_ready
+04AC  write_ext_eeprom
+056A  read_ext_eeprom
+06AA  MAIN
+0004  @const78
+0034  @const79
+0064  @const80
+009C  @const81
+00CE  @const82
+00F6  @const83
+0116  @const85
+015E  @const86
+01AA  @const87
+01C8  @const88
+01E8  @const89
+0206  @const90
+0228  @const91
+0244  @const92
+0286  @const93
+02A4  @const94
+0626  @PRINTF_X_58
+02C6  @const99
+0666  @PRINTF_X_9600_31766_31767
+06AA  @cinit
+
+Project Directory:
+    F:\ACE PIC 40\CD KIT\Exemplos\18F452\I2C\
+
+Project Files:
+    i2c.c
+    C:\Arquivos de programas\PICC\devices\18F452.h
+    LCD_8B.c
+    2404.c
+
+Units:
+    F:\ACE PIC 40\CD KIT\Exemplos\18F452\I2C\i2c.c (main)
+
+Compiler Settings:
+    Processor:      PIC18F452
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    Errors:      i2c.err
+    Ext Symbols: i2c.esym
+    INHX32:      i2c.hex
+    Symbols:     i2c.sym
+    List:        i2c.lst
+    Debug/COFF:  i2c.cof
+    Project:     i2c.PJT
+    Call Tree:   i2c.tre
+    Statistics:  i2c.sta

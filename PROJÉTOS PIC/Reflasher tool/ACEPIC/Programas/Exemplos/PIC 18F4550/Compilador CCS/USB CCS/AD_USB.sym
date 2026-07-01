@@ -1,0 +1,366 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004     @SCRATCH
+005     @INTERRUPT_AREA
+006     @INTERRUPT_AREA
+007     @INTERRUPT_AREA
+008     @INTERRUPT_AREA
+009     @INTERRUPT_AREA
+00A     @INTERRUPT_AREA
+00B     @INTERRUPT_AREA
+00C     @INTERRUPT_AREA
+00D     @INTERRUPT_AREA
+00E     @INTERRUPT_AREA
+00F     @INTERRUPT_AREA
+010     @INTERRUPT_AREA
+011     @INTERRUPT_AREA
+012     @INTERRUPT_AREA
+013     @INTERRUPT_AREA
+014     @INTERRUPT_AREA
+015     @INTERRUPT_AREA
+016     @INTERRUPT_AREA
+017     @INTERRUPT_AREA
+018     @INTERRUPT_AREA
+019-01A strtok.save
+01B-01E _Randseed
+01F-022 USB_stack_status
+023-024 __usb_kbhit_status
+025     usb_state
+026     __setup_0_tx_size
+027-029 USB_STRING_DESC_OFFSET
+02A     USB_address_pending
+02B     usb_getdesc_ptr
+02C     usb_getdesc_len
+02D-02E USB_Interface
+02F-035 usb_cdc_line_coding
+036-037 usb_cdc_break
+038-03F usb_cdc_encapsulated_cmd
+040-07F usb_cdc_put_buffer
+080.0   usb_cdc_put_buffer_free
+080.1   usb_cdc_got_set_line_coding
+080.2   usb_1
+080.3   VL
+080.4   al
+081     usb_cdc_put_buffer_nextin
+082-084 usb_cdc_get_buffer_status
+085     usb_cdc_carrier
+086     __usb_cdc_state
+087     ContaBytes
+088-08B valor
+08C-08F volt
+090-093 vlt
+094     conta_rec
+095-0A8 in_data
+0A9-0BC out_data
+0BD     usb_debug_task.last_connected
+0BE     usb_debug_task.last_enumerated
+0BF     usb_debug_task.last_cdc
+0C0-0C1 @sprintf_string
+0C2     MAIN.c
+0C3     MAIN.i
+0C4     le_volt.ad
+0C4     lcd_ini.conta
+0C4     usb_debug_task.new_connected
+0C4     usb_cdc_getc.c
+0C4-0C7 @PRINTF_L32D_669.P1
+0C4     usb_task.@SCRATCH1
+0C4     trata_usb.@SCRATCH1
+0C4     MAIN.@SCRATCH1
+0C5     usb_debug_task.new_enumerated
+0C5-0C8 @PRINTF_L32D_639.P1
+0C5-0C8 @MUL3232.P2
+0C5     usb_cdc_getc.@SCRATCH1
+0C5     le_volt.@SCRATCH1
+0C5     MAIN.@SCRATCH2
+0C6     usb_cdc_putc.c
+0C6     usb_debug_task.new_cdc
+0C6     le_volt.@SCRATCH2
+0C7     usb_cdc_putc_fast.c
+0C7     le_volt.@SCRATCH3
+0C8.0   usb_cdc_putc_fast.old_gie
+0C8     le_volt.@SCRATCH4
+0C8     @PRINTF_L32D_669.@SCRATCH1
+0C9-0CC @MUL3232.P1
+0C9     usb_cdc_putc_fast.@SCRATCH1
+0C9     @PRINTF_L32D_669.@SCRATCH2
+0C9     @PRINTF_L32D_639.@SCRATCH1
+0CA     usb_cdc_putc_fast.@SCRATCH2
+0CA     @PRINTF_L32D_669.@SCRATCH3
+0CA     @PRINTF_L32D_639.@SCRATCH2
+0CB     usb_cdc_putc_fast.@SCRATCH3
+0CB     @PRINTF_L32D_669.@SCRATCH4
+0CB     @PRINTF_L32D_639.@SCRATCH3
+0CC     @PRINTF_L32D_669.@SCRATCH5
+0CC     @PRINTF_L32D_639.@SCRATCH4
+0CD     @MUL3232.@SCRATCH1
+0CD     @PRINTF_L32D_669.@SCRATCH6
+0CD     @PRINTF_L32D_639.@SCRATCH5
+0CE     @MUL3232.@SCRATCH2
+0CE     @PRINTF_L32D_669.@SCRATCH7
+0CE     @PRINTF_L32D_639.@SCRATCH6
+0CF     @MUL3232.@SCRATCH3
+0CF     @PRINTF_L32D_669.@SCRATCH8
+0CF     @PRINTF_L32D_639.@SCRATCH7
+0D0     @SPRINTF.P1
+0D0     @MUL3232.@SCRATCH4
+0D0     @PRINTF_L32D_639.@SCRATCH8
+0D1     lcd_escreve.c
+0D1-0D4 @DIV3232.P1
+0D1     @MUL3232.@SCRATCH5
+0D2     lcd_pos_xy.x
+0D2     @delay_ms1.P1
+0D2     @MUL3232.@SCRATCH6
+0D3     lcd_pos_xy.y
+0D4     lcd_pos_xy.endereco
+0D5     lcd_envia_byte.nivel
+0D5-0D8 @DIV3232.P1
+0D6     lcd_envia_byte.dado
+0D7     @delay_us1.P1
+0D7     lcd_cmd.cmd
+0D9     @DIV3232.@SCRATCH1
+0DA     @DIV3232.@SCRATCH2
+0DB     @DIV3232.@SCRATCH3
+0DC     @DIV3232.@SCRATCH4
+0DD     @DIV3232.@SCRATCH5
+0DE     usb_isr_tok_dne.en
+0DE     usb_token_reset.i
+0DF     usb_stall_ep.endpoint
+0DF     usb_endpoint_is_valid.endpoint
+0DF     usb_endpoint_stalled.endpoint
+0DF     usb_isr_tok_in_dne.endpoint
+0DF     usb_isr_tok_out_dne.endpoint
+0DF     usb_isr_tkn_setup_StandardInterface.curr_config
+0DF     usb_set_configured.config
+0DF     usb_flush_out.endpoint
+0DF     usb_unstall_ep.endpoint
+0DF     usb_isr_tok_dne.@SCRATCH1
+0DF     usb_token_reset.@SCRATCH1
+0DF     usb_Get_Descriptor.@SCRATCH1
+0E0.0   usb_unstall_ep.direction
+0E0     usb_put_packet.endpoint
+0E0     usb_copy_desc_seg_to_ep.i
+0E0     usb_set_configured.en
+0E0.0   usb_endpoint_stalled.direction
+0E0     usb_flush_out.tgl
+0E0     usb_rx_packet_size.endpoint
+0E0.0   usb_endpoint_is_valid.direction
+0E0.0   usb_stall_ep.direction
+0E0     usb_set_address.address
+0E0     usb_token_reset.@SCRATCH2
+0E0     usb_isr_tkn_setup_StandardInterface.@SCRATCH1
+0E1     usb_flush_out.i
+0E1     usb_copy_desc_seg_to_ep.c
+0E1-0E2 usb_put_packet.ptr
+0E1     usb_endpoint_stalled.st
+0E1-0E2 usb_set_configured.addy
+0E1     usb_stall_ep.@SCRATCH1
+0E1     usb_unstall_ep.@SCRATCH1
+0E1     usb_endpoint_is_valid.@SCRATCH1
+0E1     usb_isr_tkn_setup_StandardInterface.@SCRATCH2
+0E2     usb_request_send_response.len
+0E2-0E3 usb_flush_out.len
+0E2     usb_stall_ep.@SCRATCH2
+0E2     usb_unstall_ep.@SCRATCH2
+0E2     usb_endpoint_is_valid.@SCRATCH2
+0E2     usb_copy_desc_seg_to_ep.@SCRATCH1
+0E3-0E4 usb_put_packet.len
+0E3     usb_set_configured.new_uep
+0E3     usb_copy_desc_seg_to_ep.@SCRATCH2
+0E4-0E5 usb_set_configured.len
+0E4     usb_flush_out.@SCRATCH1
+0E4     usb_copy_desc_seg_to_ep.@SCRATCH3
+0E5     usb_put_packet.tgl
+0E5     usb_flush_out.@SCRATCH2
+0E6-0E7 usb_put_packet.j
+0E6     usb_set_configured.i
+0E7     usb_disable_endpoints.i
+0E7     usb_set_configured.@SCRATCH1
+0E8     usb_put_packet.i
+0E8     usb_set_configured.@SCRATCH2
+0E8     usb_disable_endpoints.@SCRATCH1
+0E9-0EA usb_put_packet.buff_add
+0E9     usb_disable_endpoints.@SCRATCH2
+0EB     usb_flush_in.endpoint
+0EB     usb_put_packet.@SCRATCH1
+0EC-0ED usb_flush_in.len
+0EC     usb_put_packet.@SCRATCH2
+0ED     usb_put_packet.@SCRATCH3
+0EE     usb_flush_in.tgl
+0EF     usb_flush_in.i
+0F0     usb_flush_in.@SCRATCH1
+0F1     usb_flush_in.@SCRATCH2
+400     BD0STAT
+401     BD0CNT
+402     BD0ADRL
+403     BD0ADRJ
+500-53F usb_ep0_rx_buffer
+540-57F usb_ep0_tx_buffer
+580-7FF usb_data_buffer
+588-5C7 usb_cdc_get_buffer_status_buffer
+F66     UFRML
+F67     UFRMH
+F68     UIR
+F68.0   UIR_URST
+F68.1   UIR_UERR
+F68.2   UIR_ACTV
+F68.3   UIR_TRN
+F68.4   UIR_IDLE
+F68.5   UIR_STALL
+F68.6   UIR_SOF
+F69     UIE
+F69.0   UIE_URST
+F69.1   UIE_UERR
+F69.2   UIE_ACTV
+F69.3   UIE_TRN
+F69.4   UIE_IDLE
+F69.5   UIE_STALL
+F69.6   UIE_SOF
+F6A     UEIR
+F6B     UEIE
+F6C     USTAT
+F6D     UCON
+F6D.1   UCON_SUSPND
+F6D.2   UCON_RESUME
+F6D.3   UCON_USBEN
+F6D.4   UCON_PKTDIS
+F6D.5   UCON_SE0
+F6D.6   UCON_PBRST
+F6E     UADDR
+F6F     UCFG
+F70     UEP0
+F83     PSP_DATA
+FB4.6   C1OUT
+FB4.7   C2OUT
+FBB     CCP_2_HIGH
+FBB     CCP_2
+FBB     CCP_2_LOW
+FBE     CCP_1_HIGH
+FBE     CCP_1
+FBE     CCP_1_LOW
+FE9-FEA @WRITE_PROGRAM_MEMORY.P1
+FE9-FEA @READ_PROGRAM_MEMORY.P2
+FF2     INTCON
+FF2.7   INT_GIE
+FF6-FF8 @READ_PROGRAM_MEMORY.P1
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+0E88  @delay_ms1
+0F0E  @delay_us1
+1154  @MUL3232
+009E  usb_ep_tx_type
+00BE  usb_ep_rx_type
+00DE  usb_ep_tx_size
+010E  usb_ep_rx_size
+0FB8  usb_attach
+0FDA  usb_task
+0A94  usb_flush_in
+0C5E  usb_put_packet
+09AE  usb_flush_out
+0BCE  usb_rx_packet_size
+07E4  usb_stall_ep
+07A2  usb_unstall_ep
+0828  usb_endpoint_stalled
+0C3A  usb_set_address
+048A  usb_set_configured
+0E1E  usb_isr
+0370  usb_isr_sof
+02F2  usb_disable_endpoints
+033C  usb_isr_rst
+031E  usb_init_ep0_setup
+029E  usb_isr_uerr
+0366  usb_isr_uidle
+0294  usb_isr_activity
+0376  usb_isr_stall
+0D54  usb_isr_tok_dne
+0384  usb_request_send_response
+08DC  usb_request_get_data
+038A  usb_request_stall
+0150  USB_CONFIG_DESC
+01A4  USB_NUM_INTERFACES
+01B6  USB_DEVICE_DESC
+01D8  USB_STRING_DESC
+02CA  usb_token_reset
+0754  usb_endpoint_is_valid
+0D32  usb_isr_tok_in_dne
+0C08  usb_isr_tok_out_dne
+0984  usb_isr_tok_setup_dne
+061C  usb_isr_tkn_setup_StandardDevice
+06BE  usb_isr_tkn_setup_StandardInterface
+087C  usb_isr_tkn_setup_StandardEndpoint
+0414  usb_Get_Descriptor
+0C50  usb_finish_set_address
+0390  usb_copy_desc_seg_to_ep
+0B72  usb_isr_tok_out_cdc_control_dne
+08E2  usb_isr_tkn_cdc
+0BF6  usb_isr_tok_out_cdc_data_dne
+0D24  usb_isr_tok_in_cdc_data_dne
+0D04  usb_cdc_flush_out_buffer
+02A6  usb_cdc_init
+109C  usb_cdc_getc
+1036  usb_cdc_putc_fast
+1078  usb_cdc_putc
+0EB0  lcd_cmd
+0F2E  lcd_envia_byte
+0F50  lcd_pos_xy
+0F70  lcd_escreve
+0EC0  lcd_ini
+0FFE  usb_debug_task
+11AA  le_volt
+10DA  @DIV3232
+1468  trata_usb
+125C  @SPRINTF
+1278  @PRINTF_L32D_669
+0212  @const673
+1370  @PRINTF_L32D_639
+023A  @const678
+165E  MAIN
+0268  @const683
+165E  @cinit
+0136  StrtoulGO
+0136  StrtolGO
+
+
+User Memory space: 
+
+Project Directory:
+    E:\ACEPIC\CDS Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4550\USB CCS\
+
+Project Files:
+    AD_USB.c
+    C:\Program Files\PICC\devices\18F4550.h
+    C:\Program Files\PICC\drivers\stdlib.h
+    C:\Program Files\PICC\drivers\stddef.h
+    C:\Program Files\PICC\drivers\string.h
+    C:\Program Files\PICC\drivers\ctype.h
+    C:\Program Files\PICC\drivers\usb_cdc.h
+    C:\Program Files\PICC\drivers\pic18_usb.h
+    C:\Program Files\PICC\drivers\usb.h
+    C:\Program Files\PICC\drivers\usb_desc_cdc.h
+    C:\Program Files\PICC\drivers\usb.c
+    LCD8B.c
+
+Units:
+    AD_USB.c (main)
+
+Compiler Settings:
+    Processor:      PIC18F4550
+    Pointer Size:   16
+    ADC Range:      0-1023
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    Errors:      AD_USB.err
+    Ext Symbols: AD_USB.esym
+    INHX32:      AD_USB.hex
+    Symbols:     AD_USB.sym
+    List:        AD_USB.lst
+    Debug/COFF:  AD_USB.cof
+    Project:     AD_USB.PJT
+    Call Tree:   AD_USB.tre
+    Statistics:  AD_USB.sta

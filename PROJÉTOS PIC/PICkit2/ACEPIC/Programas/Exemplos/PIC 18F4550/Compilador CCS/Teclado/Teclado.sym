@@ -1,0 +1,105 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004     tecla
+005.0   tecla_pres
+006     conta
+007     trata_teclas.t
+007     lcd_ini.conta
+007     MAIN.@SCRATCH1
+007     @PSTRINGC_9600_31766_31767.@SCRATCH1
+007     @PSTRINGC_79.@SCRATCH1
+008     varre_teclas.key
+008     trata_teclas.@SCRATCH1
+008     @PSTRINGC_9600_31766_31767.@SCRATCH2
+008     @PSTRINGC_79.@SCRATCH2
+009     lcd_escreve.c
+00A     @delay_ms1.P1
+00A     lcd_pos_xy.x
+00B     lcd_pos_xy.y
+00C     lcd_pos_xy.endereco
+00D     lcd_envia_byte.endereco
+00E     lcd_envia_byte.dado
+00F     lcd_cmd.cmd
+F83     PSP_DATA
+FB4.6   C1OUT
+FB4.7   C2OUT
+FBB     CCP_2_LOW
+FBB     CCP_2
+FBC     CCP_2_HIGH
+FBE     CCP_1_LOW
+FBE     CCP_1
+FBF     CCP_1_HIGH
+FE1-FE2 @READ_PACKED_MEMORY.P1
+FE1-FE2 @WRITE_PACKED_MEMORY.P2
+FE9-FEA @READ_PACKED_MEMORY.P1
+FE9-FEA @WRITE_PACKED_MEMORY.P2
+FE9-FEA @READ_PROGRAM_MEMORY.P3
+FE9-FEA @WRITE_PROGRAM_MEMORY.P4
+FF6-FF8 @READ_PROGRAM_MEMORY.P1
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+014A  @delay_ms1
+0170  lcd_cmd
+01F0  lcd_envia_byte
+0216  lcd_pos_xy
+0236  lcd_escreve
+0180  lcd_ini
+029E  varre_teclas
+0374  trata_teclas
+03A6  MAIN
+0004  @const92
+01CE  @PSTRINGC_9600_31766_31767
+0028  @const94
+0048  @const95
+0070  @const96
+0092  @const97
+00AA  @const98
+00BA  @const100
+00EA  @const101
+010E  @const102
+027E  @PSTRINGC_79
+011E  @const104
+012C  @const105
+012E  @const106
+0138  @const107
+03A6  @cinit
+
+
+User Memory space: 
+
+User Memory space: 
+
+Project Directory:
+    D:\CDs Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4550\Teclado\
+
+Project Files:
+    Teclado.c
+    C:\Arquivos de programas\PICC\devices\18F4550.h
+    LCD8B.c
+    12Keys.c
+
+Units:
+    D:\CDs Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4550\Teclado\Teclado (main)
+
+Compiler Settings:
+    Processor:      PIC18F4550
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    Errors:      Teclado.err
+    Ext Symbols: Teclado.esym
+    INHX32:      Teclado.hex
+    Symbols:     Teclado.sym
+    List:        Teclado.lst
+    Debug/COFF:  Teclado.cof
+    Project:     Teclado.PJT
+    Call Tree:   Teclado.tre
+    Statistics:  Teclado.sta

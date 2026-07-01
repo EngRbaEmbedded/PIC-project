@@ -1,0 +1,12 @@
+Line	MessageNo	File Name
+0	1	mikroCPIC1618.exe -MSF -DBG -pP16F877A -DL -O11111114 -fo8 -N"D:\Curso MikroC Novo\ACEPIC PRO\Int_ext\int_ext.mcppi" -SP"C:\Arquivos de programas\Mikroelektronika\mikroC PRO for PIC\defs\" -SP"C:\Arquivos de programas\Mikroelektronika\mikroC PRO for PIC\Uses\P16\" -SP"D:\Curso MikroC Novo\ACEPIC PRO\Int_ext\" "int_ext.c" "__Lib_Math.mcl" "__Lib_MathDouble.mcl" "__Lib_System.mcl" "__Lib_Delays.mcl"	 
+diagnostics: 0	125	All files Preprocessed in 16 ms	 
+diagnostics: 0	121	Compilation Started	int_ext.c
+diagnostics: 23	122	Compiled Successfully	int_ext.c
+diagnostics: 0	126	All files Compiled in 62 ms	 
+hint: 0	1140	Used RAM (bytes): 5 (1%)  Free RAM (bytes): 347 (99%)	Used RAM (bytes): 5 (1%)  Free RAM (bytes): 347 (99%)
+hint: 0	1140	Used ROM (program words): 29 (1%)  Free ROM (program words): 8163 (99%)	Used ROM (program words): 29 (1%)  Free ROM (program words): 8163 (99%)
+diagnostics: 0	124	Project Linked Successfully	int_ext.mcppi
+diagnostics: 0	127	Linked in 204 ms	 
+diagnostics: 0	128	Project 'int_ext.mcppi' completed: 422 ms	 
+diagnostics: 0	103	Finished successfully: 24 jun 2009, 09:50:40	int_ext.mcppi

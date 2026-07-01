@@ -1,0 +1,44 @@
+[PROJECT]
+Target=MAIN.HEX
+Development_Mode=2
+Processor=0x4520
+ToolSuite=CCS
+Processor_Text=PIC18F4520
+
+[Directories]
+Include=
+Library=
+LinkerScript=
+
+[Target Data]
+FileList=F:\PROJÉTOS PIC\RELOGIO\MAIN.c
+BuildTool=C-COMPILER
+OptionString=+FH
+AdditionalOptionString=
+BuildRequired=1
+
+[MAIN.c]
+Type=4
+Path=
+FileList=
+BuildTool=
+OptionString=
+AdditionalOptionString=
+
+[mru-list]
+1=MAIN.c
+
+[Windows]
+0=0000 MAIN.c 0 0 796 451 3 0
+
+[Opened Files]
+1=F:\PROJÉTOS PIC\RELOGIO\MAIN.c
+2=ds1307.c
+3=C:\Program Files\PICC\devices\18F4520.h
+4=RELOGIO_DATA.c
+5=CONTROLE_TEMP.c
+6=ACELERADOR_MOTOR.c
+7=
+[Units]
+Count=1
+1=MAIN.c (main)

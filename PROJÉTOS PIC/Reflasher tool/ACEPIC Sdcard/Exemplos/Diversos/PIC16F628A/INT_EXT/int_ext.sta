@@ -1,0 +1,44 @@
+
+ROM used: 78 (4%)
+          78 (4%) including unused fragments
+
+          0 Average locations per line
+          11 Average locations per statement
+
+RAM used: 16 (7%) at main() level
+          16 (7%) worst case
+
+Stack used: 1 worst case (out of 8 total available)
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   38     7 100  int_ext.c
+  206     0   0  C:\Arquivos de programas\PICC\devices\16F628A.h
+----- -----
+  244     7 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     13  17   0    48  2.1  trata_ext
+0     14  18   0    80  2.4  MAIN
+
+Program metrics:
+    Functions               2
+    Statements              7
+    Comments                85
+    Volume (V)              160
+    Difficilty (D)          4.6
+    Effort to implement (E) 736
+    Time to implement (T)   1 minutes
+    Est Delivered Bugs (B)  0
+    Cyclomatic Complexity   1
+    Maintainability (MI)    97
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00003     4  0  
+00004-00032    47  0  
+00033-007FF    27  1970  
+
+
+

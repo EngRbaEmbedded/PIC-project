@@ -1,0 +1,133 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004     @SCRATCH
+005     @INTERRUPT_AREA
+006     @INTERRUPT_AREA
+007     @INTERRUPT_AREA
+008     @INTERRUPT_AREA
+009     @INTERRUPT_AREA
+00A     @INTERRUPT_AREA
+00B     @INTERRUPT_AREA
+00C     @INTERRUPT_AREA
+00D     @INTERRUPT_AREA
+00E     @INTERRUPT_AREA
+00F     @INTERRUPT_AREA
+010     @INTERRUPT_AREA
+011     @INTERRUPT_AREA
+012     @INTERRUPT_AREA
+013     @INTERRUPT_AREA
+014     @INTERRUPT_AREA
+015     @INTERRUPT_AREA
+016     @INTERRUPT_AREA
+017     @INTERRUPT_AREA
+018     segundo
+019     minuto
+01A     hora
+01B     i
+01C     mes
+01D     dia
+01E     a
+01F     selecao
+020-021 ano
+022     lcd_init.i
+022     MAIN.@SCRATCH1
+023-024 @PRINTF_LU_87.P1
+023     lcd_init.@SCRATCH1
+023     MAIN.@SCRATCH2
+024     @PRINTF_D_87.P1
+024     lcd_init.@SCRATCH2
+025     @PRINTF_D_87.P1
+025     @PRINTF_LU_87.@SCRATCH1
+026     @PRINTF_LU_87.@SCRATCH2
+026     @PRINTF_D_87.@SCRATCH1
+027     @PRINTF_LU_87.@SCRATCH3
+027     @PRINTF_D_87.@SCRATCH2
+028     @PRINTF_LU_87.@SCRATCH4
+028     @PRINTF_D_87.@SCRATCH3
+029     @PRINTF_LU_87.@SCRATCH5
+029     @PRINTF_D_87.@SCRATCH4
+02A     @DIV88.P1
+02A     @PRINTF_LU_87.@SCRATCH6
+02B     @DIV88.P1
+02B     @PRINTF_LU_87.@SCRATCH7
+02C     lcd_putc.c
+02C     @DIV88.@SCRATCH1
+02D     lcd_gotoxy.x
+02D     @delay_ms1.P1
+02E     lcd_gotoxy.y
+02F     lcd_gotoxy.address
+030     lcd_gotoxy.@SCRATCH1
+031     lcd_send_byte.address
+032     lcd_send_byte.n
+033     lcd_read_byte.low
+033     lcd_send_byte.@SCRATCH1
+034     lcd_read_byte.high
+034     lcd_send_nibble.n
+035     lcd_read_byte.@SCRATCH1
+F83     PSP_DATA
+F83     lcd
+FB4.6   C1OUT
+FB4.7   C2OUT
+FBB     CCP_2_LOW
+FBB-FBC CCP_2
+FBC     CCP_2_HIGH
+FBE     CCP_1_LOW
+FBE-FBF CCP_1
+FBF     CCP_1_HIGH
+FE9-FEA @READ_PROGRAM_MEMORY.P1
+FE9-FEA @WRITE_PROGRAM_MEMORY.P2
+FF6-FF8 @READ_PROGRAM_MEMORY.P1
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+0174  @delay_ms1
+00B6  LCD_INIT_STRING
+01B8  lcd_read_byte
+019A  lcd_send_nibble
+01F4  lcd_send_byte
+022A  lcd_init
+0282  lcd_gotoxy
+02A4  lcd_putc
+011A  TIMER1_isr
+0168  EXT_isr
+016E  AD_isr
+048C  MAIN
+00D4  @const99
+02E8  @PRINTF_LU_87
+039C  @DIV88
+03C4  @PRINTF_D_87
+048C  @cinit
+
+Project Directory:
+    C:\Users\RBA\Desktop\modulo hora para pic 2\
+
+Project Files:
+    HORA_DATA.c
+    HORA_DATA.h
+    ..\..\..\..\Program Files (x86)\PICC\devices\18F4550.h
+    ..\..\..\..\Program Files (x86)\PICC\drivers\lcd.c
+
+Units:
+    C:\Users\RBA\Desktop\modulo hora para pic 2\HORA_DATA.c (main)
+
+Compiler Settings:
+    Processor:      PIC18F4550
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    Errors:      HORA_DATA.err
+    Ext Symbols: HORA_DATA.esym
+    INHX32:      HORA_DATA.hex
+    Symbols:     HORA_DATA.sym
+    List:        HORA_DATA.lst
+    Debug/COFF:  HORA_DATA.cof
+    Project:     HORA_DATA.PJT
+    Call Tree:   HORA_DATA.tre
+    Statistics:  HORA_DATA.sta

@@ -1,0 +1,96 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004     @SCRATCH
+006-007 MAIN.valor
+008     MAIN.conta
+009     lcd_ini.conta
+009-00A @PRINTF_LU_9600_31766_31767.P1
+009-00A @PRINTF_LU_58.P2
+009     MAIN.@SCRATCH1
+00B     @PRINTF_LU_9600_31766_31767.@SCRATCH1
+00B     @PRINTF_LU_58.@SCRATCH1
+00C     @PRINTF_LU_9600_31766_31767.@SCRATCH2
+00C     @PRINTF_LU_58.@SCRATCH2
+00D     @PRINTF_LU_9600_31766_31767.@SCRATCH3
+00D     @PRINTF_LU_58.@SCRATCH3
+00E     @PRINTF_LU_9600_31766_31767.@SCRATCH4
+00E     @PRINTF_LU_58.@SCRATCH4
+00F     @PRINTF_LU_9600_31766_31767.@SCRATCH5
+00F     @PRINTF_LU_58.@SCRATCH5
+010     @PRINTF_LU_9600_31766_31767.@SCRATCH6
+010     @PRINTF_LU_58.@SCRATCH6
+011     @PRINTF_LU_9600_31766_31767.@SCRATCH7
+011     @PRINTF_LU_58.@SCRATCH7
+012     lcd_escreve.c
+013     lcd_pos_xy.x
+013     @delay_ms1.P1
+014     lcd_pos_xy.y
+015     lcd_pos_xy.endereco
+016     lcd_envia_byte.endereco
+017     lcd_envia_byte.dado
+018     lcd_cmd.cmd
+F83     PSP_DATA
+FBB     CCP_2_LOW
+FBB-FBC CCP_2
+FBC     CCP_2_HIGH
+FBE     CCP_1_LOW
+FBE-FBF CCP_1
+FBF     CCP_1_HIGH
+FE9-FEA @READ_PROGRAM_MEMORY.P1
+FE9-FEA @WRITE_PROGRAM_MEMORY.P2
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P1
+FF6-FF8 @READ_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+0186  @delay_ms1
+01AC  lcd_cmd
+020A  lcd_envia_byte
+0230  lcd_pos_xy
+0250  lcd_escreve
+01BC  lcd_ini
+03F2  MAIN
+0004  @const66
+0054  @const68
+008C  @const69
+00BE  @const70
+00E6  @const71
+0106  @const72
+0130  @const74
+0152  @const75
+0298  @PRINTF_LU_9600_31766_31767
+016C  @const79
+033E  @PRINTF_LU_58
+03F2  @cinit
+
+Project Directory:
+    F:\ACE PIC 40\CD KIT\Exemplos\18F452\ADC\
+
+Project Files:
+    adc.c
+    C:\Arquivos de programas\PICC\devices\18F452.h
+    LCD_8B.c
+
+Units:
+    F:\ACE PIC 40\CD KIT\Exemplos\18F452\ADC\adc.c (main)
+
+Compiler Settings:
+    Processor:      PIC18F452
+    Pointer Size:   16
+    ADC Range:      0-1023
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    Errors:      adc.err
+    Ext Symbols: adc.esym
+    INHX32:      adc.hex
+    Symbols:     adc.sym
+    List:        adc.lst
+    Debug/COFF:  adc.cof
+    Project:     adc.PJT
+    Call Tree:   adc.tre
+    Statistics:  adc.sta

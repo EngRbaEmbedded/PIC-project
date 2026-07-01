@@ -1,0 +1,39 @@
+[PROJECT]
+Target=LCD_PRO.HEX
+Development_Mode=2
+Processor=0x877A
+Processor_Text=PIC16F877A
+ToolSuite=CCS
+
+[Directories]
+Include=
+Library=
+LinkerScript=
+
+[Target Data]
+FileList=G:\Curso CCS\ACEPIC PRO\LCD\LCD_PRO.c
+BuildTool=C-COMPILER
+OptionString=+FM
+AdditionalOptionString=
+BuildRequired=1
+
+[LCD_PRO.c]
+Type=4
+Path=
+FileList=
+BuildTool=
+OptionString=
+AdditionalOptionString=
+
+[mru-list]
+1=LCD_PRO.c
+
+[Windows]
+0=0000 LCD_PRO.c 0 0 796 451 3 0
+
+[Opened Files]
+1=LCD_PRO.c
+2=
+[Units]
+Count=1
+1=LCD_PRO.c (main)

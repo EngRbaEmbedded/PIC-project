@@ -1,0 +1,77 @@
+Version:0.9
+StartHTML:0000000105
+EndHTML:0000010244
+StartFragment:0000001249
+EndFragment:0000010228
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>D:\Curso MikroC Novo\ACEPIC PRO\T0_Ext\T0_Ext.c</title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<meta name="generator" content="SynEdit HTML exporter" />
+<style type="text/css">
+<!--
+body { color: #000000; background-color: #FFFFFF; }
+body { font-family: Courier New; font-size: 14pt; }
+.cpp1-assembler { color: #FF0000; }
+.cpp1-binary { color: #800000; }
+.cpp1-character { color: #808000; }
+.cpp1-comment { color: #008000; font-style: italic; }
+.cpp1-float { color: #800000; }
+.cpp1-hexadecimal { color: #008000; }
+.cpp1-identifier { color: #000000; }
+.cpp1-illegalchar { }
+.cpp1-number { color: #008000; }
+.cpp1-octal { }
+.cpp1-preprocessor { color: #8000FF; font-style: italic; }
+.cpp1-reservedword { color: #000000; font-weight: bold; }
+.cpp1-space { color: #E0DFE3; }
+.cpp1-string { color: #0000FF; }
+.cpp1-symbol { color: #000000; }
+-->
+</style>
+</head>
+<body>
+<!--StartFragment--><pre><code><span class="cpp1-reservedword">void</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-identifier">main()
+{
+</span><span class="cpp1-reservedword">short</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-identifier">conta</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-number">0</span><span class="cpp1-symbol">;</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">//Variável&nbsp;de&nbsp;controle&nbsp;para&nbsp;a&nbsp;contagem
+
+</span><span class="cpp1-identifier">TRISD</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-binary">0b00000000</span><span class="cpp1-symbol">;</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-comment">//Direciona&nbsp;toda&nbsp;a&nbsp;porta&nbsp;D&nbsp;como&nbsp;saída
+</span><span class="cpp1-identifier">PORTD</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-binary">0b00000000</span><span class="cpp1-symbol">;</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-comment">//Limpa&nbsp;a&nbsp;porta&nbsp;D&nbsp;apagando&nbsp;os&nbsp;LED's
+
+/*Nestes&nbsp;registradores&nbsp;serão&nbsp;armazenados&nbsp;o&nbsp;valor&nbsp;3036&nbsp;(0X0BDC)&nbsp;conforme&nbsp;nosso
+cálculo,&nbsp;sendo&nbsp;que&nbsp;o&nbsp;valor&nbsp;será&nbsp;separado&nbsp;em&nbsp;2&nbsp;partes&nbsp;de&nbsp;8&nbsp;bits,&nbsp;onde&nbsp;a&nbsp;parte
+menos&nbsp;significativa&nbsp;(0XDC)&nbsp;ficará&nbsp;armazenada&nbsp;no&nbsp;registrador&nbsp;TMR1L&nbsp;e&nbsp;a&nbsp;parte&nbsp;mais
+significativa&nbsp;(0X0B)&nbsp;ficará&nbsp;armazenada&nbsp;no&nbsp;registrador&nbsp;TMR1H.*/
+
+</span><span class="cpp1-identifier">TMR1L</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-hexadecimal">0xDC</span><span class="cpp1-symbol">;</span><span class="cpp1-space">&nbsp;&nbsp;	&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">//Parte&nbsp;menos&nbsp;significativa&nbsp;do&nbsp;valor&nbsp;0X0BDC
+</span><span class="cpp1-identifier">TMR1H</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-hexadecimal">0x0B</span><span class="cpp1-symbol">;</span><span class="cpp1-space">&nbsp;&nbsp;	&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-comment">//Parte&nbsp;mais&nbsp;significativa&nbsp;do&nbsp;valor&nbsp;0X0BDC
+
+</span><span class="cpp1-identifier">T1CON</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-binary">0b00110001</span><span class="cpp1-symbol">;</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-comment">/*Neste&nbsp;regsitrador&nbsp;será&nbsp;feita&nbsp;a&nbsp;configuração&nbsp;do&nbsp;Timer&nbsp;1
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;T1CKPS1&nbsp;e&nbsp;T1CKPS2&nbsp;em&nbsp;nível&nbsp;lógico&nbsp;1&nbsp;para&nbsp;ajustar&nbsp;o&nbsp;pres-
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;caler&nbsp;de&nbsp;1:8;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;T1OSCEN&nbsp;=&nbsp;0&nbsp;-&gt;&nbsp;Desabilitado&nbsp;o&nbsp;oscilador&nbsp;externo;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/T1SYNC&nbsp;=&nbsp;0&nbsp;-&gt;&nbsp;Sincronismo&nbsp;desligado;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TMR1CS&nbsp;=&nbsp;0&nbsp;-&gt;&nbsp;Clock&nbsp;interno&nbsp;pelo&nbsp;ciclo&nbsp;de&nbsp;máquina;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;TMR1ON&nbsp;=&nbsp;1&nbsp;-&gt;&nbsp;Inicia&nbsp;o&nbsp;contador&nbsp;Timer&nbsp;1&nbsp;*/
+
+</span><span class="cpp1-reservedword">while</span><span class="cpp1-symbol">(</span><span class="cpp1-number">1</span><span class="cpp1-symbol">)
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-symbol">{
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-reservedword">if</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">(PIR1.TMR1IF</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">==</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-number">1</span><span class="cpp1-symbol">)</span><span class="cpp1-space">&nbsp;	</span><span class="cpp1-comment">//Se&nbsp;ocorrer&nbsp;um&nbsp;overflow&nbsp;no&nbsp;timer&nbsp;1
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-symbol">{
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-identifier">PIR1.TMR1IF</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-number">0</span><span class="cpp1-symbol">;</span><span class="cpp1-space">&nbsp;&nbsp;	</span><span class="cpp1-comment">//Limpa&nbsp;o&nbsp;Flag&nbsp;sinalizador&nbsp;de&nbsp;overflow
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-identifier">TMR1L</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-hexadecimal">0xDC</span><span class="cpp1-symbol">;</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	</span><span class="cpp1-comment">//Re-armazena&nbsp;os&nbsp;valores&nbsp;do&nbsp;registradores
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-identifier">TMR1H</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-hexadecimal">0x0B</span><span class="cpp1-symbol">;</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	</span><span class="cpp1-comment">//...de&nbsp;contagem&nbsp;do&nbsp;Timer&nbsp;1.
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-reservedword">if</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">(conta</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">&gt;=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-number">4</span><span class="cpp1-symbol">)</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	</span><span class="cpp1-comment">//Se&nbsp;variável&nbsp;conta&nbsp;&gt;=&nbsp;4&nbsp;-&gt;&nbsp;(4&nbsp;x&nbsp;250ms)
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-symbol">{
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-identifier">PORTD</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">~PORTD;</span><span class="cpp1-space">&nbsp;&nbsp;	</span><span class="cpp1-comment">//Inverte&nbsp;os&nbsp;níveis&nbsp;lógicos&nbsp;da&nbsp;porta&nbsp;D
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-identifier">conta</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-number">0</span><span class="cpp1-symbol">;</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	</span><span class="cpp1-comment">//Zera&nbsp;a&nbsp;variável&nbsp;conta
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-symbol">}
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-identifier">conta++;</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	</span><span class="cpp1-comment">//Incrementa&nbsp;a&nbsp;variável&nbsp;conta
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-symbol">}
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-symbol">}
+}
+
+</span></code></pre><!--EndFragment--></body>
+</html>

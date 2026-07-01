@@ -1,0 +1,62 @@
+
+ROM used: 1230 (4%)
+          1230 (4%) including unused fragments
+
+          2 Average locations per line
+          17 Average locations per statement
+
+RAM used: 7 (0%) at main() level
+          15 (1%) worst case
+
+Stack used: 5 worst case (out of 31 total available)
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   45    14  19  I2C.c
+  436     0   0  C:\Arquivos de programas\PICC\devices\18F4520.h
+   88    36  49  LCD8B.c
+   88    23  32  2404.c
+----- -----
+  657    73 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     38   2   1             @delay_ms1
+0     16   1   1    59  1.2  lcd_cmd
+0     38   2   2   127  1.8  lcd_envia_byte
+0     34   1   3   173  5.0  lcd_pos_xy
+0     70   3   1   290  4.1  lcd_escreve
+0     78   3   1   334  2.9  lcd_ini
+0     80   3   3             @I2C_READ_1
+0     80   3   1             @I2C_WRITE_1
+0      8   0   0    32  1.0  init_ext_eeprom
+0     64   3   1    84  2.4  ext_eeprom_ready
+0    110   4   5   200  4.5  write_ext_eeprom
+0    188   8   5   336  5.2  read_ext_eeprom
+0    196   8   2   396  2.8  MAIN
+0     32   1   0             @const86
+0     34   1   0             @const87
+0     34   1   0             @const88
+0     28   1   0             @const89
+0     34   1   0             @const90
+0     64   3   2             @PRINTF_X_66
+
+Program metrics:
+    Functions               10
+    Statements              73
+    Comments                224
+    Volume (V)              3341
+    Difficilty (D)          29.2
+    Effort to implement (E) 97456
+    Time to implement (T)   1 hours, 30 minutes
+    Est Delivered Bugs (B)  1
+    Cyclomatic Complexity   7
+    Maintainability (MI)    152
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-07FFE  1226  31538  
+
+
+

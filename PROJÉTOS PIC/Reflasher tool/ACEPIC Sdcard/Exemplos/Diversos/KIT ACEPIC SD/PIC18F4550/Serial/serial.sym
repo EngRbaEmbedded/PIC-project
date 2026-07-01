@@ -1,0 +1,72 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004     @SCRATCH
+005-008 rec
+009     i
+00A-00B ad
+00C     @delay_ms1.P1
+00C     trata_serial.@SCRATCH1
+00C     MAIN.@SCRATCH1
+00D-00E @PRINTF_LU_4800_31766_31767.P1
+00D     MAIN.@SCRATCH2
+00F     @PRINTF_LU_4800_31766_31767.@SCRATCH1
+010     @PRINTF_LU_4800_31766_31767.@SCRATCH2
+011     @PRINTF_LU_4800_31766_31767.@SCRATCH3
+012     @PRINTF_LU_4800_31766_31767.@SCRATCH4
+013     @PRINTF_LU_4800_31766_31767.@SCRATCH5
+014     @PRINTF_LU_4800_31766_31767.@SCRATCH6
+015     @PRINTF_LU_4800_31766_31767.@SCRATCH7
+F83     PSP_DATA
+FB4.6   C1OUT
+FB4.7   C2OUT
+FBB     CCP_2_LOW
+FBB-FBC CCP_2
+FBC     CCP_2_HIGH
+FBE-FBF CCP_1
+FBE     CCP_1_LOW
+FBF     CCP_1_HIGH
+FE9-FEA @WRITE_PROGRAM_MEMORY.P1
+FE9-FEA @READ_PROGRAM_MEMORY.P2
+FF6-FF8 @READ_PROGRAM_MEMORY.P1
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+0046  @delay_ms1
+0114  trata_serial
+0004  @const55
+006E  @PRINTF_LU_4800_31766_31767
+017C  MAIN
+0020  @const60
+017C  @cinit
+
+Project Directory:
+    H:\CDS Kits ACEPIC\CD ACEPIC SD\Programas\Exemplos\PIC18F4550\Serial\
+
+Project Files:
+    serial.c
+    C:\Arquivos de programas\PICC\devices\18F4550.h
+
+Units:
+    H:\CDS Kits ACEPIC\CD ACEPIC SD\Programas\Exemplos\PIC18F4550\Serial\serial.c (main)
+
+Compiler Settings:
+    Processor:      PIC18F4550
+    Pointer Size:   16
+    ADC Range:      0-1023
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    Errors:      serial.err
+    Ext Symbols: serial.esym
+    INHX32:      serial.hex
+    Symbols:     serial.sym
+    List:        serial.lst
+    Debug/COFF:  serial.cof
+    Project:     serial.PJT
+    Call Tree:   serial.tre
+    Statistics:  serial.sta

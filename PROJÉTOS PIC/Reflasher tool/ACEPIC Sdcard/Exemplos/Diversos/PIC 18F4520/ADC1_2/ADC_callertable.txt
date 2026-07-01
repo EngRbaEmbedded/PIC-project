@@ -1,0 +1,21 @@
+main
+	Lcd8_Init
+		Lcd8_Cmd
+			Delay_50us
+			Delay_5500us
+			Delay_1us
+		Delay_5500us
+	LCD8_Out
+		Lcd8_Cmd
+			Delay_50us
+			Delay_5500us
+			Delay_1us
+	IntToStr
+		WordToStr
+			Div_16x16_U
+	Adc_Read
+		Delay_22us
+	Lcd8_Cmd
+		Delay_50us
+		Delay_5500us
+		Delay_1us

@@ -1,0 +1,5 @@
+Warning[2058] E:\ACEPIC\CDS Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4520\Compilador C18\Controle\controle.c 63 : call of function without prototype
+Warning[2058] E:\ACEPIC\CDS Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4520\Compilador C18\Controle\controle.c 68 : call of function without prototype
+Warning[2054] E:\ACEPIC\CDS Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4520\Compilador C18\Controle\controle.c 72 : suspicious pointer conversion
+Warning[2066] E:\ACEPIC\CDS Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4520\Compilador C18\Controle\controle.c 72 : type qualifier mismatch in assignment
+Warning[2054] E:\ACEPIC\CDS Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4520\Compilador C18\Controle\controle.c 74 : suspicious pointer conversion

@@ -1,0 +1,61 @@
+
+ROM used: 1820 (6%)
+          1820 (6%) including unused fragments
+
+          2 Average locations per line
+          10 Average locations per statement
+
+RAM used: 36 (2%) at main() level
+          54 (3%) worst case
+
+Stack used: 6 worst case (out of 30 total available)
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   89   111  64  HORA_DATA.c
+   42     0   0  HORA_DATA.h
+  429     0   0  ..\..\..\..\Program Files (x86)\PICC\devices\18F4550.h
+  180    63  36  ..\..\..\..\Program Files (x86)\PICC\drivers\lcd.c
+----- -----
+  740   174 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     38   1   1             @delay_ms1
+0     30   1   0     5  1.0  @const67
+0     60   2   3   463  4.3  lcd_read_byte
+0     30   1   1   134  2.2  lcd_send_nibble
+0     54   1   3   317  4.3  lcd_send_byte
+0     88   2   3   422  4.7  lcd_init
+0     34   1   4   186  5.5  lcd_gotoxy
+0     68   2   1   272  4.1  lcd_putc
+0     78   2   0   485  3.8  TIMER1_isr
+0      6   0   0     5  1.0  EXT_isr
+0      6   0   0     5  1.0  AD_isr
+0    660  18   2  2613  5.9  MAIN
+0     70   2   0             @const99
+0    180   5   9             @PRINTF_LU_87
+0     40   1   3             @DIV88
+0    200   5   6             @PRINTF_D_87
+
+Program metrics:
+    Functions               11
+    Statements              174
+    Comments                152
+    Volume (V)              6982
+    Difficilty (D)          37.4
+    Effort to implement (E) 261156
+    Time to implement (T)   4 hours, 2 minutes
+    Est Delivered Bugs (B)  1
+    Cyclomatic Complexity   36
+    Maintainability (MI)    67
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-00006     0  4  
+00008-000B4   174  0  
+000B6-07FFE  1642  30944  
+
+
+

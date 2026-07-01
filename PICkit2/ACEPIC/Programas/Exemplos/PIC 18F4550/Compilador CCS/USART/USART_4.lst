@@ -1,0 +1,149 @@
+CCS PCH C Compiler, Version 4.104, 41302               26-jun-10 22:51
+
+               Filename: D:\CDs Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4550\USART\USART_4.lst
+
+               ROM used: 174 bytes (1%)
+                         Largest free fragment is 32594
+               RAM used: 11 (1%) at main() level
+                         11 (1%) worst case
+               Stack:    1 locations
+
+*
+0000:  GOTO   0036
+.................... /******************************************************************************* 
+.................... *                     Kit de desenvolvimento ACEPIC PRO V2.0                   * 
+.................... *                      ACEPIC Tecnologia e Treinamento LTDA                    * 
+.................... *                               www.acepic.com.br                              *  
+.................... *                                                                              * 
+.................... *Objetivo: Teste Serial                                                        * 
+.................... *Obs.:     Ligar chave 2 do DIP DP2                                            * 
+.................... ********************************************************************************/ 
+.................... #include<18F4550.h>  
+.................... //////// Standard Header file for the PIC18F4550 device //////////////// 
+.................... #device PIC18F4550 
+.................... #list 
+....................  
+.................... #use delay (clock=8000000)         
+.................... #fuses HS, NOWDT, PUT, BROWNOUT, NOLVP, CPUDIV1  
+.................... #use RS232 (Baud=4800, xmit = PIN_C6, rcv = PIN_C7) 
+....................  
+.................... char rec[4];               //Variável que receberá os caracteres vindos da serial 
+.................... int i=0; 
+....................  
+.................... void trata_serial() 
+.................... { 
+.................... if ((rec[0]=='L') && (rec[1] == 'P') && (rec[2] == 'D')) 
+0004:  MOVF   04,W
+0006:  SUBLW  4C
+0008:  BNZ   001C
+000A:  MOVF   05,W
+000C:  SUBLW  50
+000E:  BNZ   001C
+0010:  MOVF   06,W
+0012:  SUBLW  44
+0014:  BNZ   001C
+....................    OUTPUT_D(0xFF); 
+0016:  CLRF   F95
+0018:  MOVLW  FF
+001A:  MOVWF  F8C
+....................  
+....................  
+.................... if ((rec[0]=='D') && (rec[1] == 'P') && (rec[2] == 'D')) 
+001C:  MOVF   04,W
+001E:  SUBLW  44
+0020:  BNZ   0032
+0022:  MOVF   05,W
+0024:  SUBLW  50
+0026:  BNZ   0032
+0028:  MOVF   06,W
+002A:  SUBLW  44
+002C:  BNZ   0032
+....................    OUTPUT_D(0x00); 
+002E:  CLRF   F95
+0030:  CLRF   F8C
+.................... } 
+0032:  GOTO   00A8 (RETURN)
+....................  
+....................  
+.................... void main() 
+.................... { 
+0036:  CLRF   FF8
+0038:  BCF    FD0.7
+003A:  CLRF   FEA
+003C:  CLRF   FE9
+003E:  BSF    FB8.3
+0040:  MOVLW  A0
+0042:  MOVWF  FAF
+0044:  MOVLW  01
+0046:  MOVWF  FB0
+0048:  MOVLW  A6
+004A:  MOVWF  FAC
+004C:  MOVLW  90
+004E:  MOVWF  FAB
+0050:  CLRF   08
+0052:  MOVF   FC1,W
+0054:  ANDLW  C0
+0056:  IORLW  0F
+0058:  MOVWF  FC1
+005A:  MOVLW  07
+005C:  MOVWF  FB4
+.................... while(true) 
+....................         { 
+....................         rec[i] = getc();         //Espera o caractere e quando deste, coloca na variável x    
+005E:  CLRF   03
+0060:  MOVF   08,W
+0062:  ADDLW  04
+0064:  MOVWF  FE9
+0066:  MOVLW  00
+0068:  ADDWFC 03,W
+006A:  MOVWF  FEA
+006C:  BTFSS  F9E.5
+006E:  BRA    006C
+0070:  MOVFF  FAE,FEF
+....................         printf("%c",rec[i]);         //Retorna o caractere pela serial 
+0074:  CLRF   03
+0076:  MOVF   08,W
+0078:  ADDLW  04
+007A:  MOVWF  FE9
+007C:  MOVLW  00
+007E:  ADDWFC 03,W
+0080:  MOVWF  FEA
+0082:  MOVFF  FEF,09
+0086:  MOVF   09,W
+0088:  BTFSS  F9E.4
+008A:  BRA    0088
+008C:  MOVWF  FAD
+....................         i++; 
+008E:  INCF   08,F
+....................         if (rec[i-1] == 0x0d) 
+0090:  MOVLW  01
+0092:  SUBWF  08,W
+0094:  CLRF   03
+0096:  ADDLW  04
+0098:  MOVWF  FE9
+009A:  MOVLW  00
+009C:  ADDWFC 03,W
+009E:  MOVWF  FEA
+00A0:  MOVF   FEF,W
+00A2:  SUBLW  0D
+00A4:  BNZ   00AA
+....................           { 
+....................            trata_serial(); 
+00A6:  BRA    0004
+....................            i=0; 
+00A8:  CLRF   08
+....................           }   
+....................         } 
+00AA:  BRA    005E
+.................... } 
+....................  
+00AC:  SLEEP 
+
+Configuration Fuses:
+   Word  1: CC27   IESO FCMEN HS PLL12 CPUDIV1 USBDIV
+   Word  2: 1E3E   BROWNOUT NOWDT BORV20 PUT WDT32768 VREGEN
+   Word  3: 8700   PBADEN CCP2C1 MCLR LPT1OSC
+   Word  4: 0081   STVREN NODEBUG NOLVP NOXINST NOICPRT
+   Word  5: C00F   NOPROTECT NOCPD NOCPB
+   Word  6: E00F   NOWRT NOWRTD NOWRTC NOWRTB
+   Word  7: 400F   NOEBTR NOEBTRB

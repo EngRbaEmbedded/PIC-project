@@ -1,0 +1,56 @@
+004     @WRITE_PROGRAM_MEMORY8.P1
+004-005 @READ_PROGRAM_MEMORY8.P2
+008     PSP_DATA
+015     CCP_1_HIGH
+015     CCP_1_LOW
+015     CCP_1
+01B     CCP_2_LOW
+01B     CCP_2_HIGH
+01B     CCP_2
+020     x
+077     @SCRATCH
+078     @SCRATCH
+078     _RETURN_
+079     @SCRATCH
+07A     @SCRATCH
+07B     @SCRATCH
+09C.6   C1OUT
+09C.7   C2OUT
+10D-10E @READ_PROGRAM_MEMORY8.P1
+10D-10E @WRITE_PROGRAM_MEMORY8.P2
+
+ROM Allocation:
+0004  main
+0004  @cinit
+
+
+User Memory space: 
+
+Project Directory:
+    D:\CDs Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 16F877A\USART\
+
+Project Files:
+    USART_2.c
+    C:\Arquivos de programas\PICC\devices\16F877A.h
+
+Units:
+    D:\CDs Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 16F877A\USART\USART_2.c (main)
+
+Compiler Settings:
+    Processor:      PIC16F877A
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    Errors:      USART_2.err
+    Ext Symbols: USART_2.esym
+    INHX8:       USART_2.hex
+    Symbols:     USART_2.sym
+    List:        USART_2.lst
+    Debug/COFF:  USART_2.cof
+    Project:     USART_2.PJT
+    Call Tree:   USART_2.tre
+    Statistics:  USART_2.sta

@@ -1,0 +1,12 @@
+Line	MessageNo	File Name
+0	1	mikroCPIC1618.exe -MSF -DBG -pP16F877A -DL -O11111114 -fo8 -N"E:\Curso MikroC Novo\ACEPIC PRO\EEPROM1\eeprom1.mcppi" -SP"C:\Arquivos de programas\Mikroelektronika\mikroC PRO for PIC\defs\" -SP"C:\Arquivos de programas\Mikroelektronika\mikroC PRO for PIC\Uses\P16\" -SP"E:\Curso MikroC Novo\ACEPIC PRO\EEPROM1\" "eeprom1.c" "__Lib_Math.mcl" "__Lib_MathDouble.mcl" "__Lib_System.mcl" "__Lib_Delays.mcl" "__Lib_Button.mcl" "__Lib_EEPROM.mcl" "__Lib_LcdConsts.mcl" "__Lib_Lcd.mcl"	 
+diagnostics: 0	125	All files Preprocessed in 16 ms	 
+diagnostics: 0	121	Compilation Started	eeprom1.c
+diagnostics: 39	122	Compiled Successfully	eeprom1.c
+diagnostics: 0	126	All files Compiled in 31 ms	 
+hint: 0	1140	Used RAM (bytes): 41 (12%)  Free RAM (bytes): 311 (88%)	Used RAM (bytes): 41 (12%)  Free RAM (bytes): 311 (88%)
+hint: 0	1140	Used ROM (program words): 532 (6%)  Free ROM (program words): 7660 (94%)	Used ROM (program words): 532 (6%)  Free ROM (program words): 7660 (94%)
+diagnostics: 0	124	Project Linked Successfully	eeprom1.mcppi
+diagnostics: 0	127	Linked in 125 ms	 
+diagnostics: 0	128	Project 'eeprom1.mcppi' completed: 234 ms	 
+diagnostics: 0	103	Finished successfully: 27 jun 2009, 12:06:52	eeprom1.mcppi

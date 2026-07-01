@@ -1,0 +1,4 @@
+>>> Warning 202 "Traction_Control_v01.c" Line 8(11,16): Variable never used:   count
+>>> Warning 202 "Traction_Control_v01.c" Line 8(23,29): Variable never used:   count1
+      Memory usage:   ROM=61%      RAM=38% - 50%
+      0 Errors,  2 Warnings.

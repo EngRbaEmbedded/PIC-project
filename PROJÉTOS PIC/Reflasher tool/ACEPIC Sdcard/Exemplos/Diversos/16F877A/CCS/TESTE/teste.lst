@@ -1,0 +1,54 @@
+CCS PCM C Compiler, Version 4.068, 52654               22-jan-09 16:46
+
+               Filename: teste.lst
+
+               ROM used: 21 words (0%)
+                         Largest free fragment is 2048
+               RAM used: 6 (2%) at main() level
+                         6 (2%) worst case
+               Stack:    0 locations
+
+*
+0000:  MOVLW  00
+0001:  MOVWF  0A
+0002:  GOTO   004
+0003:  NOP
+.................... #include<16F877A.h> 
+.................... //////// Standard Header file for the PIC16F877A device //////////////// 
+.................... #device PIC16F877A 
+.................... #list 
+....................  
+.................... #use delay (clock=8000000) 
+.................... #fuses HS, NOWDT, PUT,BROWNOUT,NOLVP 
+....................  
+....................  
+....................  
+....................  
+.................... void main() 
+.................... { 
+0004:  CLRF   04
+0005:  BCF    03.7
+0006:  MOVLW  1F
+0007:  ANDWF  03,F
+0008:  BSF    03.5
+0009:  BSF    1F.0
+000A:  BSF    1F.1
+000B:  BSF    1F.2
+000C:  BCF    1F.3
+000D:  MOVLW  07
+000E:  MOVWF  1C
+.................... //conta = 10; 
+.................... //c = 2; 
+....................  
+.................... OUTPUT_B(0B00000010); //teste 
+000F:  CLRF   06
+0010:  MOVLW  02
+0011:  BCF    03.5
+0012:  MOVWF  06
+.................... while(true); 
+0013:  GOTO   013
+.................... } 
+0014:  SLEEP
+
+Configuration Fuses:
+   Word  1: 3F72   HS NOWDT PUT NODEBUG NOPROTECT BROWNOUT NOLVP NOCPD NOWRT

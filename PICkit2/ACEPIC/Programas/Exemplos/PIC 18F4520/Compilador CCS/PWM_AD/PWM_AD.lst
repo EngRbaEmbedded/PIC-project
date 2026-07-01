@@ -1,0 +1,424 @@
+CCS PCH C Compiler, Version 4.084, 41302               26-dez-09 11:56
+
+               Filename: D:\CDs Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4520\PWM_AD\PWM_AD.lst
+
+               ROM used: 890 bytes (3%)
+                         Largest free fragment is 31878
+               RAM used: 11 (1%) at main() level
+                         24 (2%) worst case
+               Stack:    5 locations
+
+*
+0000:  GOTO   025E
+.................... /******************************************************************************* 
+.................... *                     Kit de desenvolvimento ACEPIC PRO V2.0                   * 
+.................... *                      ACEPIC Tecnologia e Treinamento LTDA                    * 
+.................... *                               www.acepic.com.br                              *  
+.................... *                                                                              * 
+.................... *Objetivo: Teste PWM                                                           * 
+.................... *Obs.:     Ligar chave 1 do DIP DP1                                            * 
+.................... *          Ligar chave 7 do DIP DP1 para Ventilador                            * 
+.................... *          Ligar chave 8 do DIP DP1 para Buzzer                                * 
+.................... *          Ligar chave 8 do DIP DP2 para LED PWM1                              * 
+.................... ********************************************************************************/ 
+.................... #include<18F4520.h>  
+.................... //////// Standard Header file for the PIC18F4520 device //////////////// 
+.................... #device PIC18F4520 
+.................... #list 
+....................  
+.................... #device ADC = 10 
+.................... #use delay (clock=8000000)         
+*
+0034:  CLRF   FEA
+0036:  MOVLW  12
+0038:  MOVWF  FE9
+003A:  MOVF   FEF,W
+003C:  BZ    0058
+003E:  MOVLW  02
+0040:  MOVWF  01
+0042:  CLRF   00
+0044:  DECFSZ 00,F
+0046:  BRA    0044
+0048:  DECFSZ 01,F
+004A:  BRA    0042
+004C:  MOVLW  97
+004E:  MOVWF  00
+0050:  DECFSZ 00,F
+0052:  BRA    0050
+0054:  DECFSZ FEF,F
+0056:  BRA    003E
+0058:  RETLW  00
+.................... #fuses HS, NOWDT, PUT, BROWNOUT, NOLVP  
+....................  
+.................... #include "LCD8B.c" 
+.................... #define EN PIN_E1			//Definimos o pino 1 da porta E como EN 
+.................... #define RS PIN_E0			//Definimos o pino 0 da porta E como RS 
+.................... #define DATA OUTPUT_D		//Definimos a saída para a porta D como DATA 
+....................  
+....................  
+.................... void lcd_cmd(byte cmd)		//Função para envio de comandos para o LCD 
+.................... { 
+....................  DATA(cmd);				//Coloca o conteúdo da variável cmd na porta D 
+005A:  CLRF   F95
+005C:  MOVFF  17,F8C
+....................  OUTPUT_HIGH(EN);			//Pulso alto (1) no pino EN (Pino 1 da porta E) 
+0060:  BCF    F96.1
+0062:  BSF    F8D.1
+....................  OUTPUT_LOW(EN);			//Retorna a nível baixo (0) em EN 
+0064:  BCF    F96.1
+0066:  BCF    F8D.1
+.................... } 
+0068:  RETLW  00
+....................  
+....................  
+.................... void lcd_envia_byte(boolean nivel,byte dado) 	//Função para envio de dados ou escrita para o  
+....................  												//LCD 
+.................... { 
+....................  OUTPUT_LOW(RS);			//Coloca em nível baixo o pino RS (Pino 0 da porta E) 
+*
+00B8:  BCF    F96.0
+00BA:  BCF    F8D.0
+....................  OUTPUT_BIT(RS,nivel);		//Coloca o pino RS no nível da variável nivel 
+00BC:  MOVF   15,F
+00BE:  BNZ   00C4
+00C0:  BCF    F8D.0
+00C2:  BRA    00C6
+00C4:  BSF    F8D.0
+00C6:  BCF    F96.0
+....................  delay_us(100);				//Atraso de 100 us 
+00C8:  MOVLW  42
+00CA:  MOVWF  00
+00CC:  DECFSZ 00,F
+00CE:  BRA    00CC
+00D0:  NOP   
+....................  OUTPUT_LOW(EN);			//Coloca em nível baixo o pino EN 
+00D2:  BCF    F96.1
+00D4:  BCF    F8D.1
+....................  lcd_cmd(dado);				//Chama a função lcd_cmd já com os dados a serem enviados    
+00D6:  MOVFF  16,17
+00DA:  RCALL  005A
+....................  							//para a porta D 
+.................... } 
+00DC:  RETLW  00
+....................  
+....................  
+....................  
+.................... void lcd_pos_xy(byte x, byte y)	//Função de posicionamento do cursor			 
+.................... { 
+....................  byte endereco;		 		//Variável de informação para o endereço do cursor  
+....................  if (y!=1)			 		//Se o valor de y for 2 
+00DE:  DECFSZ 13,W
+00E0:  BRA    00E4
+00E2:  BRA    00EA
+....................          endereco = 0xC0;	 	//então endereco vai ser igual a 0xC0 (endereço da segunda linha) 
+00E4:  MOVLW  C0
+00E6:  MOVWF  14
+....................  else				 		//Senão 
+00E8:  BRA    00EE
+....................          endereco = 0x80;	 	//endereço vai ser igual a 0x80 (endereço da primeira linha)  
+00EA:  MOVLW  80
+00EC:  MOVWF  14
+....................  endereco += x-1;         	 	//Aqui decrementa o valor da variável x e o resultado é somado com 
+00EE:  MOVLW  01
+00F0:  SUBWF  12,W
+00F2:  ADDWF  14,F
+....................  				 			//a variável endereço... 
+....................  lcd_envia_byte(0,endereco);  //Chama a função lcd_envia_byte, com o valor 0, informando para 
+00F4:  CLRF   15
+00F6:  MOVFF  14,16
+00FA:  RCALL  00B8
+....................  				  			  //o LCD que será enviado um dado e o dado está contido na 
+.................... 				  			  //variável endereço...		 
+....................  } 
+00FC:  RETLW  00
+....................   
+.................... void lcd_escreve(char c)		//Função para envio dos caracteres e/ou dados para o LCD 
+.................... { 
+....................  switch(c)						//comando switch com a variável c 
+....................  { 
+00FE:  MOVF   11,W
+0100:  XORLW  0C
+0102:  BZ    0112
+0104:  XORLW  06
+0106:  BZ    0122
+0108:  XORLW  07
+010A:  BZ    0122
+010C:  XORLW  05
+010E:  BZ    012E
+0110:  BRA    0138
+....................   case '\f' : lcd_envia_byte(0,1);	//Caso c seja ‘\f’, o dado 1 será enviado ao LCD para  
+0112:  CLRF   15
+0114:  MOVLW  01
+0116:  MOVWF  16
+0118:  RCALL  00B8
+.................... 								//limpar todo o seu conteúdo. 
+....................                   delay_ms(2);		//Atraso de 2 ms 
+011A:  MOVLW  02
+011C:  MOVWF  12
+011E:  RCALL  0034
+....................                   break;				//Comando break, terminou o processo acima, já não testa  
+0120:  BRA    0144
+....................  								//nenhum outro caso...  
+....................   case '\n' : 					//Caso c seja ‘\n’ 
+....................   case '\r' : lcd_pos_xy(1,2);		//ou ‘\r’, muda o cursor para a segunda linha do LCD 
+0122:  MOVLW  01
+0124:  MOVWF  12
+0126:  MOVLW  02
+0128:  MOVWF  13
+012A:  RCALL  00DE
+....................                   break;				//Comando break 
+012C:  BRA    0144
+....................   case '\b' : lcd_envia_byte(0,0x10); //Caso c seja ‘\b’ então desloca o cursor para a esquerda 
+012E:  CLRF   15
+0130:  MOVLW  10
+0132:  MOVWF  16
+0134:  RCALL  00B8
+....................                    break;				//Comando break 
+0136:  BRA    0144
+....................   default    : lcd_envia_byte(1,c);	//caso seja um caractere qualquer, então este será escrito no  
+0138:  MOVLW  01
+013A:  MOVWF  15
+013C:  MOVFF  11,16
+0140:  RCALL  00B8
+....................  									//LCD pela função lcd_envia_byte… 
+....................                    break;				//Comando break 
+0142:  BRA    0144
+....................  } 
+.................... }   
+0144:  RETLW  00
+....................  
+....................  
+....................  
+.................... void lcd_ini()						//Função de inicialização do LCD 
+.................... { 
+....................  byte conta;						//Variável de contagem  
+....................  	 
+....................  DATA(0x00);						//Coloca na porta D o valor 0x00 
+*
+006A:  CLRF   F95
+006C:  CLRF   F8C
+....................  OUTPUT_LOW(RS);					//Coloca em nível baixo o pino RS 
+006E:  BCF    F96.0
+0070:  BCF    F8D.0
+....................  OUTPUT_LOW(EN);					//Coloca em nível baixo o pino EN 
+0072:  BCF    F96.1
+0074:  BCF    F8D.1
+....................   
+....................  delay_ms(15);						//Atraso de 15ms 
+0076:  MOVLW  0F
+0078:  MOVWF  12
+007A:  RCALL  0034
+....................   
+....................  for (conta=1;conta<=3;conta++)	//Para conta = 1 até conta = 3, ou seja executará 3 vezes os   
+007C:  MOVLW  01
+007E:  MOVWF  08
+0080:  MOVF   08,W
+0082:  SUBLW  03
+0084:  BNC   0096
+....................  									//comandos abaixo 
+....................       { 
+....................       lcd_cmd(0x30);					//Envia o comando 0x30 para o LCD 
+0086:  MOVLW  30
+0088:  MOVWF  17
+008A:  RCALL  005A
+....................       delay_ms(5);					//Atraso de 5ms 
+008C:  MOVLW  05
+008E:  MOVWF  12
+0090:  RCALL  0034
+....................       } 
+0092:  INCF   08,F
+0094:  BRA    0080
+....................   
+....................  lcd_cmd(0x38); 		//Escreve comando para interface de 8 vias de dados 
+0096:  MOVLW  38
+0098:  MOVWF  17
+009A:  RCALL  005A
+....................  lcd_cmd(0x01); 		//Escreve comando para limpar todo o display 
+009C:  MOVLW  01
+009E:  MOVWF  17
+00A0:  RCALL  005A
+....................   
+....................  delay_ms(1);			//Atraso de 1ms 
+00A2:  MOVLW  01
+00A4:  MOVWF  12
+00A6:  RCALL  0034
+....................   
+....................  lcd_cmd(0x0C); 		//Escreve comando para ligar o display sem cursor 
+00A8:  MOVLW  0C
+00AA:  MOVWF  17
+00AC:  RCALL  005A
+....................  lcd_cmd(0x06); 		//Escreve comando para incrementar automaticamente à direita 
+00AE:  MOVLW  06
+00B0:  MOVWF  17
+00B2:  RCALL  005A
+.................... }  
+00B4:  GOTO   0274 (RETURN)
+....................  
+....................  
+.................... int16 ad; 
+.................... int ciclo; 
+....................  
+.................... void main() 
+.................... { 
+*
+025E:  CLRF   FF8
+0260:  BCF    FD0.7
+0262:  CLRF   FEA
+0264:  CLRF   FE9
+0266:  MOVF   FC1,W
+0268:  ANDLW  C0
+026A:  IORLW  0F
+026C:  MOVWF  FC1
+026E:  MOVLW  07
+0270:  MOVWF  FB4
+....................  
+.................... lcd_ini();         /*Chamada à função lcd_ini()... Esta função é para a inicialização 
+0272:  BRA    006A
+....................                 do LCD e está no arquivo LCD8B.c*/  
+.................... SETUP_ADC_PORTS(AN0);    //Configurada a entrada analógica, somente a entrada RA0 
+0274:  MOVF   FC1,W
+0276:  ANDLW  C0
+0278:  IORLW  0E
+027A:  MOVWF  FC1
+.................... SETUP_ADC(ADC_CLOCK_INTERNAL); //Configurado o conversor AD interno    
+027C:  MOVF   FC0,W
+027E:  ANDLW  C0
+0280:  IORLW  07
+0282:  MOVWF  FC0
+0284:  BSF    FC0.7
+0286:  BSF    FC2.0
+.................... SET_ADC_CHANNEL(0);            //Configura leitura do canal analógico 0 
+0288:  MOVLW  00
+028A:  MOVWF  01
+028C:  MOVF   FC2,W
+028E:  ANDLW  C3
+0290:  IORWF  01,W
+0292:  MOVWF  FC2
+....................  
+.................... setup_timer_2(T2_DIV_BY_1, 250, 1); 
+0294:  MOVLW  00
+0296:  IORLW  04
+0298:  MOVWF  FCA
+029A:  MOVLW  FA
+029C:  MOVWF  FCB
+.................... setup_ccp1(CCP_PWM); 
+029E:  BCF    F94.2
+02A0:  BCF    F8B.2
+02A2:  MOVLW  0C
+02A4:  MOVWF  FBD
+02A6:  CLRF   FB7
+02A8:  CLRF   FB6
+....................  
+.................... printf(lcd_escreve,"\fDuty = ");      //Escreve na primeira linha a palavra ACEPIC 
+02AA:  CLRF   08
+02AC:  MOVF   08,W
+02AE:  RCALL  0004
+02B0:  INCF   08,F
+02B2:  MOVWF  00
+02B4:  MOVWF  11
+02B6:  RCALL  00FE
+02B8:  MOVLW  08
+02BA:  SUBWF  08,W
+02BC:  BNZ   02AC
+....................  
+.................... while(true) 
+....................         { 
+....................         ad = READ_ADC(); 
+02BE:  BSF    FC2.1
+02C0:  BTFSC  FC2.1
+02C2:  BRA    02C0
+02C4:  MOVFF  FC3,05
+02C8:  MOVFF  FC4,06
+....................          
+....................         set_pwm1_duty(ad); 
+02CC:  MOVFF  06,02
+02D0:  MOVFF  05,01
+02D4:  RRCF   02,F
+02D6:  RRCF   01,F
+02D8:  RRCF   02,F
+02DA:  RRCF   01,F
+02DC:  RRCF   02,F
+02DE:  MOVFF  01,FBE
+02E2:  RRCF   02,F
+02E4:  RRCF   02,W
+02E6:  ANDLW  30
+02E8:  MOVWF  00
+02EA:  MOVF   FBD,W
+02EC:  ANDLW  CF
+02EE:  IORWF  00,W
+02F0:  MOVWF  FBD
+....................         ad = ((ad /4) * 100) / 255; 
+02F2:  RRCF   06,W
+02F4:  MOVWF  09
+02F6:  RRCF   05,W
+02F8:  MOVWF  08
+02FA:  RRCF   09,F
+02FC:  RRCF   08,F
+02FE:  MOVLW  3F
+0300:  ANDWF  09,F
+0302:  MOVFF  09,0B
+0306:  MOVFF  08,0A
+030A:  CLRF   0D
+030C:  MOVLW  64
+030E:  MOVWF  0C
+0310:  BRA    0146
+0312:  MOVFF  02,0A
+0316:  MOVFF  01,09
+031A:  MOVFF  02,0C
+031E:  MOVFF  01,0B
+0322:  CLRF   0E
+0324:  MOVLW  FF
+0326:  MOVWF  0D
+0328:  BRA    0166
+032A:  MOVFF  02,06
+032E:  MOVFF  01,05
+....................         lcd_pos_xy(8,1); 
+0332:  MOVLW  08
+0334:  MOVWF  12
+0336:  MOVLW  01
+0338:  MOVWF  13
+033A:  RCALL  00DE
+....................         printf(lcd_escreve,"    " );  
+033C:  CLRF   08
+033E:  MOVF   08,W
+0340:  RCALL  001E
+0342:  INCF   08,F
+0344:  MOVWF  00
+0346:  MOVWF  11
+0348:  RCALL  00FE
+034A:  MOVLW  04
+034C:  SUBWF  08,W
+034E:  BNZ   033E
+....................         lcd_pos_xy(8,1); 
+0350:  MOVLW  08
+0352:  MOVWF  12
+0354:  MOVLW  01
+0356:  MOVWF  13
+0358:  RCALL  00DE
+....................         printf(lcd_escreve,"%lu",ad);  
+035A:  MOVLW  10
+035C:  MOVWF  FE9
+035E:  MOVFF  06,09
+0362:  MOVFF  05,08
+0366:  BRA    01AA
+....................         delay_ms(500); 
+0368:  MOVLW  02
+036A:  MOVWF  08
+036C:  MOVLW  FA
+036E:  MOVWF  12
+0370:  RCALL  0034
+0372:  DECFSZ 08,F
+0374:  BRA    036C
+....................         } 
+0376:  BRA    02BE
+.................... }  
+0378:  SLEEP 
+
+Configuration Fuses:
+   Word  1: 0200   HS NOIESO NOFCMEN RESERVED
+   Word  2: 1E1E   BROWNOUT NOWDT BORV20 PUT WDT32768
+   Word  3: 8300   PBADEN CCP2C1 NOLPT1OSC MCLR RESERVED
+   Word  4: 0081   STVREN NODEBUG NOLVP NOXINST RESERVED
+   Word  5: C00F   NOPROTECT NOCPD NOCPB
+   Word  6: E00F   NOWRT NOWRTD NOWRTC NOWRTB
+   Word  7: 400F   NOEBTR NOEBTRB

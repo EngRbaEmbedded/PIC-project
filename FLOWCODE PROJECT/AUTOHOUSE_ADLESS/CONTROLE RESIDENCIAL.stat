@@ -1,0 +1,9 @@
+// SourceBoost Linker Function Resource Usage Dump
+
+#GLOBAL:"global",line = 0,ram = 39.2,rom = 0;
+FCM_ZeroCross(void):"F:\PIC project\FLOWCODE PROJECT\AUTOHOUSE_ADLESS\CONTROLE RESIDENCIAL.c",line = 205,ram = 1.0,rom = 34;
+main(void):"F:\PIC project\FLOWCODE PROJECT\AUTOHOUSE_ADLESS\CONTROLE RESIDENCIAL.c",line = 233,ram = 1.0,rom = 56;
+interrupt(void):"F:\PIC project\FLOWCODE PROJECT\AUTOHOUSE_ADLESS\CONTROLE RESIDENCIAL.c",line = 290,ram = 0.0,rom = 48;
+delay_ms(unsigned char):"NoSourceFile",line = 0,ram = 0.0,rom = 72;
+_startup(void):"NoSourceFile",line = 0,ram = 0.0,rom = 88;
+#HEAP_BLOCK: 0, 43, 1493;

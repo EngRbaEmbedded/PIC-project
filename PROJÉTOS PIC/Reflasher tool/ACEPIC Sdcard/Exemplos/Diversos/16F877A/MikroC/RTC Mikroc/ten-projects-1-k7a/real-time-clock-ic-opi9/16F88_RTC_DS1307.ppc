@@ -1,0 +1,36 @@
+[DeviceName]
+Value=P16F88
+[DeviceClock]
+Value=8
+[MainUnit]
+Value=16F88_RTC_DS1307.c
+[DeviceFlags]
+Count=5
+Value0=_LVP_OFF = $3F7F
+Value1=_BODEN_OFF = $3FBF
+Value2=_MCLR_OFF = $3FDF
+Value3=_WDT_OFF = $3FFB
+Value4=_INTRC_IO = $3FFC
+Value5=_INTRC_IO = $3FFC
+Value6=_INTRC_CLKOUT = $3FFD
+[ProjectFiles]
+Count=2
+Value0=16F88_RTC_DS1307.c
+Value1=I2c.c
+Value2=soft_usart.c
+Value3=soft_uart.c
+[SearchPath]
+Count=6
+Value0=D:\Program Files\Mikroelektronika\mikroC\Defs\
+Value1=D:\Program Files\Mikroelektronika\mikroC\Uses\p16\
+Value2=D:\Program Files\Mikroelektronika\mikroC\Examples\new\P16F88\16F88_RTC_DS1307\
+Value3=C:\Program Files\Mikroelektronika\mikroC\2.100\Examples\P16F877A\16F88_RTC_DS1307\
+Value4=C:\Program Files\Mikroelektronika\mikroC\2.100\Defs\
+Value5=C:\Program Files\Mikroelektronika\mikroC\2.100\Uses\p16\
+Value6=C:\Program Files\Mikroelektronika\mikroC\2.00_beta\Examples\_P16F877A\_ADC+USART\
+[EEPROMinfo]
+isused=0
+[ObjLibFiles]
+Count=0
+[IncludePath]
+Count=0

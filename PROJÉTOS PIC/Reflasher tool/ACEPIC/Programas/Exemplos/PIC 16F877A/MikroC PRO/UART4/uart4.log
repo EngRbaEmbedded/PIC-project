@@ -1,0 +1,13 @@
+Line	MessageNo	File Name
+0	1	mikroCPIC1618.exe -MSF -DBG -pP16F877A -DL -O11111114 -fo8 -N"D:\Curso MikroC Novo\ACEPIC PRO\UART4\uart4.mcppi" -SP"C:\Arquivos de programas\Mikroelektronika\mikroC PRO for PIC\defs\" -SP"C:\Arquivos de programas\Mikroelektronika\mikroC PRO for PIC\Uses\P16\" -SP"D:\Curso MikroC Novo\ACEPIC PRO\UART4\" "uart4.c" "__Lib_Math.mcl" "__Lib_MathDouble.mcl" "__Lib_System.mcl" "__Lib_Delays.mcl" "__Lib_UART_c67.mcl"	 
+diagnostics: 0	125	All files Preprocessed in 16 ms	 
+diagnostics: 0	121	Compilation Started	uart4.c
+warning: 25	1509	Generated baud rate is 9615 bps (error = 0.16 percent)	uart4.c
+diagnostics: 46	122	Compiled Successfully	uart4.c
+diagnostics: 0	126	All files Compiled in 109 ms	 
+hint: 0	1140	Used RAM (bytes): 11 (3%)  Free RAM (bytes): 341 (97%)	Used RAM (bytes): 11 (3%)  Free RAM (bytes): 341 (97%)
+hint: 0	1140	Used ROM (program words): 140 (2%)  Free ROM (program words): 8052 (98%)	Used ROM (program words): 140 (2%)  Free ROM (program words): 8052 (98%)
+diagnostics: 0	124	Project Linked Successfully	uart4.mcppi
+diagnostics: 0	127	Linked in 281 ms	 
+diagnostics: 0	128	Project 'uart4.mcppi' completed: 609 ms	 
+diagnostics: 0	103	Finished successfully: 26 jun 2009, 16:34:08	uart4.mcppi

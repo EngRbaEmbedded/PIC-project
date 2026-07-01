@@ -1,0 +1,88 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004     @SCRATCH
+005     tecla
+006.0   tecla_pres
+007     MAIN.rd
+008     trata_teclas.t
+008     lcd_ini.conta
+008     MAIN.@SCRATCH1
+009     lcd_escreve.c
+009     varre_teclas.key
+009     trata_teclas.@SCRATCH1
+00A     @delay_ms1.P1
+00A     lcd_pos_xy.x
+00B     lcd_pos_xy.y
+00C     lcd_pos_xy.endereco
+00D     lcd_envia_byte.endereco
+00E     lcd_envia_byte.dado
+00F     lcd_cmd.cmd
+F83     PSP_DATA
+FBB     CCP_2_LOW
+FBB-FBC CCP_2
+FBC     CCP_2_HIGH
+FBE-FBF CCP_1
+FBE     CCP_1_LOW
+FBF     CCP_1_HIGH
+FE9-FEA @READ_PROGRAM_MEMORY.P1
+FE9-FEA @WRITE_PROGRAM_MEMORY.P2
+FF6-FF8 @READ_PROGRAM_MEMORY.P1
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+01F8  @delay_ms1
+021E  lcd_cmd
+027C  lcd_envia_byte
+02A2  lcd_pos_xy
+02C4  lcd_escreve
+022E  lcd_ini
+030A  varre_teclas
+03E0  trata_teclas
+0412  MAIN
+0004  @const71
+0038  @const72
+0068  @const73
+00A0  @const74
+00D2  @const75
+00FA  @const76
+011A  @const78
+015A  @const79
+018E  @const80
+01AE  @const81
+01CC  @const82
+01DE  @const83
+0412  @cinit
+
+Project Directory:
+    F:\ACE PIC 40\CD KIT\Exemplos\18F452\TECLADO\
+
+Project Files:
+    Teclado.c
+    C:\Arquivos de programas\PICC\devices\18F452.h
+    LCD_8B.c
+    12Keys.c
+
+Units:
+    F:\ACE PIC 40\CD KIT\Exemplos\18F452\TECLADO\Teclado.c (main)
+
+Compiler Settings:
+    Processor:      PIC18F452
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    Errors:      Teclado.err
+    Ext Symbols: Teclado.esym
+    INHX32:      Teclado.hex
+    Symbols:     Teclado.sym
+    List:        Teclado.lst
+    Debug/COFF:  Teclado.cof
+    Project:     Teclado.PJT
+    Call Tree:   Teclado.tre
+    Statistics:  Teclado.sta

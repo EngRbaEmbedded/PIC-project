@@ -1,0 +1,116 @@
+CCS PCH C Compiler, Version 4.084, 21605               11-mai-10 13:16
+
+               Filename: G:\ACEPIC\CDS Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4520\LEDS2\leds.lst
+
+               ROM used: 102 bytes (0%)
+                         Largest free fragment is 32666
+               RAM used: 6 (0%) at main() level
+                         7 (0%) worst case
+               Stack:    1 locations
+
+*
+0000:  GOTO   002A
+.................... /******************************************************************************* 
+.................... *                     Kit de desenvolvimento ACEPIC PRO V2.0                   * 
+.................... *                      ACEPIC Tecnologia e Treinamento LTDA                    * 
+.................... *                               www.acepic.com.br                              *  
+.................... *                                                                              * 
+.................... *Objetivo: Acionamento dos Led's conectados à porta D                          * 
+.................... *Obs.:     Ligar chave 2 do DIP DP2                                            *  
+.................... ********************************************************************************/ 
+....................  
+.................... #include <18F4520.h> 
+.................... //////// Standard Header file for the PIC18F4520 device //////////////// 
+.................... #device PIC18F4520 
+.................... #list 
+....................  
+.................... #fuses HS,NOWDT,NOPROTECT,NOLVP 
+.................... #use delay(clock=8000000) 
+0004:  CLRF   FEA
+0006:  MOVLW  07
+0008:  MOVWF  FE9
+000A:  MOVF   FEF,W
+000C:  BZ    0028
+000E:  MOVLW  02
+0010:  MOVWF  01
+0012:  CLRF   00
+0014:  DECFSZ 00,F
+0016:  BRA    0014
+0018:  DECFSZ 01,F
+001A:  BRA    0012
+001C:  MOVLW  97
+001E:  MOVWF  00
+0020:  DECFSZ 00,F
+0022:  BRA    0020
+0024:  DECFSZ FEF,F
+0026:  BRA    000E
+0028:  RETLW  00
+....................  
+.................... #include "B_18F4520.h" 
+.................... #byte TRISD = 0xF95 
+....................  
+.................... struct { 
+....................    int RD0:1; 
+....................    int RD1:1; 
+....................    int RD2:1; 
+....................    int RD3:1; 
+....................    int RD4:1; 
+....................    int RD5:1; 
+....................    int RD6:1; 
+....................    int RD7:1; 
+.................... } PORTD; 
+....................  
+.................... #locate PORTD = 0xF83 
+....................  
+....................  
+.................... void main() { 
+002A:  CLRF   FF8
+002C:  BCF    FD0.7
+002E:  CLRF   FEA
+0030:  CLRF   FE9
+0032:  MOVF   FC1,W
+0034:  ANDLW  C0
+0036:  IORLW  0F
+0038:  MOVWF  FC1
+003A:  MOVLW  07
+003C:  MOVWF  FB4
+....................  
+.................... TRISD = 0x00; 
+003E:  CLRF   F95
+.................... PORTD = 0X00; 
+0040:  CLRF   F83
+....................  
+.................... while (true) { 
+....................    PORTD.RD0 = 1; 
+0042:  BSF    F83.0
+....................    delay_ms(1000); 
+0044:  MOVLW  04
+0046:  MOVWF  06
+0048:  MOVLW  FA
+004A:  MOVWF  07
+004C:  RCALL  0004
+004E:  DECFSZ 06,F
+0050:  BRA    0048
+....................    PORTD.RD0 = 0; 
+0052:  BCF    F83.0
+....................    delay_ms(1000); 
+0054:  MOVLW  04
+0056:  MOVWF  06
+0058:  MOVLW  FA
+005A:  MOVWF  07
+005C:  RCALL  0004
+005E:  DECFSZ 06,F
+0060:  BRA    0058
+....................    }  
+0062:  BRA    0042
+.................... } 
+0064:  SLEEP 
+
+Configuration Fuses:
+   Word  1: 0200   HS NOIESO NOFCMEN RESERVED
+   Word  2: 1E1E   BROWNOUT NOWDT BORV20 PUT WDT32768
+   Word  3: 8300   PBADEN CCP2C1 NOLPT1OSC MCLR RESERVED
+   Word  4: 0081   STVREN NODEBUG NOLVP NOXINST RESERVED
+   Word  5: C00F   NOPROTECT NOCPD NOCPB
+   Word  6: E00F   NOWRT NOWRTD NOWRTC NOWRTB
+   Word  7: 400F   NOEBTR NOEBTRB

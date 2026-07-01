@@ -1,0 +1,10 @@
+*** Error 18 "e_usart.c" Line 1(9,21): File can not be opened
+    Not in "C:\Program Files\PICC\devices\p18F4520.h"
+    Not in "C:\Program Files\PICC\drivers\p18F4520.h"
+    Not in local "E:\ACEPIC\Curso C18\Exemplos\EUSART\p18F4520.h"
+*** Error 18 "e_usart.c" Line 2(10,19): File can not be opened
+    Not in "C:\Program Files\PICC\devices\usart.h"
+    Not in "C:\Program Files\PICC\drivers\usart.h"
+    Not in local "E:\ACEPIC\Curso C18\Exemplos\EUSART\usart.h"
+*** Error 128 "C:\Program Files\PICC\drivers\string.h" Line 34(1,2): A #DEVICE required before this line
+      3 Errors,  0 Warnings.

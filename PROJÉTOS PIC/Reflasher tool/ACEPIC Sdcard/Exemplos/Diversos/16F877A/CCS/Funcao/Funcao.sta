@@ -1,0 +1,46 @@
+
+ROM used: 31 (0%)
+          31 (0%) including unused fragments
+
+          0 Average locations per line
+          8 Average locations per statement
+
+RAM used: 7 (2%) at main() level
+          9 (2%) worst case
+
+Stack used: 1 worst case (out of 8 total available)
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   18     4 100  Funcao.c
+  313     0   0  C:\Arquivos de programas\PICC\Devices\16F877A.h
+----- -----
+  331     4 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0      6  19   2    43  3.0  soma
+0     21  68   1    66  2.3  MAIN
+
+Program metrics:
+    Functions               2
+    Statements              4
+    Comments                75
+    Volume (V)              138
+    Difficilty (D)          5.2
+    Effort to implement (E) 717
+    Time to implement (T)   1 minutes
+    Est Delivered Bugs (B)  0
+    Cyclomatic Complexity   1
+    Maintainability (MI)    135
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00003     4  0  
+00004-007FF    27  2017  
+00800-00FFF     0  2048  
+01000-017FF     0  2048  
+01800-01FFF     0  2048  
+
+
+

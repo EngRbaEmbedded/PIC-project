@@ -1,0 +1,7 @@
+main
+	ADC_Read
+		Delay_22us
+	__CC2DW
+		____DoICP
+	Div_16x16_U
+interrupt

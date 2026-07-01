@@ -1,0 +1,66 @@
+CCS PCM C Compiler, Version 4.068, 52654               27-jan-09 13:24
+
+               Filename: Funcao.lst
+
+               ROM used: 31 words (0%)
+                         Largest free fragment is 2048
+               RAM used: 7 (2%) at main() level
+                         9 (2%) worst case
+               Stack:    1 locations
+
+*
+0000:  MOVLW  00
+0001:  MOVWF  0A
+0002:  GOTO   00A
+0003:  NOP
+.................... #include<16F877A.h>                  //Aqui é incluso o header (*.h)  para o microcontrolador utilizado. 
+.................... //////// Standard Header file for the PIC16F877A device //////////////// 
+.................... #device PIC16F877A 
+.................... #list 
+....................  
+.................... #use delay (clock=8000000)	     //Aqui definimos a frequência do cristal para cálculo dos delays 
+.................... #fuses HS, NOWDT, PUT, BROWNOUT, NOLVP //Configuração dos fusíveis 
+....................  
+.................... int soma (int a, int b) 
+.................... { 
+.................... return a + b; 
+0004:  MOVF   23,W
+0005:  ADDWF  22,W
+0006:  MOVWF  78
+.................... } 
+0007:  BCF    0A.3
+0008:  BCF    0A.4
+0009:  GOTO   01B (RETURN)
+....................  
+.................... void main () 
+.................... { 
+000A:  CLRF   04
+000B:  BCF    03.7
+000C:  MOVLW  1F
+000D:  ANDWF  03,F
+000E:  BSF    03.5
+000F:  BSF    1F.0
+0010:  BSF    1F.1
+0011:  BSF    1F.2
+0012:  BCF    1F.3
+0013:  MOVLW  07
+0014:  MOVWF  1C
+.................... int c;  
+....................  
+.................... c = soma (2,3); 
+0015:  MOVLW  02
+0016:  BCF    03.5
+0017:  MOVWF  22
+0018:  MOVLW  03
+0019:  MOVWF  23
+001A:  GOTO   004
+001B:  MOVF   78,W
+001C:  MOVWF  21
+....................  
+.................... while(true); 
+001D:  GOTO   01D
+.................... } 
+001E:  SLEEP
+
+Configuration Fuses:
+   Word  1: 3F72   HS NOWDT PUT NODEBUG NOPROTECT BROWNOUT NOLVP NOCPD NOWRT

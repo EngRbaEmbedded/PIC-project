@@ -1,0 +1,195 @@
+CCS PCH C Compiler, Version 4.104, 41302               26-jun-10 22:47
+
+               Filename: D:\CDs Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4550\Int_t1\Int_t1.lst
+
+               ROM used: 294 bytes (1%)
+                         Largest free fragment is 32470
+               RAM used: 26 (1%) at main() level
+                         26 (1%) worst case
+               Stack:    1 worst case (0 in main + 1 for interrupts)
+
+*
+0000:  GOTO   00E8
+*
+0008:  MOVWF  04
+000A:  MOVFF  FD8,05
+000E:  MOVFF  FE0,06
+0012:  MOVLB  0
+0014:  MOVFF  FE9,0C
+0018:  MOVFF  FEA,07
+001C:  MOVFF  FE1,08
+0020:  MOVFF  FE2,09
+0024:  MOVFF  FD9,0A
+0028:  MOVFF  FDA,0B
+002C:  MOVFF  FF3,12
+0030:  MOVFF  FF4,13
+0034:  MOVFF  FFA,14
+0038:  MOVFF  00,0E
+003C:  MOVFF  01,0F
+0040:  MOVFF  02,10
+0044:  MOVFF  03,11
+0048:  BTFSS  FF2.5
+004A:  GOTO   0054
+004E:  BTFSC  FF2.2
+0050:  GOTO   00A2
+0054:  BTFSS  F9D.0
+0056:  GOTO   0060
+005A:  BTFSC  F9E.0
+005C:  GOTO   00C4
+0060:  MOVFF  0E,00
+0064:  MOVFF  0F,01
+0068:  MOVFF  10,02
+006C:  MOVFF  11,03
+0070:  MOVFF  0C,FE9
+0074:  MOVFF  07,FEA
+0078:  BSF    07.7
+007A:  MOVFF  08,FE1
+007E:  MOVFF  09,FE2
+0082:  MOVFF  0A,FD9
+0086:  MOVFF  0B,FDA
+008A:  MOVFF  12,FF3
+008E:  MOVFF  13,FF4
+0092:  MOVFF  14,FFA
+0096:  MOVF   04,W
+0098:  MOVFF  06,FE0
+009C:  MOVFF  05,FD8
+00A0:  RETFIE 0
+.................... /******************************************************************************* 
+.................... *                     Kit de desenvolvimento ACEPIC PRO V2.0                   * 
+.................... *                      ACEPIC Tecnologia e Treinamento LTDA                    * 
+.................... *                               www.acepic.com.br                              *  
+.................... *                                                                              * 
+.................... *Objetivo: Teste interrupção Timer 0 e Timer 2 - clock interno                 * 
+.................... *Obs.:     Ligar a chave 2 do DIP DP2                                          * 
+.................... ********************************************************************************/ 
+.................... #include<18F4550.h>  
+.................... //////// Standard Header file for the PIC18F4550 device //////////////// 
+.................... #device PIC18F4550 
+.................... #list 
+....................  
+.................... #use delay (clock=8000000)         
+.................... #fuses HS, NOWDT, PUT, BROWNOUT, NOLVP, CPUDIV1  
+....................  
+.................... int conta_500, conta_1000, led_l, led_h; 
+....................  
+.................... #INT_TIMER0 
+.................... void trata_t0() 
+.................... { 
+.................... conta_500++; 
+00A2:  INCF   16,F
+.................... if (conta_500>=20) 
+00A4:  MOVF   16,W
+00A6:  SUBLW  13
+00A8:  BC    00B8
+....................    { 
+....................     led_l = ~led_l; 
+00AA:  COMF   18,F
+....................     led_l = led_l | led_h; 
+00AC:  MOVF   19,W
+00AE:  IORWF  18,F
+....................     OUTPUT_D(led_l); 
+00B0:  CLRF   F95
+00B2:  MOVFF  18,F8C
+....................     conta_500 = 0; 
+00B6:  CLRF   16
+....................    } 
+.................... SET_TIMER0(61);  
+00B8:  CLRF   FD7
+00BA:  MOVLW  3D
+00BC:  MOVWF  FD6
+.................... } 
+....................  
+00BE:  BCF    FF2.2
+00C0:  GOTO   0060
+.................... #INT_TIMER1 
+.................... void trata_t1() 
+.................... { 
+.................... conta_1000++; 
+00C4:  INCF   17,F
+.................... if (conta_1000>=4) 
+00C6:  MOVF   17,W
+00C8:  SUBLW  03
+00CA:  BC    00DA
+....................    { 
+....................     led_h = ~led_h; 
+00CC:  COMF   19,F
+....................     led_h = led_h & 0b11110000; 
+00CE:  MOVLW  F0
+00D0:  ANDWF  19,F
+....................     OUTPUT_D(led_h); 
+00D2:  CLRF   F95
+00D4:  MOVFF  19,F8C
+....................     conta_1000 = 0; 
+00D8:  CLRF   17
+....................    } 
+.................... SET_TIMER1(3036);  
+00DA:  MOVLW  0B
+00DC:  MOVWF  FCF
+00DE:  MOVLW  DC
+00E0:  MOVWF  FCE
+.................... } 
+....................  
+00E2:  BCF    F9E.0
+00E4:  GOTO   0060
+.................... void main() 
+.................... { 
+00E8:  CLRF   FF8
+00EA:  BCF    FD0.7
+00EC:  BSF    07.7
+00EE:  CLRF   FEA
+00F0:  CLRF   FE9
+00F2:  MOVF   FC1,W
+00F4:  ANDLW  C0
+00F6:  IORLW  0F
+00F8:  MOVWF  FC1
+00FA:  MOVLW  07
+00FC:  MOVWF  FB4
+.................... conta_500 = 0; 
+00FE:  CLRF   16
+.................... conta_1000 = 0; 
+0100:  CLRF   17
+.................... led_l = 0b11110000; 
+0102:  MOVLW  F0
+0104:  MOVWF  18
+.................... led_h = 0b00000000; 
+0106:  CLRF   19
+....................  
+.................... ENABLE_INTERRUPTS(GLOBAL); 
+0108:  MOVLW  C0
+010A:  IORWF  FF2,F
+.................... ENABLE_INTERRUPTS(INT_TIMER0); 
+010C:  BSF    FF2.5
+.................... ENABLE_INTERRUPTS(INT_TIMER1); 
+010E:  BSF    F9D.0
+.................... SETUP_TIMER_0(RTCC_INTERNAL | RTCC_DIV_256 |RTCC_8_BIT); 
+0110:  MOVLW  C7
+0112:  MOVWF  FD5
+.................... SETUP_TIMER_1(T1_INTERNAL|T1_DIV_BY_8); 
+0114:  MOVLW  B5
+0116:  MOVWF  FCD
+.................... SET_TIMER0(61); 
+0118:  CLRF   FD7
+011A:  MOVLW  3D
+011C:  MOVWF  FD6
+.................... SET_TIMER1(3036); 
+011E:  MOVLW  0B
+0120:  MOVWF  FCF
+0122:  MOVLW  DC
+0124:  MOVWF  FCE
+....................  
+....................  
+.................... while(true) 
+....................      { 
+....................      } 
+0126:  BRA    0126
+.................... }  
+0128:  SLEEP 
+
+Configuration Fuses:
+   Word  1: CC27   IESO FCMEN HS PLL12 CPUDIV1 USBDIV
+   Word  2: 1E3E   BROWNOUT NOWDT BORV20 PUT WDT32768 VREGEN
+   Word  3: 8700   PBADEN CCP2C1 MCLR LPT1OSC
+   Word  4: 0081   STVREN NODEBUG NOLVP NOXINST NOICPRT
+   Word  5: C00F   NOPROTECT NOCPD NOCPB
+   Word  6: E00F   NOWRT NOWRTD NOWRTC NOWRTB
+   Word  7: 400F   NOEBTR NOEBTRB

@@ -1,0 +1,36 @@
+[PROJECT]
+Target=Int_t0.HEX
+Development_Mode=2
+Processor=0x877A
+Processor_Text=PIC16F877A
+ToolSuite=CCS
+
+[Directories]
+Include=
+Library=
+LinkerScript=
+
+[Target Data]
+FileList=Int_t0.c;
+BuildTool=C-COMPILER
+OptionString=+FM
+AdditionalOptionString=
+BuildRequired=1
+
+[Int_t0.c]
+Type=4
+Path=
+FileList=
+BuildTool=
+OptionString=
+AdditionalOptionString=
+
+[mru-list]
+1=Int_t0.c
+
+[Windows]
+0=0000 Int_t0.c 0 0 796 451 3 0
+
+[Units]
+Count=1
+1=Int_t0.c (main)

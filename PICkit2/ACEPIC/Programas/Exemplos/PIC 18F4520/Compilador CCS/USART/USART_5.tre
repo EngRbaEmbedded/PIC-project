@@ -1,0 +1,13 @@
+읕CD ACEPIC PRO V2
+   읕MAIN  0/152  Ram=2
+      쳐??0??
+      쳐@PUTCHARI_BIU_1  0/8  Ram=0
+      쳐@PUTCHARI_BIU_1  0/8  Ram=0
+      쳐@PUTCHARI_BIU_1  0/8  Ram=0
+      읕trata_serial  0/88  Ram=1
+         쳐@delay_ms1  0/40  Ram=1
+         쳐@const65  0/28  Ram=0
+         쳐@PUTCHARI_BIU_1  0/8  Ram=0
+         쳐@PRINTF_LU_9600_31766_31767  0/166  Ram=9
+         쳐@PUTCHARI_BIU_1  0/8  Ram=0
+         읕@PUTCHARI_BIU_1  0/8  Ram=0

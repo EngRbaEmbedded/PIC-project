@@ -1,0 +1,12 @@
+Line	MessageNo	File Name
+0	1	mikroCPIC1618.exe -MSF -DBG -pP16F877A -DL -O11111114 -fo8 -N"G:\Curso MikroC Novo\ACEPIC PRO\LEDS\pisca_leds.mcppi" -SP"C:\Arquivos de programas\Mikroelektronika\mikroC PRO for PIC\defs\" -SP"C:\Arquivos de programas\Mikroelektronika\mikroC PRO for PIC\Uses\P16\" -SP"G:\Curso MikroC Novo\ACEPIC PRO\LEDS\" "pisca_leds.c" "__Lib_Math.mcl" "__Lib_MathDouble.mcl" "__Lib_System.mcl" "__Lib_Delays.mcl"	 
+diagnostics: 0	125	All files Preprocessed in 78 ms	 
+diagnostics: 0	121	Compilation Started	pisca_leds.c
+diagnostics: 11	122	Compiled Successfully	pisca_leds.c
+diagnostics: 0	126	All files Compiled in 391 ms	 
+hint: 0	1140	Used RAM (bytes): 3 (1%)  Free RAM (bytes): 349 (99%)	Used RAM (bytes): 3 (1%)  Free RAM (bytes): 349 (99%)
+hint: 0	1140	Used ROM (program words): 22 (1%)  Free ROM (program words): 8170 (99%)	Used ROM (program words): 22 (1%)  Free ROM (program words): 8170 (99%)
+diagnostics: 0	124	Project Linked Successfully	pisca_leds.mcppi
+diagnostics: 0	127	Linked in 984 ms	 
+diagnostics: 0	128	Project 'pisca_leds.mcppi' completed: 1781 ms	 
+diagnostics: 0	103	Finished successfully: 23 jun 2009, 12:41:37	pisca_leds.mcppi

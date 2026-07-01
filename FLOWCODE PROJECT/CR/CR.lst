@@ -1,0 +1,1769 @@
+;/////////////////////////////////////////////////////////////////////////////////
+;// Code Generator: BoostC Compiler - http://www.sourceboost.com
+;// Version       : 7.03
+;// License Type  : Pro License
+;// Limitations   : PIC18 max code size:Unlimited, max RAM banks:Unlimited
+;/////////////////////////////////////////////////////////////////////////////////
+
+	ORG 0x00000000
+0000  EF04F006  	GOTO	_startup
+	ORG 0x00000008
+0008  EF42F006  	GOTO	interrupt
+	ORG 0x0000000C
+000C            delay_us_00000
+000C            ; { delay_us ; function begin
+000C            label1
+000C  0000      	NOP
+000E  2F7C      	DECFSZ delay_us_00000_arg_del, F, 1
+0010  D7FD      	BRA	label1
+0012  0012      	RETURN
+0014            ; } delay_us function end
+
+	ORG 0x00000014
+0014            delay_ms_00000
+0014            ; { delay_ms ; function begin
+0014  5363      	MOVF delay_ms_00000_arg_del, F, 1
+0016  0000      	NOP
+0018  E101      	BNZ	label2
+001A  0012      	RETURN
+001C            label2
+001C  0EF9      	MOVLW 0xF9
+001E            label3
+001E  0000      	NOP
+0020  0000      	NOP
+0022  0000      	NOP
+0024  0000      	NOP
+0026  0000      	NOP
+0028  0000      	NOP
+002A  0000      	NOP
+002C  0000      	NOP
+002E  0000      	NOP
+0030  0000      	NOP
+0032  0000      	NOP
+0034  0000      	NOP
+0036  0FFF      	ADDLW 0xFF
+0038  A4D8      	BTFSS STATUS,Z
+003A  D7F1      	BRA	label3
+003C  0000      	NOP
+003E  0000      	NOP
+0040  0000      	NOP
+0042  0000      	NOP
+0044  0000      	NOP
+0046  0000      	NOP
+0048  0000      	NOP
+004A  0000      	NOP
+004C  0000      	NOP
+004E  0000      	NOP
+0050  0000      	NOP
+0052  0000      	NOP
+0054  0000      	NOP
+0056  2F63      	DECFSZ delay_ms_00000_arg_del, F, 1
+0058  D7E1      	BRA	label2
+005A  0012      	RETURN
+005C            ; } delay_ms function end
+
+	ORG 0x0000005C
+005C            delay_10us_00000
+005C            ; { delay_10us ; function begin
+005C  5377      	MOVF delay_10us_00000_arg_del, F, 1
+005E  0000      	NOP
+0060  E101      	BNZ	label4
+0062  0012      	RETURN
+0064            label4
+0064  0E09      	MOVLW 0x09
+0066            label5
+0066  0FFF      	ADDLW 0xFF
+0068  A4D8      	BTFSS STATUS,Z
+006A  D7FD      	BRA	label5
+006C  0000      	NOP
+006E  2F77      	DECFSZ delay_10us_00000_arg_del, F, 1
+0070  D7F9      	BRA	label4
+0072  0012      	RETURN
+0074            ; } delay_10us function end
+
+	ORG 0x00000074
+0074            delay_s_00000
+0074            ; { delay_s ; function begin
+0074            label6
+0074  0EFA      	MOVLW 0xFA
+0076  0100      	MOVLB 0x00
+0078  6F63      	MOVWF delay_ms_00000_arg_del, 1
+007A  EC0AF000  	CALL delay_ms_00000
+007E  0EFA      	MOVLW 0xFA
+0080  6F63      	MOVWF delay_ms_00000_arg_del, 1
+0082  EC0AF000  	CALL delay_ms_00000
+0086  0EFA      	MOVLW 0xFA
+0088  6F63      	MOVWF delay_ms_00000_arg_del, 1
+008A  EC0AF000  	CALL delay_ms_00000
+008E  0EFA      	MOVLW 0xFA
+0090  6F63      	MOVWF delay_ms_00000_arg_del, 1
+0092  EC0AF000  	CALL delay_ms_00000
+0096  2E5F      	DECFSZ delay_s_00000_arg_del, F
+0098  D7ED      	BRA	label6
+009A  0012      	RETURN
+009C            ; } delay_s function end
+
+	ORG 0x0000009C
+009C            FCI_DELAYI_00035
+009C            ; { FCI_DELAYINT_US ; function begin
+009C            label7
+009C  0EFF      	MOVLW 0xFF
+009E  6579      	CPFSGT FCI_DELAYI_00035_arg_Delay, 1
+00A0  677A      	TSTFSZ FCI_DELAYI_00035_arg_Delay+D'1', 1
+00A2  D001      	BRA	label8
+00A4  D00C      	BRA	label9
+00A6            label8
+00A6  697C      	SETF delay_us_00000_arg_del, 1
+00A8  EC06F000  	CALL delay_us_00000
+00AC  0EFF      	MOVLW 0xFF
+00AE  5D79      	SUBWF FCI_DELAYI_00035_arg_Delay, W, 1
+00B0  6F7B      	MOVWF CompTempVar1970, 1
+00B2  5979      	SUBWFB FCI_DELAYI_00035_arg_Delay, W, 1
+00B4  08FF      	SUBLW 0xFF
+00B6  5F7A      	SUBWF FCI_DELAYI_00035_arg_Delay+D'1', F, 1
+00B8  517B      	MOVF CompTempVar1970, W, 1
+00BA  6F79      	MOVWF FCI_DELAYI_00035_arg_Delay, 1
+00BC  D7EF      	BRA	label7
+00BE            label9
+00BE  0E00      	MOVLW 0x00
+00C0  6579      	CPFSGT FCI_DELAYI_00035_arg_Delay, 1
+00C2  677A      	TSTFSZ FCI_DELAYI_00035_arg_Delay+D'1', 1
+00C4  D001      	BRA	label10
+00C6  0012      	RETURN
+00C8            label10
+00C8  5179      	MOVF FCI_DELAYI_00035_arg_Delay, W, 1
+00CA  6F7C      	MOVWF delay_us_00000_arg_del, 1
+00CC  EC06F000  	CALL delay_us_00000
+00D0  0012      	RETURN
+00D2            ; } FCI_DELAYINT_US function end
+
+	ORG 0x000000D2
+00D2            FCM_ZeroCr_00047
+00D2            ; { FCM_ZeroCross ; function begin
+00D2  5043      	MOVF gbl_FCV_ADJ, W
+00D4  0100      	MOVLB 0x00
+00D6  6F79      	MOVWF FCI_DELAYI_00035_arg_Delay, 1
+00D8  5044      	MOVF gbl_FCV_ADJ+D'1', W
+00DA  6F7A      	MOVWF FCI_DELAYI_00035_arg_Delay+D'1', 1
+00DC  EC4EF000  	CALL FCI_DELAYI_00035
+00E0  8256      	BSF gbl_FCV_EDGE,1
+00E2  0EFB      	MOVLW 0xFB
+00E4  1494      	ANDWF gbl_trisc, W
+00E6  6E94      	MOVWF gbl_trisc
+00E8  A256      	BTFSS gbl_FCV_EDGE,1
+00EA  D007      	BRA	label11
+00EC  0EFB      	MOVLW 0xFB
+00EE  1482      	ANDWF gbl_portc, W
+00F0  6F79      	MOVWF CompTempVar2177, 1
+00F2  0E04      	MOVLW 0x04
+00F4  1179      	IORWF CompTempVar2177, W, 1
+00F6  6E82      	MOVWF gbl_portc
+00F8  D003      	BRA	label12
+00FA            label11
+00FA  0EFB      	MOVLW 0xFB
+00FC  1482      	ANDWF gbl_portc, W
+00FE  6E82      	MOVWF gbl_portc
+0100            label12
+0100  9256      	BCF gbl_FCV_EDGE,1
+0102  0EFB      	MOVLW 0xFB
+0104  1494      	ANDWF gbl_trisc, W
+0106  6E94      	MOVWF gbl_trisc
+0108  A256      	BTFSS gbl_FCV_EDGE,1
+010A  D007      	BRA	label13
+010C  0EFB      	MOVLW 0xFB
+010E  1482      	ANDWF gbl_portc, W
+0110  6F79      	MOVWF CompTempVar2178, 1
+0112  0E04      	MOVLW 0x04
+0114  1179      	IORWF CompTempVar2178, W, 1
+0116  6E82      	MOVWF gbl_portc
+0118  0012      	RETURN
+011A            label13
+011A  0EFB      	MOVLW 0xFB
+011C  1482      	ANDWF gbl_portc, W
+011E  6E82      	MOVWF gbl_portc
+0120  0012      	RETURN
+0122            ; } FCM_ZeroCross function end
+
+	ORG 0x00000122
+0122            FCM_Escolh_0004E
+0122            ; { FCM_Escolha ; function begin
+0122  2855      	INCF gbl_FCV_ESCOLHA, W
+0124  6E55      	MOVWF gbl_FCV_ESCOLHA
+0126  0012      	RETURN
+0128            ; } FCM_Escolha function end
+
+	ORG 0x00000128
+0128            __div_16_1_00003
+0128            ; { __div_16_16 ; function begin
+0128  6B6D      	CLRF __div_16_1_00003_1_r, 1
+012A  6B6E      	CLRF __div_16_1_00003_1_r+D'1', 1
+012C  6B70      	CLRF CompTempVarRet178, 1
+012E  6B71      	CLRF CompTempVarRet178+D'1', 1
+0130  6B6F      	CLRF __div_16_1_00003_1_i, 1
+0132            label14
+0132  B96F      	BTFSC __div_16_1_00003_1_i,4, 1
+0134  0012      	RETURN
+0136  90D8      	BCF STATUS,C
+0138  3770      	RLCF CompTempVarRet178, F, 1
+013A  3771      	RLCF CompTempVarRet178+D'1', F, 1
+013C  3769      	RLCF __div_16_1_00003_arg_a, F, 1
+013E  376A      	RLCF __div_16_1_00003_arg_a+D'1', F, 1
+0140  376D      	RLCF __div_16_1_00003_1_r, F, 1
+0142  376E      	RLCF __div_16_1_00003_1_r+D'1', F, 1
+0144  516B      	MOVF __div_16_1_00003_arg_b, W, 1
+0146  5D6D      	SUBWF __div_16_1_00003_1_r, W, 1
+0148  516C      	MOVF __div_16_1_00003_arg_b+D'1', W, 1
+014A  636E      	CPFSEQ __div_16_1_00003_1_r+D'1', 1
+014C  5D6E      	SUBWF __div_16_1_00003_1_r+D'1', W, 1
+014E  E305      	BNC	label15
+0150  516B      	MOVF __div_16_1_00003_arg_b, W, 1
+0152  5F6D      	SUBWF __div_16_1_00003_1_r, F, 1
+0154  516C      	MOVF __div_16_1_00003_arg_b+D'1', W, 1
+0156  5B6E      	SUBWFB __div_16_1_00003_1_r+D'1', F, 1
+0158  8170      	BSF CompTempVarRet178,0, 1
+015A            label15
+015A  2B6F      	INCF __div_16_1_00003_1_i, F, 1
+015C  D7EA      	BRA	label14
+015E            ; } __div_16_16 function end
+
+	ORG 0x0000015E
+015E            Wdt_Delay__00034
+015E            ; { Wdt_Delay_Ms ; function begin
+015E  6B62      	CLRF Wdt_Delay__00034_1_i, 1
+0160            label16
+0160  5161      	MOVF Wdt_Delay__00034_arg_delay, W, 1
+0162  6162      	CPFSLT Wdt_Delay__00034_1_i, 1
+0164  0012      	RETURN
+0166  0004      	CLRWDT
+0168  0E01      	MOVLW 0x01
+016A  6F63      	MOVWF delay_ms_00000_arg_del, 1
+016C  EC0AF000  	CALL delay_ms_00000
+0170  2B62      	INCF Wdt_Delay__00034_1_i, F, 1
+0172  D7F6      	BRA	label16
+0174            ; } Wdt_Delay_Ms function end
+
+	ORG 0x00000174
+0174            FC_CAL_Sam_00054
+0174            ; { FC_CAL_Sample_ADC ; function begin
+0174  0E02      	MOVLW 0x02
+0176  10C2      	IORWF gbl_adcon0, W
+0178  6EC2      	MOVWF gbl_adcon0
+017A            label17
+017A  B2C2      	BTFSC gbl_adcon0,1
+017C  D7FE      	BRA	label17
+017E  5360      	MOVF FC_CAL_Sam_00054_arg_Sample_Mode, F, 1
+0180  E012      	BZ	label18
+0182  50C4      	MOVF gbl_adresh, W
+0184  6F61      	MOVWF FC_CAL_Sam_00054_1_iRetVal, 1
+0186  6B62      	CLRF FC_CAL_Sam_00054_1_iRetVal+D'1', 1
+0188  3761      	RLCF FC_CAL_Sam_00054_1_iRetVal, F, 1
+018A  3762      	RLCF FC_CAL_Sam_00054_1_iRetVal+D'1', F, 1
+018C  3761      	RLCF FC_CAL_Sam_00054_1_iRetVal, F, 1
+018E  3762      	RLCF FC_CAL_Sam_00054_1_iRetVal+D'1', F, 1
+0190  0EFC      	MOVLW 0xFC
+0192  1761      	ANDWF FC_CAL_Sam_00054_1_iRetVal, F, 1
+0194  30C3      	RRCF gbl_adresl, W
+0196  6F63      	MOVWF CompTempVar2234, 1
+0198  3363      	RRCF CompTempVar2234, F, 1
+019A  3B63      	SWAPF CompTempVar2234, F, 1
+019C  0E03      	MOVLW 0x03
+019E  1563      	ANDWF CompTempVar2234, W, 1
+01A0  1361      	IORWF FC_CAL_Sam_00054_1_iRetVal, F, 1
+01A2  5362      	MOVF FC_CAL_Sam_00054_1_iRetVal+D'1', F, 1
+01A4  D003      	BRA	label19
+01A6            label18
+01A6  50C4      	MOVF gbl_adresh, W
+01A8  6F61      	MOVWF FC_CAL_Sam_00054_1_iRetVal, 1
+01AA  6B62      	CLRF FC_CAL_Sam_00054_1_iRetVal+D'1', 1
+01AC            label19
+01AC  5161      	MOVF FC_CAL_Sam_00054_1_iRetVal, W, 1
+01AE  6F63      	MOVWF CompTempVarRet2231, 1
+01B0  5162      	MOVF FC_CAL_Sam_00054_1_iRetVal+D'1', W, 1
+01B2  6F64      	MOVWF CompTempVarRet2231+D'1', 1
+01B4  0012      	RETURN
+01B6            ; } FC_CAL_Sample_ADC function end
+
+	ORG 0x000001B6
+01B6            FC_CAL_Ena_00053
+01B6            ; { FC_CAL_Enable_ADC ; function begin
+01B6  6AC1      	CLRF gbl_adcon1
+01B8  5360      	MOVF FC_CAL_Ena_00053_arg_Channel, F, 1
+01BA  E108      	BNZ	label20
+01BC  0E01      	MOVLW 0x01
+01BE  6E5C      	MOVWF gbl_tris_mask
+01C0  0E0F      	MOVLW HIGH(gbl_trisa+D'0')
+01C2  6E48      	MOVWF gbl_tris_reg+D'1'
+01C4  0E92      	MOVLW LOW(gbl_trisa+D'0')
+01C6  6E47      	MOVWF gbl_tris_reg
+01C8  0E01      	MOVLW 0x01
+01CA  6E7E      	MOVWF gbl_ansel
+01CC            label20
+01CC  0E07      	MOVLW 0x07
+01CE  1561      	ANDWF FC_CAL_Ena_00053_arg_Conv_Speed, W, 1
+01D0  6EC0      	MOVWF gbl_adcon2
+01D2  5362      	MOVF FC_CAL_Ena_00053_arg_Vref, F, 1
+01D4  A4D8      	BTFSS STATUS,Z
+01D6  88C1      	BSF gbl_adcon1,4
+01D8  5048      	MOVF gbl_tris_reg+D'1', W
+01DA  6EEA      	MOVWF FSR0H
+01DC  5047      	MOVF gbl_tris_reg, W
+01DE  6EE9      	MOVWF FSR0L
+01E0  50EF      	MOVF INDF0, W
+01E2  6E5B      	MOVWF gbl_old_tris
+01E4  505C      	MOVF gbl_tris_mask, W
+01E6  105B      	IORWF gbl_old_tris, W
+01E8  6F64      	MOVWF CompTempVar2229, 1
+01EA  6EEF      	MOVWF INDF0
+01EC  5160      	MOVF FC_CAL_Ena_00053_arg_Channel, W, 1
+01EE  6F64      	MOVWF CompTempVar2230, 1
+01F0  3764      	RLCF CompTempVar2230, F, 1
+01F2  3764      	RLCF CompTempVar2230, F, 1
+01F4  0EFC      	MOVLW 0xFC
+01F6  1564      	ANDWF CompTempVar2230, W, 1
+01F8  0901      	IORLW 0x01
+01FA  6EC2      	MOVWF gbl_adcon0
+01FC  5163      	MOVF FC_CAL_Ena_00053_arg_T_Charge, W, 1
+01FE  6F7C      	MOVWF delay_us_00000_arg_del, 1
+0200  EC06F000  	CALL delay_us_00000
+0204  0012      	RETURN
+0206            ; } FC_CAL_Enable_ADC function end
+
+	ORG 0x00000206
+0206            FC_CAL_Dis_00055
+0206            ; { FC_CAL_Disable_ADC ; function begin
+0206  5048      	MOVF gbl_tris_reg+D'1', W
+0208  6EEA      	MOVWF FSR0H
+020A  5047      	MOVF gbl_tris_reg, W
+020C  6EE9      	MOVWF FSR0L
+020E  505B      	MOVF gbl_old_tris, W
+0210  6EEF      	MOVWF INDF0
+0212  6A7E      	CLRF gbl_ansel
+0214  6AC2      	CLRF gbl_adcon0
+0216  6A7F      	CLRF gbl_anselh
+0218  0012      	RETURN
+021A            ; } FC_CAL_Disable_ADC function end
+
+	ORG 0x0000021A
+021A            FCD_LCDDis_00061
+021A            ; { FCD_LCDDisplay0_RawSend ; function begin
+021A  9882      	BCF gbl_portc,4
+021C  9A82      	BCF gbl_portc,5
+021E  9C82      	BCF gbl_portc,6
+0220  9E82      	BCF gbl_portc,7
+0222  9082      	BCF gbl_portc,0
+0224  9682      	BCF gbl_portc,3
+0226  3974      	SWAPF FCD_LCDDis_00061_arg_in, W, 1
+0228  0B0F      	ANDLW 0x0F
+022A  6F76      	MOVWF FCD_LCDDis_00061_1_pt, 1
+022C  0E0F      	MOVLW 0x0F
+022E  1776      	ANDWF FCD_LCDDis_00061_1_pt, F, 1
+0230  B176      	BTFSC FCD_LCDDis_00061_1_pt,0, 1
+0232  8882      	BSF gbl_portc,4
+0234  B376      	BTFSC FCD_LCDDis_00061_1_pt,1, 1
+0236  8A82      	BSF gbl_portc,5
+0238  B576      	BTFSC FCD_LCDDis_00061_1_pt,2, 1
+023A  8C82      	BSF gbl_portc,6
+023C  B776      	BTFSC FCD_LCDDis_00061_1_pt,3, 1
+023E  8E82      	BSF gbl_portc,7
+0240  5375      	MOVF FCD_LCDDis_00061_arg_mask, F, 1
+0242  A4D8      	BTFSS STATUS,Z
+0244  8082      	BSF gbl_portc,0
+0246  0E0A      	MOVLW 0x0A
+0248  6F77      	MOVWF delay_10us_00000_arg_del, 1
+024A  EC2EF000  	CALL delay_10us_00000
+024E  8682      	BSF gbl_portc,3
+0250  0E0A      	MOVLW 0x0A
+0252  6F77      	MOVWF delay_10us_00000_arg_del, 1
+0254  EC2EF000  	CALL delay_10us_00000
+0258  9682      	BCF gbl_portc,3
+025A  0E0F      	MOVLW 0x0F
+025C  1574      	ANDWF FCD_LCDDis_00061_arg_in, W, 1
+025E  6F76      	MOVWF FCD_LCDDis_00061_1_pt, 1
+0260  0E0A      	MOVLW 0x0A
+0262  6F77      	MOVWF delay_10us_00000_arg_del, 1
+0264  EC2EF000  	CALL delay_10us_00000
+0268  9882      	BCF gbl_portc,4
+026A  9A82      	BCF gbl_portc,5
+026C  9C82      	BCF gbl_portc,6
+026E  9E82      	BCF gbl_portc,7
+0270  9082      	BCF gbl_portc,0
+0272  9682      	BCF gbl_portc,3
+0274  B176      	BTFSC FCD_LCDDis_00061_1_pt,0, 1
+0276  8882      	BSF gbl_portc,4
+0278  B376      	BTFSC FCD_LCDDis_00061_1_pt,1, 1
+027A  8A82      	BSF gbl_portc,5
+027C  B576      	BTFSC FCD_LCDDis_00061_1_pt,2, 1
+027E  8C82      	BSF gbl_portc,6
+0280  B776      	BTFSC FCD_LCDDis_00061_1_pt,3, 1
+0282  8E82      	BSF gbl_portc,7
+0284  5375      	MOVF FCD_LCDDis_00061_arg_mask, F, 1
+0286  A4D8      	BTFSS STATUS,Z
+0288  8082      	BSF gbl_portc,0
+028A  0E0A      	MOVLW 0x0A
+028C  6F77      	MOVWF delay_10us_00000_arg_del, 1
+028E  EC2EF000  	CALL delay_10us_00000
+0292  8682      	BSF gbl_portc,3
+0294  0E0A      	MOVLW 0x0A
+0296  6F77      	MOVWF delay_10us_00000_arg_del, 1
+0298  EC2EF000  	CALL delay_10us_00000
+029C  9682      	BCF gbl_portc,3
+029E  0E0A      	MOVLW 0x0A
+02A0  6F77      	MOVWF delay_10us_00000_arg_del, 1
+02A2  EC2EF000  	CALL delay_10us_00000
+02A6  0012      	RETURN
+02A8            ; } FCD_LCDDisplay0_RawSend function end
+
+	ORG 0x000002A8
+02A8            FCI_TOSTRI_0003F
+02A8            ; { FCI_TOSTRING ; function begin
+02A8  525F      	MOVF FCI_TOSTRI_0003F_arg_iDst_len, F
+02AA  E103      	BNZ	label21
+02AC  0100      	MOVLB 0x00
+02AE  6B68      	CLRF CompTempVarRet1997, 1
+02B0  0012      	RETURN
+02B2            label21
+02B2  0E10      	MOVLW 0x10
+02B4  0100      	MOVLB 0x00
+02B6  6F65      	MOVWF FCI_TOSTRI_0003F_1_top, 1
+02B8  0E27      	MOVLW 0x27
+02BA  6F66      	MOVWF FCI_TOSTRI_0003F_1_top+D'1', 1
+02BC  6B67      	CLRF FCI_TOSTRI_0003F_1_idx, 1
+02BE  AF61      	BTFSS FCI_TOSTRI_0003F_arg_iSrc1+D'1',7, 1
+02C0  D00F      	BRA	label22
+02C2  5163      	MOVF FCI_TOSTRI_0003F_arg_sDst+D'1', W, 1
+02C4  6EEA      	MOVWF FSR0H
+02C6  5162      	MOVF FCI_TOSTRI_0003F_arg_sDst, W, 1
+02C8  6EE9      	MOVWF FSR0L
+02CA  6B69      	CLRF CompTempVar1999, 1
+02CC  5169      	MOVF CompTempVar1999, W, 1
+02CE  26E9      	ADDWF FSR0L, F
+02D0  0E2D      	MOVLW 0x2D
+02D2  6EEF      	MOVWF INDF0
+02D4  2B67      	INCF FCI_TOSTRI_0003F_1_idx, F, 1
+02D6  1F60      	COMF FCI_TOSTRI_0003F_arg_iSrc1, F, 1
+02D8  1F61      	COMF FCI_TOSTRI_0003F_arg_iSrc1+D'1', F, 1
+02DA  2B60      	INCF FCI_TOSTRI_0003F_arg_iSrc1, F, 1
+02DC  B4D8      	BTFSC STATUS,Z
+02DE  2B61      	INCF FCI_TOSTRI_0003F_arg_iSrc1+D'1', F, 1
+02E0            label22
+02E0  6B64      	CLRF FCI_TOSTRI_0003F_1_tmp1, 1
+02E2  5360      	MOVF FCI_TOSTRI_0003F_arg_iSrc1, F, 1
+02E4  E106      	BNZ	label23
+02E6  5361      	MOVF FCI_TOSTRI_0003F_arg_iSrc1+D'1', F, 1
+02E8  E104      	BNZ	label23
+02EA  0E01      	MOVLW 0x01
+02EC  6F64      	MOVWF FCI_TOSTRI_0003F_1_tmp1, 1
+02EE  6F65      	MOVWF FCI_TOSTRI_0003F_1_top, 1
+02F0  6B66      	CLRF FCI_TOSTRI_0003F_1_top+D'1', 1
+02F2            label23
+02F2  505F      	MOVF FCI_TOSTRI_0003F_arg_iDst_len, W
+02F4  6167      	CPFSLT FCI_TOSTRI_0003F_1_idx, 1
+02F6  D042      	BRA	label27
+02F8  0E00      	MOVLW 0x00
+02FA  6565      	CPFSGT FCI_TOSTRI_0003F_1_top, 1
+02FC  6766      	TSTFSZ FCI_TOSTRI_0003F_1_top+D'1', 1
+02FE  D001      	BRA	label24
+0300  D03D      	BRA	label27
+0302            label24
+0302  5165      	MOVF FCI_TOSTRI_0003F_1_top, W, 1
+0304  5D60      	SUBWF FCI_TOSTRI_0003F_arg_iSrc1, W, 1
+0306  5166      	MOVF FCI_TOSTRI_0003F_1_top+D'1', W, 1
+0308  6361      	CPFSEQ FCI_TOSTRI_0003F_arg_iSrc1+D'1', 1
+030A  5D61      	SUBWF FCI_TOSTRI_0003F_arg_iSrc1+D'1', W, 1
+030C  E202      	BC	label25
+030E  5364      	MOVF FCI_TOSTRI_0003F_1_tmp1, F, 1
+0310  E027      	BZ	label26
+0312            label25
+0312  5160      	MOVF FCI_TOSTRI_0003F_arg_iSrc1, W, 1
+0314  6F69      	MOVWF __div_16_1_00003_arg_a, 1
+0316  5161      	MOVF FCI_TOSTRI_0003F_arg_iSrc1+D'1', W, 1
+0318  6F6A      	MOVWF __div_16_1_00003_arg_a+D'1', 1
+031A  5165      	MOVF FCI_TOSTRI_0003F_1_top, W, 1
+031C  6F6B      	MOVWF __div_16_1_00003_arg_b, 1
+031E  5166      	MOVF FCI_TOSTRI_0003F_1_top+D'1', W, 1
+0320  6F6C      	MOVWF __div_16_1_00003_arg_b+D'1', 1
+0322  EC94F000  	CALL __div_16_1_00003
+0326  5170      	MOVF CompTempVarRet178, W, 1
+0328  6F64      	MOVWF FCI_TOSTRI_0003F_1_tmp1, 1
+032A  5164      	MOVF FCI_TOSTRI_0003F_1_tmp1, W, 1
+032C  0F30      	ADDLW 0x30
+032E  6F69      	MOVWF CompTempVar2003, 1
+0330  5163      	MOVF FCI_TOSTRI_0003F_arg_sDst+D'1', W, 1
+0332  6EEA      	MOVWF FSR0H
+0334  5162      	MOVF FCI_TOSTRI_0003F_arg_sDst, W, 1
+0336  2567      	ADDWF FCI_TOSTRI_0003F_1_idx, W, 1
+0338  6EE9      	MOVWF FSR0L
+033A  5169      	MOVF CompTempVar2003, W, 1
+033C  6EEF      	MOVWF INDF0
+033E  2B67      	INCF FCI_TOSTRI_0003F_1_idx, F, 1
+0340  5165      	MOVF FCI_TOSTRI_0003F_1_top, W, 1
+0342  0364      	MULWF FCI_TOSTRI_0003F_1_tmp1, 1
+0344  50F3      	MOVF PRODL, W
+0346  6F69      	MOVWF CompTempVar2004, 1
+0348  50F4      	MOVF PRODH, W
+034A  6F6A      	MOVWF CompTempVar2005, 1
+034C  5166      	MOVF FCI_TOSTRI_0003F_1_top+D'1', W, 1
+034E  0364      	MULWF FCI_TOSTRI_0003F_1_tmp1, 1
+0350  50F3      	MOVF PRODL, W
+0352  276A      	ADDWF CompTempVar2005, F, 1
+0354  5169      	MOVF CompTempVar2004, W, 1
+0356  5F60      	SUBWF FCI_TOSTRI_0003F_arg_iSrc1, F, 1
+0358  516A      	MOVF CompTempVar2005, W, 1
+035A  5B61      	SUBWFB FCI_TOSTRI_0003F_arg_iSrc1+D'1', F, 1
+035C  0E01      	MOVLW 0x01
+035E  6F64      	MOVWF FCI_TOSTRI_0003F_1_tmp1, 1
+0360            label26
+0360  5165      	MOVF FCI_TOSTRI_0003F_1_top, W, 1
+0362  6F69      	MOVWF __div_16_1_00003_arg_a, 1
+0364  5166      	MOVF FCI_TOSTRI_0003F_1_top+D'1', W, 1
+0366  6F6A      	MOVWF __div_16_1_00003_arg_a+D'1', 1
+0368  0E0A      	MOVLW 0x0A
+036A  6F6B      	MOVWF __div_16_1_00003_arg_b, 1
+036C  6B6C      	CLRF __div_16_1_00003_arg_b+D'1', 1
+036E  EC94F000  	CALL __div_16_1_00003
+0372  5170      	MOVF CompTempVarRet178, W, 1
+0374  6F65      	MOVWF FCI_TOSTRI_0003F_1_top, 1
+0376  5171      	MOVF CompTempVarRet178+D'1', W, 1
+0378  6F66      	MOVWF FCI_TOSTRI_0003F_1_top+D'1', 1
+037A  D7BB      	BRA	label23
+037C            label27
+037C  505F      	MOVF FCI_TOSTRI_0003F_arg_iDst_len, W
+037E  6167      	CPFSLT FCI_TOSTRI_0003F_1_idx, 1
+0380  D007      	BRA	label28
+0382  5163      	MOVF FCI_TOSTRI_0003F_arg_sDst+D'1', W, 1
+0384  6EEA      	MOVWF FSR0H
+0386  5162      	MOVF FCI_TOSTRI_0003F_arg_sDst, W, 1
+0388  2567      	ADDWF FCI_TOSTRI_0003F_1_idx, W, 1
+038A  6EE9      	MOVWF FSR0L
+038C  0E00      	MOVLW 0x00
+038E  6EEF      	MOVWF INDF0
+0390            label28
+0390  5167      	MOVF FCI_TOSTRI_0003F_1_idx, W, 1
+0392  6F68      	MOVWF CompTempVarRet1997, 1
+0394  0012      	RETURN
+0396            ; } FCI_TOSTRING function end
+
+	ORG 0x00000396
+0396            FCI_SHEAD_00000
+0396            ; { FCI_SHEAD ; function begin
+0396  6B74      	CLRF FCI_SHEAD_00000_1_len, 1
+0398  5171      	MOVF FCI_SHEAD_00000_arg_sDst, W, 1
+039A  636E      	CPFSEQ FCI_SHEAD_00000_arg_sSrc2, 1
+039C  D08A      	BRA	label40
+039E  5172      	MOVF FCI_SHEAD_00000_arg_sDst+D'1', W, 1
+03A0  636F      	CPFSEQ FCI_SHEAD_00000_arg_sSrc2+D'1', 1
+03A2  D087      	BRA	label40
+03A4  6B75      	CLRF FCI_SHEAD_00000_1_strt, 1
+03A6            label29
+03A6  505F      	MOVF FCI_SHEAD_00000_arg_iSrc1_len, W
+03A8  6175      	CPFSLT FCI_SHEAD_00000_1_strt, 1
+03AA  D009      	BRA	label30
+03AC  5161      	MOVF FCI_SHEAD_00000_arg_sSrc1+D'1', W, 1
+03AE  6EEA      	MOVWF FSR0H
+03B0  5160      	MOVF FCI_SHEAD_00000_arg_sSrc1, W, 1
+03B2  2575      	ADDWF FCI_SHEAD_00000_1_strt, W, 1
+03B4  6EE9      	MOVWF FSR0L
+03B6  52EF      	MOVF INDF0, F
+03B8  E002      	BZ	label30
+03BA  2B75      	INCF FCI_SHEAD_00000_1_strt, F, 1
+03BC  D7F4      	BRA	label29
+03BE            label30
+03BE  5173      	MOVF FCI_SHEAD_00000_arg_iDst_len, W, 1
+03C0  6175      	CPFSLT FCI_SHEAD_00000_1_strt, 1
+03C2  D056      	BRA	label38
+03C4  6B74      	CLRF FCI_SHEAD_00000_1_len, 1
+03C6            label31
+03C6  5170      	MOVF FCI_SHEAD_00000_arg_iSrc2_len, W, 1
+03C8  6174      	CPFSLT FCI_SHEAD_00000_1_len, 1
+03CA  D009      	BRA	label32
+03CC  516F      	MOVF FCI_SHEAD_00000_arg_sSrc2+D'1', W, 1
+03CE  6EEA      	MOVWF FSR0H
+03D0  516E      	MOVF FCI_SHEAD_00000_arg_sSrc2, W, 1
+03D2  2574      	ADDWF FCI_SHEAD_00000_1_len, W, 1
+03D4  6EE9      	MOVWF FSR0L
+03D6  52EF      	MOVF INDF0, F
+03D8  E002      	BZ	label32
+03DA  2B74      	INCF FCI_SHEAD_00000_1_len, F, 1
+03DC  D7F4      	BRA	label31
+03DE            label32
+03DE  5175      	MOVF FCI_SHEAD_00000_1_strt, W, 1
+03E0  5D73      	SUBWF FCI_SHEAD_00000_arg_iDst_len, W, 1
+03E2  6F76      	MOVWF CompTempVar2098, 1
+03E4  5174      	MOVF FCI_SHEAD_00000_1_len, W, 1
+03E6  6176      	CPFSLT CompTempVar2098, 1
+03E8  D003      	BRA	label33
+03EA  5175      	MOVF FCI_SHEAD_00000_1_strt, W, 1
+03EC  5D73      	SUBWF FCI_SHEAD_00000_arg_iDst_len, W, 1
+03EE  6F74      	MOVWF FCI_SHEAD_00000_1_len, 1
+03F0            label33
+03F0  5174      	MOVF FCI_SHEAD_00000_1_len, W, 1
+03F2  2575      	ADDWF FCI_SHEAD_00000_1_strt, W, 1
+03F4  6F70      	MOVWF FCI_SHEAD_00000_arg_iSrc2_len, 1
+03F6  5174      	MOVF FCI_SHEAD_00000_1_len, W, 1
+03F8  6F75      	MOVWF FCI_SHEAD_00000_1_strt, 1
+03FA            label34
+03FA  0E00      	MOVLW 0x00
+03FC  6575      	CPFSGT FCI_SHEAD_00000_1_strt, 1
+03FE  D014      	BRA	label35
+0400  0775      	DECF FCI_SHEAD_00000_1_strt, F, 1
+0402  0770      	DECF FCI_SHEAD_00000_arg_iSrc2_len, F, 1
+0404  516F      	MOVF FCI_SHEAD_00000_arg_sSrc2+D'1', W, 1
+0406  6EEA      	MOVWF FSR0H
+0408  516E      	MOVF FCI_SHEAD_00000_arg_sSrc2, W, 1
+040A  6EE9      	MOVWF FSR0L
+040C  5175      	MOVF FCI_SHEAD_00000_1_strt, W, 1
+040E  6F77      	MOVWF CompTempVar2105, 1
+0410  5177      	MOVF CompTempVar2105, W, 1
+0412  26E9      	ADDWF FSR0L, F
+0414  50EF      	MOVF INDF0, W
+0416  6F78      	MOVWF CompTempVar2106, 1
+0418  5172      	MOVF FCI_SHEAD_00000_arg_sDst+D'1', W, 1
+041A  6EEA      	MOVWF FSR0H
+041C  5171      	MOVF FCI_SHEAD_00000_arg_sDst, W, 1
+041E  2570      	ADDWF FCI_SHEAD_00000_arg_iSrc2_len, W, 1
+0420  6EE9      	MOVWF FSR0L
+0422  5178      	MOVF CompTempVar2106, W, 1
+0424  6EEF      	MOVWF INDF0
+0426  D7E9      	BRA	label34
+0428            label35
+0428  6B75      	CLRF FCI_SHEAD_00000_1_strt, 1
+042A            label36
+042A  505F      	MOVF FCI_SHEAD_00000_arg_iSrc1_len, W
+042C  6175      	CPFSLT FCI_SHEAD_00000_1_strt, 1
+042E  D01D      	BRA	label37
+0430  5173      	MOVF FCI_SHEAD_00000_arg_iDst_len, W, 1
+0432  6175      	CPFSLT FCI_SHEAD_00000_1_strt, 1
+0434  D01A      	BRA	label37
+0436  5161      	MOVF FCI_SHEAD_00000_arg_sSrc1+D'1', W, 1
+0438  6EEA      	MOVWF FSR0H
+043A  5160      	MOVF FCI_SHEAD_00000_arg_sSrc1, W, 1
+043C  2575      	ADDWF FCI_SHEAD_00000_1_strt, W, 1
+043E  6EE9      	MOVWF FSR0L
+0440  52EF      	MOVF INDF0, F
+0442  E013      	BZ	label37
+0444  5161      	MOVF FCI_SHEAD_00000_arg_sSrc1+D'1', W, 1
+0446  6EEA      	MOVWF FSR0H
+0448  5160      	MOVF FCI_SHEAD_00000_arg_sSrc1, W, 1
+044A  6EE9      	MOVWF FSR0L
+044C  5175      	MOVF FCI_SHEAD_00000_1_strt, W, 1
+044E  6F77      	MOVWF CompTempVar2109, 1
+0450  5177      	MOVF CompTempVar2109, W, 1
+0452  26E9      	ADDWF FSR0L, F
+0454  50EF      	MOVF INDF0, W
+0456  6F78      	MOVWF CompTempVar2110, 1
+0458  5172      	MOVF FCI_SHEAD_00000_arg_sDst+D'1', W, 1
+045A  6EEA      	MOVWF FSR0H
+045C  5171      	MOVF FCI_SHEAD_00000_arg_sDst, W, 1
+045E  2575      	ADDWF FCI_SHEAD_00000_1_strt, W, 1
+0460  6EE9      	MOVWF FSR0L
+0462  5178      	MOVF CompTempVar2110, W, 1
+0464  6EEF      	MOVWF INDF0
+0466  2B75      	INCF FCI_SHEAD_00000_1_strt, F, 1
+0468  D7E0      	BRA	label36
+046A            label37
+046A  5175      	MOVF FCI_SHEAD_00000_1_strt, W, 1
+046C  2774      	ADDWF FCI_SHEAD_00000_1_len, F, 1
+046E  D075      	BRA	label45
+0470            label38
+0470  6B74      	CLRF FCI_SHEAD_00000_1_len, 1
+0472            label39
+0472  505F      	MOVF FCI_SHEAD_00000_arg_iSrc1_len, W
+0474  6174      	CPFSLT FCI_SHEAD_00000_1_len, 1
+0476  D071      	BRA	label45
+0478  5173      	MOVF FCI_SHEAD_00000_arg_iDst_len, W, 1
+047A  6174      	CPFSLT FCI_SHEAD_00000_1_len, 1
+047C  D06E      	BRA	label45
+047E  5161      	MOVF FCI_SHEAD_00000_arg_sSrc1+D'1', W, 1
+0480  6EEA      	MOVWF FSR0H
+0482  5160      	MOVF FCI_SHEAD_00000_arg_sSrc1, W, 1
+0484  2574      	ADDWF FCI_SHEAD_00000_1_len, W, 1
+0486  6EE9      	MOVWF FSR0L
+0488  52EF      	MOVF INDF0, F
+048A  E067      	BZ	label45
+048C  5161      	MOVF FCI_SHEAD_00000_arg_sSrc1+D'1', W, 1
+048E  6EEA      	MOVWF FSR0H
+0490  5160      	MOVF FCI_SHEAD_00000_arg_sSrc1, W, 1
+0492  6EE9      	MOVWF FSR0L
+0494  5174      	MOVF FCI_SHEAD_00000_1_len, W, 1
+0496  6F76      	MOVWF CompTempVar2117, 1
+0498  5176      	MOVF CompTempVar2117, W, 1
+049A  26E9      	ADDWF FSR0L, F
+049C  50EF      	MOVF INDF0, W
+049E  6F77      	MOVWF CompTempVar2118, 1
+04A0  5172      	MOVF FCI_SHEAD_00000_arg_sDst+D'1', W, 1
+04A2  6EEA      	MOVWF FSR0H
+04A4  5171      	MOVF FCI_SHEAD_00000_arg_sDst, W, 1
+04A6  2574      	ADDWF FCI_SHEAD_00000_1_len, W, 1
+04A8  6EE9      	MOVWF FSR0L
+04AA  5177      	MOVF CompTempVar2118, W, 1
+04AC  6EEF      	MOVWF INDF0
+04AE  2B74      	INCF FCI_SHEAD_00000_1_len, F, 1
+04B0  D7E0      	BRA	label39
+04B2            label40
+04B2  6B74      	CLRF FCI_SHEAD_00000_1_len, 1
+04B4            label41
+04B4  505F      	MOVF FCI_SHEAD_00000_arg_iSrc1_len, W
+04B6  6174      	CPFSLT FCI_SHEAD_00000_1_len, 1
+04B8  D01D      	BRA	label42
+04BA  5173      	MOVF FCI_SHEAD_00000_arg_iDst_len, W, 1
+04BC  6174      	CPFSLT FCI_SHEAD_00000_1_len, 1
+04BE  D01A      	BRA	label42
+04C0  5161      	MOVF FCI_SHEAD_00000_arg_sSrc1+D'1', W, 1
+04C2  6EEA      	MOVWF FSR0H
+04C4  5160      	MOVF FCI_SHEAD_00000_arg_sSrc1, W, 1
+04C6  2574      	ADDWF FCI_SHEAD_00000_1_len, W, 1
+04C8  6EE9      	MOVWF FSR0L
+04CA  52EF      	MOVF INDF0, F
+04CC  E013      	BZ	label42
+04CE  5161      	MOVF FCI_SHEAD_00000_arg_sSrc1+D'1', W, 1
+04D0  6EEA      	MOVWF FSR0H
+04D2  5160      	MOVF FCI_SHEAD_00000_arg_sSrc1, W, 1
+04D4  6EE9      	MOVWF FSR0L
+04D6  5174      	MOVF FCI_SHEAD_00000_1_len, W, 1
+04D8  6F76      	MOVWF CompTempVar2125, 1
+04DA  5176      	MOVF CompTempVar2125, W, 1
+04DC  26E9      	ADDWF FSR0L, F
+04DE  50EF      	MOVF INDF0, W
+04E0  6F77      	MOVWF CompTempVar2126, 1
+04E2  5172      	MOVF FCI_SHEAD_00000_arg_sDst+D'1', W, 1
+04E4  6EEA      	MOVWF FSR0H
+04E6  5171      	MOVF FCI_SHEAD_00000_arg_sDst, W, 1
+04E8  2574      	ADDWF FCI_SHEAD_00000_1_len, W, 1
+04EA  6EE9      	MOVWF FSR0L
+04EC  5177      	MOVF CompTempVar2126, W, 1
+04EE  6EEF      	MOVWF INDF0
+04F0  2B74      	INCF FCI_SHEAD_00000_1_len, F, 1
+04F2  D7E0      	BRA	label41
+04F4            label42
+04F4  5173      	MOVF FCI_SHEAD_00000_arg_iDst_len, W, 1
+04F6  6174      	CPFSLT FCI_SHEAD_00000_1_len, 1
+04F8  D030      	BRA	label45
+04FA  6B77      	CLRF CompTempVar2132, 1
+04FC  5174      	MOVF FCI_SHEAD_00000_1_len, W, 1
+04FE  2571      	ADDWF FCI_SHEAD_00000_arg_sDst, W, 1
+0500  6F76      	MOVWF CompTempVar2131, 1
+0502  5172      	MOVF FCI_SHEAD_00000_arg_sDst+D'1', W, 1
+0504  2377      	ADDWFC CompTempVar2132, F, 1
+0506  5176      	MOVF CompTempVar2131, W, 1
+0508  6F60      	MOVWF FCI_SHEAD_00000_arg_sSrc1, 1
+050A  5177      	MOVF CompTempVar2132, W, 1
+050C  6F61      	MOVWF FCI_SHEAD_00000_arg_sSrc1+D'1', 1
+050E  5174      	MOVF FCI_SHEAD_00000_1_len, W, 1
+0510  5D73      	SUBWF FCI_SHEAD_00000_arg_iDst_len, W, 1
+0512  6E5F      	MOVWF FCI_SHEAD_00000_arg_iSrc1_len
+0514  6B75      	CLRF FCI_SHEAD_00000_1_strt, 1
+0516            label43
+0516  5170      	MOVF FCI_SHEAD_00000_arg_iSrc2_len, W, 1
+0518  6175      	CPFSLT FCI_SHEAD_00000_1_strt, 1
+051A  D01D      	BRA	label44
+051C  505F      	MOVF FCI_SHEAD_00000_arg_iSrc1_len, W
+051E  6175      	CPFSLT FCI_SHEAD_00000_1_strt, 1
+0520  D01A      	BRA	label44
+0522  516F      	MOVF FCI_SHEAD_00000_arg_sSrc2+D'1', W, 1
+0524  6EEA      	MOVWF FSR0H
+0526  516E      	MOVF FCI_SHEAD_00000_arg_sSrc2, W, 1
+0528  2575      	ADDWF FCI_SHEAD_00000_1_strt, W, 1
+052A  6EE9      	MOVWF FSR0L
+052C  52EF      	MOVF INDF0, F
+052E  E013      	BZ	label44
+0530  516F      	MOVF FCI_SHEAD_00000_arg_sSrc2+D'1', W, 1
+0532  6EEA      	MOVWF FSR0H
+0534  516E      	MOVF FCI_SHEAD_00000_arg_sSrc2, W, 1
+0536  6EE9      	MOVWF FSR0L
+0538  5175      	MOVF FCI_SHEAD_00000_1_strt, W, 1
+053A  6F76      	MOVWF CompTempVar2135, 1
+053C  5176      	MOVF CompTempVar2135, W, 1
+053E  26E9      	ADDWF FSR0L, F
+0540  50EF      	MOVF INDF0, W
+0542  6F77      	MOVWF CompTempVar2136, 1
+0544  5161      	MOVF FCI_SHEAD_00000_arg_sSrc1+D'1', W, 1
+0546  6EEA      	MOVWF FSR0H
+0548  5160      	MOVF FCI_SHEAD_00000_arg_sSrc1, W, 1
+054A  2575      	ADDWF FCI_SHEAD_00000_1_strt, W, 1
+054C  6EE9      	MOVWF FSR0L
+054E  5177      	MOVF CompTempVar2136, W, 1
+0550  6EEF      	MOVWF INDF0
+0552  2B75      	INCF FCI_SHEAD_00000_1_strt, F, 1
+0554  D7E0      	BRA	label43
+0556            label44
+0556  5175      	MOVF FCI_SHEAD_00000_1_strt, W, 1
+0558  2774      	ADDWF FCI_SHEAD_00000_1_len, F, 1
+055A            label45
+055A  5173      	MOVF FCI_SHEAD_00000_arg_iDst_len, W, 1
+055C  6174      	CPFSLT FCI_SHEAD_00000_1_len, 1
+055E  0012      	RETURN
+0560  5172      	MOVF FCI_SHEAD_00000_arg_sDst+D'1', W, 1
+0562  6EEA      	MOVWF FSR0H
+0564  5171      	MOVF FCI_SHEAD_00000_arg_sDst, W, 1
+0566  2574      	ADDWF FCI_SHEAD_00000_1_len, W, 1
+0568  6EE9      	MOVWF FSR0L
+056A  0E00      	MOVLW 0x00
+056C  6EEF      	MOVWF INDF0
+056E  0012      	RETURN
+0570            ; } FCI_SHEAD function end
+
+	ORG 0x00000570
+0570            FCI_SCOPY_00000
+0570            ; { FCI_SCOPY ; function begin
+0570  6B76      	CLRF FCI_SCOPY_00000_1_len, 1
+0572            label46
+0572  505F      	MOVF FCI_SCOPY_00000_arg_iSrc_len, W
+0574  6176      	CPFSLT FCI_SCOPY_00000_1_len, 1
+0576  D01D      	BRA	label47
+0578  5175      	MOVF FCI_SCOPY_00000_arg_iDst_len, W, 1
+057A  6176      	CPFSLT FCI_SCOPY_00000_1_len, 1
+057C  D01A      	BRA	label47
+057E  5161      	MOVF FCI_SCOPY_00000_arg_sSrc+D'1', W, 1
+0580  6EEA      	MOVWF FSR0H
+0582  5160      	MOVF FCI_SCOPY_00000_arg_sSrc, W, 1
+0584  2576      	ADDWF FCI_SCOPY_00000_1_len, W, 1
+0586  6EE9      	MOVWF FSR0L
+0588  52EF      	MOVF INDF0, F
+058A  E013      	BZ	label47
+058C  5161      	MOVF FCI_SCOPY_00000_arg_sSrc+D'1', W, 1
+058E  6EEA      	MOVWF FSR0H
+0590  5160      	MOVF FCI_SCOPY_00000_arg_sSrc, W, 1
+0592  6EE9      	MOVWF FSR0L
+0594  5176      	MOVF FCI_SCOPY_00000_1_len, W, 1
+0596  6F77      	MOVWF CompTempVar2144, 1
+0598  5177      	MOVF CompTempVar2144, W, 1
+059A  26E9      	ADDWF FSR0L, F
+059C  50EF      	MOVF INDF0, W
+059E  6F78      	MOVWF CompTempVar2145, 1
+05A0  5174      	MOVF FCI_SCOPY_00000_arg_sDst+D'1', W, 1
+05A2  6EEA      	MOVWF FSR0H
+05A4  5173      	MOVF FCI_SCOPY_00000_arg_sDst, W, 1
+05A6  2576      	ADDWF FCI_SCOPY_00000_1_len, W, 1
+05A8  6EE9      	MOVWF FSR0L
+05AA  5178      	MOVF CompTempVar2145, W, 1
+05AC  6EEF      	MOVWF INDF0
+05AE  2B76      	INCF FCI_SCOPY_00000_1_len, F, 1
+05B0  D7E0      	BRA	label46
+05B2            label47
+05B2  5175      	MOVF FCI_SCOPY_00000_arg_iDst_len, W, 1
+05B4  6176      	CPFSLT FCI_SCOPY_00000_1_len, 1
+05B6  0012      	RETURN
+05B8  5174      	MOVF FCI_SCOPY_00000_arg_sDst+D'1', W, 1
+05BA  6EEA      	MOVWF FSR0H
+05BC  5173      	MOVF FCI_SCOPY_00000_arg_sDst, W, 1
+05BE  2576      	ADDWF FCI_SCOPY_00000_1_len, W, 1
+05C0  6EE9      	MOVWF FSR0L
+05C2  0E00      	MOVLW 0x00
+05C4  6EEF      	MOVWF INDF0
+05C6  0012      	RETURN
+05C8            ; } FCI_SCOPY function end
+
+	ORG 0x000005C8
+05C8            FCD_LCDDis_00050
+05C8            ; { FCD_LCDDisplay0_Clear ; function begin
+05C8  0E01      	MOVLW 0x01
+05CA  0100      	MOVLB 0x00
+05CC  6F74      	MOVWF FCD_LCDDis_00061_arg_in, 1
+05CE  6B75      	CLRF FCD_LCDDis_00061_arg_mask, 1
+05D0  EC0DF001  	CALL FCD_LCDDis_00061
+05D4  0E02      	MOVLW 0x02
+05D6  6F61      	MOVWF Wdt_Delay__00034_arg_delay, 1
+05D8  ECAFF000  	CALL Wdt_Delay__00034
+05DC  0E02      	MOVLW 0x02
+05DE  6F74      	MOVWF FCD_LCDDis_00061_arg_in, 1
+05E0  6B75      	CLRF FCD_LCDDis_00061_arg_mask, 1
+05E2  EC0DF001  	CALL FCD_LCDDis_00061
+05E6  0E02      	MOVLW 0x02
+05E8  6F61      	MOVWF Wdt_Delay__00034_arg_delay, 1
+05EA  ECAFF000  	CALL Wdt_Delay__00034
+05EE  0012      	RETURN
+05F0            ; } FCD_LCDDisplay0_Clear function end
+
+	ORG 0x000005F0
+05F0            FCD_LCDDis_0004C
+05F0            ; { FCD_LCDDisplay0_PrintString ; function begin
+05F0  0100      	MOVLB 0x00
+05F2  6B73      	CLRF FCD_LCDDis_0004C_1_idx, 1
+05F4  6B73      	CLRF FCD_LCDDis_0004C_1_idx, 1
+05F6            label48
+05F6  505F      	MOVF FCD_LCDDis_0004C_arg_MSZ_String, W
+05F8  6173      	CPFSLT FCD_LCDDis_0004C_1_idx, 1
+05FA  0012      	RETURN
+05FC  5161      	MOVF FCD_LCDDis_0004C_arg_String+D'1', W, 1
+05FE  6EEA      	MOVWF FSR0H
+0600  5160      	MOVF FCD_LCDDis_0004C_arg_String, W, 1
+0602  2573      	ADDWF FCD_LCDDis_0004C_1_idx, W, 1
+0604  6EE9      	MOVWF FSR0L
+0606  52EF      	MOVF INDF0, F
+0608  B4D8      	BTFSC STATUS,Z
+060A  0012      	RETURN
+060C  5161      	MOVF FCD_LCDDis_0004C_arg_String+D'1', W, 1
+060E  6EEA      	MOVWF FSR0H
+0610  5160      	MOVF FCD_LCDDis_0004C_arg_String, W, 1
+0612  2573      	ADDWF FCD_LCDDis_0004C_1_idx, W, 1
+0614  6EE9      	MOVWF FSR0L
+0616  50EF      	MOVF INDF0, W
+0618  6F74      	MOVWF FCD_LCDDis_00061_arg_in, 1
+061A  0E10      	MOVLW 0x10
+061C  6F75      	MOVWF FCD_LCDDis_00061_arg_mask, 1
+061E  EC0DF001  	CALL FCD_LCDDis_00061
+0622  2B73      	INCF FCD_LCDDis_0004C_1_idx, F, 1
+0624  D7E8      	BRA	label48
+0626            ; } FCD_LCDDisplay0_PrintString function end
+
+	ORG 0x00000626
+0626            FCD_LCDDis_0004B
+0626            ; { FCD_LCDDisplay0_Cursor ; function begin
+0626  5360      	MOVF FCD_LCDDis_0004B_arg_y, F, 1
+0628  E103      	BNZ	label49
+062A  0E80      	MOVLW 0x80
+062C  6F60      	MOVWF FCD_LCDDis_0004B_arg_y, 1
+062E  D002      	BRA	label50
+0630            label49
+0630  0EC0      	MOVLW 0xC0
+0632  6F60      	MOVWF FCD_LCDDis_0004B_arg_y, 1
+0634            label50
+0634  505F      	MOVF FCD_LCDDis_0004B_arg_x, W
+0636  2560      	ADDWF FCD_LCDDis_0004B_arg_y, W, 1
+0638  6F74      	MOVWF FCD_LCDDis_00061_arg_in, 1
+063A  6B75      	CLRF FCD_LCDDis_00061_arg_mask, 1
+063C  EC0DF001  	CALL FCD_LCDDis_00061
+0640  0E02      	MOVLW 0x02
+0642  6F61      	MOVWF Wdt_Delay__00034_arg_delay, 1
+0644  ECAFF000  	CALL Wdt_Delay__00034
+0648  0012      	RETURN
+064A            ; } FCD_LCDDisplay0_Cursor function end
+
+	ORG 0x0000064A
+064A            FCD_ADC0_R_0004D
+064A            ; { FCD_ADC0_ReadAsByte ; function begin
+064A  0100      	MOVLB 0x00
+064C  6B60      	CLRF FC_CAL_Ena_00053_arg_Channel, 1
+064E  0E03      	MOVLW 0x03
+0650  6F61      	MOVWF FC_CAL_Ena_00053_arg_Conv_Speed, 1
+0652  6B62      	CLRF FC_CAL_Ena_00053_arg_Vref, 1
+0654  0E28      	MOVLW 0x28
+0656  6F63      	MOVWF FC_CAL_Ena_00053_arg_T_Charge, 1
+0658  ECDBF000  	CALL FC_CAL_Ena_00053
+065C  6B60      	CLRF FC_CAL_Sam_00054_arg_Sample_Mode, 1
+065E  ECBAF000  	CALL FC_CAL_Sam_00054
+0662  5163      	MOVF CompTempVarRet2231, W, 1
+0664  6E5F      	MOVWF FCD_ADC0_R_0004D_1_retVal
+0666  EC03F001  	CALL FC_CAL_Dis_00055
+066A  505F      	MOVF FCD_ADC0_R_0004D_1_retVal, W
+066C  6F60      	MOVWF CompTempVarRet2215, 1
+066E  0012      	RETURN
+0670            ; } FCD_ADC0_ReadAsByte function end
+
+	ORG 0x00000670
+0670            FCM_Light__00052
+0670            ; { FCM_Light_Control ; function begin
+0670  B056      	BTFSC gbl_FCV_FLAG6,0
+0672  0012      	RETURN
+0674  ECE4F002  	CALL FCD_LCDDis_00050
+0678  6A5F      	CLRF FCD_LCDDis_0004B_arg_x
+067A  6B60      	CLRF FCD_LCDDis_0004B_arg_y, 1
+067C  EC13F003  	CALL FCD_LCDDis_0004B
+0680  0E20      	MOVLW 0x20
+0682  6F68      	MOVWF CompTempVar2226+D'6', 1
+0684  0E3C      	MOVLW 0x3C
+0686  6F62      	MOVWF CompTempVar2226, 1
+0688  0E3E      	MOVLW 0x3E
+068A  6F70      	MOVWF CompTempVar2226+D'14', 1
+068C  0E43      	MOVLW 0x43
+068E  6F69      	MOVWF CompTempVar2226+D'7', 1
+0690  0E4C      	MOVLW 0x4C
+0692  6F63      	MOVWF CompTempVar2226+D'1', 1
+0694  0E67      	MOVLW 0x67
+0696  6F65      	MOVWF CompTempVar2226+D'3', 1
+0698  0E68      	MOVLW 0x68
+069A  6F66      	MOVWF CompTempVar2226+D'4', 1
+069C  0E69      	MOVLW 0x69
+069E  6F64      	MOVWF CompTempVar2226+D'2', 1
+06A0  0E6C      	MOVLW 0x6C
+06A2  6F6F      	MOVWF CompTempVar2226+D'13', 1
+06A4  0E6E      	MOVLW 0x6E
+06A6  6F6B      	MOVWF CompTempVar2226+D'9', 1
+06A8  0E6F      	MOVLW 0x6F
+06AA  6F6A      	MOVWF CompTempVar2226+D'8', 1
+06AC  6F6E      	MOVWF CompTempVar2226+D'12', 1
+06AE  0E72      	MOVLW 0x72
+06B0  6F6D      	MOVWF CompTempVar2226+D'11', 1
+06B2  0E74      	MOVLW 0x74
+06B4  6F67      	MOVWF CompTempVar2226+D'5', 1
+06B6  6F6C      	MOVWF CompTempVar2226+D'10', 1
+06B8  6B71      	CLRF CompTempVar2226+D'15', 1
+06BA  0E00      	MOVLW HIGH(CompTempVar2226+D'0')
+06BC  6F61      	MOVWF FCD_LCDDis_0004C_arg_String+D'1', 1
+06BE  0E62      	MOVLW LOW(CompTempVar2226+D'0')
+06C0  6F60      	MOVWF FCD_LCDDis_0004C_arg_String, 1
+06C2  0E0F      	MOVLW 0x0F
+06C4  6E5F      	MOVWF FCD_LCDDis_0004C_arg_MSZ_String
+06C6  ECF8F002  	CALL FCD_LCDDis_0004C
+06CA  0E14      	MOVLW 0x14
+06CC  6F63      	MOVWF delay_ms_00000_arg_del, 1
+06CE  EC0AF000  	CALL delay_ms_00000
+06D2  8056      	BSF gbl_FCV_FLAG6,0
+06D4  0012      	RETURN
+06D6            ; } FCM_Light_Control function end
+
+	ORG 0x000006D6
+06D6            FCM_FanCon_0004A
+06D6            ; { FCM_FanControl ; function begin
+06D6  BA52      	BTFSC gbl_FCV_FLAG3,5
+06D8  D031      	BRA	label51
+06DA  6A5F      	CLRF FCD_LCDDis_0004B_arg_x
+06DC  0100      	MOVLB 0x00
+06DE  6B60      	CLRF FCD_LCDDis_0004B_arg_y, 1
+06E0  EC13F003  	CALL FCD_LCDDis_0004B
+06E4  0E20      	MOVLW 0x20
+06E6  6F66      	MOVWF CompTempVar2179+D'4', 1
+06E8  6F6D      	MOVWF CompTempVar2179+D'11', 1
+06EA  0E2E      	MOVLW 0x2E
+06EC  6F6C      	MOVWF CompTempVar2179+D'10', 1
+06EE  0E3C      	MOVLW 0x3C
+06F0  6F62      	MOVWF CompTempVar2179, 1
+06F2  0E3E      	MOVLW 0x3E
+06F4  6F71      	MOVWF CompTempVar2179+D'15', 1
+06F6  0E43      	MOVLW 0x43
+06F8  6F67      	MOVWF CompTempVar2179+D'5', 1
+06FA  0E46      	MOVLW 0x46
+06FC  6F63      	MOVWF CompTempVar2179+D'1', 1
+06FE  0E56      	MOVLW 0x56
+0700  6F6E      	MOVWF CompTempVar2179+D'12', 1
+0702  0E61      	MOVLW 0x61
+0704  6F64      	MOVWF CompTempVar2179+D'2', 1
+0706  0E65      	MOVLW 0x65
+0708  6F6F      	MOVWF CompTempVar2179+D'13', 1
+070A  0E6C      	MOVLW 0x6C
+070C  6F70      	MOVWF CompTempVar2179+D'14', 1
+070E  0E6E      	MOVLW 0x6E
+0710  6F65      	MOVWF CompTempVar2179+D'3', 1
+0712  6F69      	MOVWF CompTempVar2179+D'7', 1
+0714  0E6F      	MOVLW 0x6F
+0716  6F68      	MOVWF CompTempVar2179+D'6', 1
+0718  0E72      	MOVLW 0x72
+071A  6F6B      	MOVWF CompTempVar2179+D'9', 1
+071C  0E74      	MOVLW 0x74
+071E  6F6A      	MOVWF CompTempVar2179+D'8', 1
+0720  6B72      	CLRF CompTempVar2179+D'16', 1
+0722  0E00      	MOVLW HIGH(CompTempVar2179+D'0')
+0724  6F61      	MOVWF FCD_LCDDis_0004C_arg_String+D'1', 1
+0726  0E62      	MOVLW LOW(CompTempVar2179+D'0')
+0728  6F60      	MOVWF FCD_LCDDis_0004C_arg_String, 1
+072A  0E10      	MOVLW 0x10
+072C  6E5F      	MOVWF FCD_LCDDis_0004C_arg_MSZ_String
+072E  ECF8F002  	CALL FCD_LCDDis_0004C
+0732  0E14      	MOVLW 0x14
+0734  6F63      	MOVWF delay_ms_00000_arg_del, 1
+0736  EC0AF000  	CALL delay_ms_00000
+073A  8A52      	BSF gbl_FCV_FLAG3,5
+073C            label51
+073C  0E08      	MOVLW 0x08
+073E  1093      	IORWF gbl_trisb, W
+0740  6E93      	MOVWF gbl_trisb
+0742  0E08      	MOVLW 0x08
+0744  1481      	ANDWF gbl_portb, W
+0746  6E5F      	MOVWF CompTempVar2181
+0748  6A59      	CLRF gbl_FCV_BOT2
+074A  0E08      	MOVLW 0x08
+074C  625F      	CPFSEQ CompTempVar2181
+074E  D001      	BRA	label52
+0750  2A59      	INCF gbl_FCV_BOT2, F
+0752            label52
+0752  5259      	MOVF gbl_FCV_BOT2, F
+0754  E107      	BNZ	label53
+0756  0EC8      	MOVLW 0xC8
+0758  0100      	MOVLB 0x00
+075A  6F63      	MOVWF delay_ms_00000_arg_del, 1
+075C  EC0AF000  	CALL delay_ms_00000
+0760  2858      	INCF gbl_FCV_SW2, W
+0762  6E58      	MOVWF gbl_FCV_SW2
+0764            label53
+0764  0458      	DECF gbl_FCV_SW2, W
+0766  E008      	BZ	label55
+0768  0E02      	MOVLW 0x02
+076A  6258      	CPFSEQ gbl_FCV_SW2
+076C  D001      	BRA	label54
+076E  D05B      	BRA	label56
+0770            label54
+0770  0E03      	MOVLW 0x03
+0772  6258      	CPFSEQ gbl_FCV_SW2
+0774  D0AD      	BRA	label58
+0776  D0AA      	BRA	label57
+0778            label55
+0778  8CF1      	BSF gbl_intcon2,6
+077A  8EF2      	BSF gbl_intcon,7
+077C  88F2      	BSF gbl_intcon,4
+077E  9AF1      	BCF gbl_intcon2,5
+0780  8EF2      	BSF gbl_intcon,7
+0782  86F0      	BSF gbl_intcon3,3
+0784  5053      	MOVF gbl_FCV_PORC, W
+0786  0100      	MOVLB 0x00
+0788  6F60      	MOVWF FCI_TOSTRI_0003F_arg_iSrc1, 1
+078A  6B61      	CLRF FCI_TOSTRI_0003F_arg_iSrc1+D'1', 1
+078C  0E00      	MOVLW HIGH(gbl_FCV_DYSP+D'0')
+078E  6F63      	MOVWF FCI_TOSTRI_0003F_arg_sDst+D'1', 1
+0790  0E05      	MOVLW LOW(gbl_FCV_DYSP+D'0')
+0792  6F62      	MOVWF FCI_TOSTRI_0003F_arg_sDst, 1
+0794  0E14      	MOVLW 0x14
+0796  6E5F      	MOVWF FCI_TOSTRI_0003F_arg_iDst_len
+0798  EC54F001  	CALL FCI_TOSTRI_0003F
+079C  0E45      	MOVLW 0x45
+079E  6F62      	MOVWF CompTempVar2184, 1
+07A0  0E78      	MOVLW 0x78
+07A2  6F63      	MOVWF CompTempVar2184+D'1', 1
+07A4  0E61      	MOVLW 0x61
+07A6  6F64      	MOVWF CompTempVar2184+D'2', 1
+07A8  0E75      	MOVLW 0x75
+07AA  6F65      	MOVWF CompTempVar2184+D'3', 1
+07AC  0E73      	MOVLW 0x73
+07AE  6F66      	MOVWF CompTempVar2184+D'4', 1
+07B0  0E74      	MOVLW 0x74
+07B2  6F67      	MOVWF CompTempVar2184+D'5', 1
+07B4  0EE3      	MOVLW 0xE3
+07B6  6F68      	MOVWF CompTempVar2184+D'6', 1
+07B8  0E6F      	MOVLW 0x6F
+07BA  6F69      	MOVWF CompTempVar2184+D'7', 1
+07BC  0E20      	MOVLW 0x20
+07BE  6F6A      	MOVWF CompTempVar2184+D'8', 1
+07C0  6F6B      	MOVWF CompTempVar2184+D'9', 1
+07C2  6F6C      	MOVWF CompTempVar2184+D'10', 1
+07C4  6B6D      	CLRF CompTempVar2184+D'11', 1
+07C6  0E00      	MOVLW HIGH(CompTempVar2184+D'0')
+07C8  6F61      	MOVWF FCI_SHEAD_00000_arg_sSrc1+D'1', 1
+07CA  0E62      	MOVLW LOW(CompTempVar2184+D'0')
+07CC  6F60      	MOVWF FCI_SHEAD_00000_arg_sSrc1, 1
+07CE  0E0B      	MOVLW 0x0B
+07D0  6E5F      	MOVWF FCI_SHEAD_00000_arg_iSrc1_len
+07D2  0E00      	MOVLW HIGH(gbl_FCV_DYSP+D'0')
+07D4  6F6F      	MOVWF FCI_SHEAD_00000_arg_sSrc2+D'1', 1
+07D6  0E05      	MOVLW LOW(gbl_FCV_DYSP+D'0')
+07D8  6F6E      	MOVWF FCI_SHEAD_00000_arg_sSrc2, 1
+07DA  0E14      	MOVLW 0x14
+07DC  6F70      	MOVWF FCI_SHEAD_00000_arg_iSrc2_len, 1
+07DE  0E00      	MOVLW HIGH(gbl_FCV_DYSP+D'0')
+07E0  6F72      	MOVWF FCI_SHEAD_00000_arg_sDst+D'1', 1
+07E2  0E05      	MOVLW LOW(gbl_FCV_DYSP+D'0')
+07E4  6F71      	MOVWF FCI_SHEAD_00000_arg_sDst, 1
+07E6  0E14      	MOVLW 0x14
+07E8  6F73      	MOVWF FCI_SHEAD_00000_arg_iDst_len, 1
+07EA  ECCBF001  	CALL FCI_SHEAD_00000
+07EE  0E00      	MOVLW HIGH(gbl_FCV_DYSP+D'0')
+07F0  6F61      	MOVWF FCI_SHEAD_00000_arg_sSrc1+D'1', 1
+07F2  0E05      	MOVLW LOW(gbl_FCV_DYSP+D'0')
+07F4  6F60      	MOVWF FCI_SHEAD_00000_arg_sSrc1, 1
+07F6  0E14      	MOVLW 0x14
+07F8  6E5F      	MOVWF FCI_SHEAD_00000_arg_iSrc1_len
+07FA  0E25      	MOVLW 0x25
+07FC  6F62      	MOVWF CompTempVar2188, 1
+07FE  0E20      	MOVLW 0x20
+0800  6F63      	MOVWF CompTempVar2188+D'1', 1
+0802  6B64      	CLRF CompTempVar2188+D'2', 1
+0804  0E00      	MOVLW HIGH(CompTempVar2188+D'0')
+0806  6F6F      	MOVWF FCI_SHEAD_00000_arg_sSrc2+D'1', 1
+0808  0E62      	MOVLW LOW(CompTempVar2188+D'0')
+080A  6F6E      	MOVWF FCI_SHEAD_00000_arg_sSrc2, 1
+080C  0E02      	MOVLW 0x02
+080E  6F70      	MOVWF FCI_SHEAD_00000_arg_iSrc2_len, 1
+0810  0E00      	MOVLW HIGH(gbl_FCV_DYSP+D'0')
+0812  6F72      	MOVWF FCI_SHEAD_00000_arg_sDst+D'1', 1
+0814  0E05      	MOVLW LOW(gbl_FCV_DYSP+D'0')
+0816  6F71      	MOVWF FCI_SHEAD_00000_arg_sDst, 1
+0818  0E14      	MOVLW 0x14
+081A  6F73      	MOVWF FCI_SHEAD_00000_arg_iDst_len, 1
+081C  ECCBF001  	CALL FCI_SHEAD_00000
+0820  9052      	BCF gbl_FCV_VE,0
+0822  8252      	BSF gbl_FCV_EX,1
+0824  D07F      	BRA	label59
+0826            label56
+0826  5053      	MOVF gbl_FCV_PORC, W
+0828  0100      	MOVLB 0x00
+082A  6F60      	MOVWF FCI_TOSTRI_0003F_arg_iSrc1, 1
+082C  6B61      	CLRF FCI_TOSTRI_0003F_arg_iSrc1+D'1', 1
+082E  0E00      	MOVLW HIGH(gbl_FCV_DYSP+D'0')
+0830  6F63      	MOVWF FCI_TOSTRI_0003F_arg_sDst+D'1', 1
+0832  0E05      	MOVLW LOW(gbl_FCV_DYSP+D'0')
+0834  6F62      	MOVWF FCI_TOSTRI_0003F_arg_sDst, 1
+0836  0E14      	MOVLW 0x14
+0838  6E5F      	MOVWF FCI_TOSTRI_0003F_arg_iDst_len
+083A  EC54F001  	CALL FCI_TOSTRI_0003F
+083E  0E56      	MOVLW 0x56
+0840  6F62      	MOVWF CompTempVar2193, 1
+0842  0E65      	MOVLW 0x65
+0844  6F63      	MOVWF CompTempVar2193+D'1', 1
+0846  0E6E      	MOVLW 0x6E
+0848  6F64      	MOVWF CompTempVar2193+D'2', 1
+084A  0E74      	MOVLW 0x74
+084C  6F65      	MOVWF CompTempVar2193+D'3', 1
+084E  0E69      	MOVLW 0x69
+0850  6F66      	MOVWF CompTempVar2193+D'4', 1
+0852  0E6C      	MOVLW 0x6C
+0854  6F67      	MOVWF CompTempVar2193+D'5', 1
+0856  0E61      	MOVLW 0x61
+0858  6F68      	MOVWF CompTempVar2193+D'6', 1
+085A  0EE7      	MOVLW 0xE7
+085C  6F69      	MOVWF CompTempVar2193+D'7', 1
+085E  0EE3      	MOVLW 0xE3
+0860  6F6A      	MOVWF CompTempVar2193+D'8', 1
+0862  0E6F      	MOVLW 0x6F
+0864  6F6B      	MOVWF CompTempVar2193+D'9', 1
+0866  0E20      	MOVLW 0x20
+0868  6F6C      	MOVWF CompTempVar2193+D'10', 1
+086A  6B6D      	CLRF CompTempVar2193+D'11', 1
+086C  0E00      	MOVLW HIGH(CompTempVar2193+D'0')
+086E  6F61      	MOVWF FCI_SHEAD_00000_arg_sSrc1+D'1', 1
+0870  0E62      	MOVLW LOW(CompTempVar2193+D'0')
+0872  6F60      	MOVWF FCI_SHEAD_00000_arg_sSrc1, 1
+0874  0E0B      	MOVLW 0x0B
+0876  6E5F      	MOVWF FCI_SHEAD_00000_arg_iSrc1_len
+0878  0E00      	MOVLW HIGH(gbl_FCV_DYSP+D'0')
+087A  6F6F      	MOVWF FCI_SHEAD_00000_arg_sSrc2+D'1', 1
+087C  0E05      	MOVLW LOW(gbl_FCV_DYSP+D'0')
+087E  6F6E      	MOVWF FCI_SHEAD_00000_arg_sSrc2, 1
+0880  0E14      	MOVLW 0x14
+0882  6F70      	MOVWF FCI_SHEAD_00000_arg_iSrc2_len, 1
+0884  0E00      	MOVLW HIGH(gbl_FCV_DYSP+D'0')
+0886  6F72      	MOVWF FCI_SHEAD_00000_arg_sDst+D'1', 1
+0888  0E05      	MOVLW LOW(gbl_FCV_DYSP+D'0')
+088A  6F71      	MOVWF FCI_SHEAD_00000_arg_sDst, 1
+088C  0E14      	MOVLW 0x14
+088E  6F73      	MOVWF FCI_SHEAD_00000_arg_iDst_len, 1
+0890  ECCBF001  	CALL FCI_SHEAD_00000
+0894  0E00      	MOVLW HIGH(gbl_FCV_DYSP+D'0')
+0896  6F61      	MOVWF FCI_SHEAD_00000_arg_sSrc1+D'1', 1
+0898  0E05      	MOVLW LOW(gbl_FCV_DYSP+D'0')
+089A  6F60      	MOVWF FCI_SHEAD_00000_arg_sSrc1, 1
+089C  0E14      	MOVLW 0x14
+089E  6E5F      	MOVWF FCI_SHEAD_00000_arg_iSrc1_len
+08A0  0E25      	MOVLW 0x25
+08A2  6F62      	MOVWF CompTempVar2197, 1
+08A4  0E20      	MOVLW 0x20
+08A6  6F63      	MOVWF CompTempVar2197+D'1', 1
+08A8  6B64      	CLRF CompTempVar2197+D'2', 1
+08AA  0E00      	MOVLW HIGH(CompTempVar2197+D'0')
+08AC  6F6F      	MOVWF FCI_SHEAD_00000_arg_sSrc2+D'1', 1
+08AE  0E62      	MOVLW LOW(CompTempVar2197+D'0')
+08B0  6F6E      	MOVWF FCI_SHEAD_00000_arg_sSrc2, 1
+08B2  0E02      	MOVLW 0x02
+08B4  6F70      	MOVWF FCI_SHEAD_00000_arg_iSrc2_len, 1
+08B6  0E00      	MOVLW HIGH(gbl_FCV_DYSP+D'0')
+08B8  6F72      	MOVWF FCI_SHEAD_00000_arg_sDst+D'1', 1
+08BA  0E05      	MOVLW LOW(gbl_FCV_DYSP+D'0')
+08BC  6F71      	MOVWF FCI_SHEAD_00000_arg_sDst, 1
+08BE  0E14      	MOVLW 0x14
+08C0  6F73      	MOVWF FCI_SHEAD_00000_arg_iDst_len, 1
+08C2  ECCBF001  	CALL FCI_SHEAD_00000
+08C6  9252      	BCF gbl_FCV_EX,1
+08C8  8052      	BSF gbl_FCV_VE,0
+08CA  D02C      	BRA	label59
+08CC            label57
+08CC  6A58      	CLRF gbl_FCV_SW2
+08CE  D02A      	BRA	label59
+08D0            label58
+08D0  98F2      	BCF gbl_intcon,4
+08D2  96F0      	BCF gbl_intcon3,3
+08D4  0E20      	MOVLW 0x20
+08D6  0100      	MOVLB 0x00
+08D8  6F62      	MOVWF CompTempVar2201, 1
+08DA  6F63      	MOVWF CompTempVar2201+D'1', 1
+08DC  6F64      	MOVWF CompTempVar2201+D'2', 1
+08DE  6F65      	MOVWF CompTempVar2201+D'3', 1
+08E0  6F69      	MOVWF CompTempVar2201+D'7', 1
+08E2  6F6D      	MOVWF CompTempVar2201+D'11', 1
+08E4  6F6E      	MOVWF CompTempVar2201+D'12', 1
+08E6  6F6F      	MOVWF CompTempVar2201+D'13', 1
+08E8  6F70      	MOVWF CompTempVar2201+D'14', 1
+08EA  6F71      	MOVWF CompTempVar2201+D'15', 1
+08EC  0E46      	MOVLW 0x46
+08EE  6F66      	MOVWF CompTempVar2201+D'4', 1
+08F0  0E4F      	MOVLW 0x4F
+08F2  6F6A      	MOVWF CompTempVar2201+D'8', 1
+08F4  0E61      	MOVLW 0x61
+08F6  6F67      	MOVWF CompTempVar2201+D'5', 1
+08F8  0E66      	MOVLW 0x66
+08FA  6F6B      	MOVWF CompTempVar2201+D'9', 1
+08FC  6F6C      	MOVWF CompTempVar2201+D'10', 1
+08FE  0E6E      	MOVLW 0x6E
+0900  6F68      	MOVWF CompTempVar2201+D'6', 1
+0902  6B72      	CLRF CompTempVar2201+D'16', 1
+0904  0E00      	MOVLW HIGH(CompTempVar2201+D'0')
+0906  6F61      	MOVWF FCI_SCOPY_00000_arg_sSrc+D'1', 1
+0908  0E62      	MOVLW LOW(CompTempVar2201+D'0')
+090A  6F60      	MOVWF FCI_SCOPY_00000_arg_sSrc, 1
+090C  0E10      	MOVLW 0x10
+090E  6E5F      	MOVWF FCI_SCOPY_00000_arg_iSrc_len
+0910  0E00      	MOVLW HIGH(gbl_FCV_DYSP+D'0')
+0912  6F74      	MOVWF FCI_SCOPY_00000_arg_sDst+D'1', 1
+0914  0E05      	MOVLW LOW(gbl_FCV_DYSP+D'0')
+0916  6F73      	MOVWF FCI_SCOPY_00000_arg_sDst, 1
+0918  0E14      	MOVLW 0x14
+091A  6F75      	MOVWF FCI_SCOPY_00000_arg_iDst_len, 1
+091C  ECB8F002  	CALL FCI_SCOPY_00000
+0920  9052      	BCF gbl_FCV_VE,0
+0922  9252      	BCF gbl_FCV_EX,1
+0924            label59
+0924  0EEF      	MOVLW 0xEF
+0926  1493      	ANDWF gbl_trisb, W
+0928  6E93      	MOVWF gbl_trisb
+092A  A252      	BTFSS gbl_FCV_EX,1
+092C  D007      	BRA	label60
+092E  0EEF      	MOVLW 0xEF
+0930  1481      	ANDWF gbl_portb, W
+0932  6E5F      	MOVWF CompTempVar2204
+0934  0E10      	MOVLW 0x10
+0936  105F      	IORWF CompTempVar2204, W
+0938  6E81      	MOVWF gbl_portb
+093A  D003      	BRA	label61
+093C            label60
+093C  0EEF      	MOVLW 0xEF
+093E  1481      	ANDWF gbl_portb, W
+0940  6E81      	MOVWF gbl_portb
+0942            label61
+0942  0EDF      	MOVLW 0xDF
+0944  1493      	ANDWF gbl_trisb, W
+0946  6E93      	MOVWF gbl_trisb
+0948  A052      	BTFSS gbl_FCV_VE,0
+094A  D007      	BRA	label62
+094C  0EDF      	MOVLW 0xDF
+094E  1481      	ANDWF gbl_portb, W
+0950  6E5F      	MOVWF CompTempVar2205
+0952  0E20      	MOVLW 0x20
+0954  105F      	IORWF CompTempVar2205, W
+0956  6E81      	MOVWF gbl_portb
+0958  D003      	BRA	label63
+095A            label62
+095A  0EDF      	MOVLW 0xDF
+095C  1481      	ANDWF gbl_portb, W
+095E  6E81      	MOVWF gbl_portb
+0960            label63
+0960  6A5F      	CLRF FCD_LCDDis_0004B_arg_x
+0962  0E01      	MOVLW 0x01
+0964  0100      	MOVLB 0x00
+0966  6F60      	MOVWF FCD_LCDDis_0004B_arg_y, 1
+0968  EC13F003  	CALL FCD_LCDDis_0004B
+096C  0E00      	MOVLW HIGH(gbl_FCV_DYSP+D'0')
+096E  6F61      	MOVWF FCD_LCDDis_0004C_arg_String+D'1', 1
+0970  0E05      	MOVLW LOW(gbl_FCV_DYSP+D'0')
+0972  6F60      	MOVWF FCD_LCDDis_0004C_arg_String, 1
+0974  0E14      	MOVLW 0x14
+0976  6E5F      	MOVWF FCD_LCDDis_0004C_arg_MSZ_String
+0978  ECF8F002  	CALL FCD_LCDDis_0004C
+097C  0EC8      	MOVLW 0xC8
+097E  6F63      	MOVWF delay_ms_00000_arg_del, 1
+0980  EC0AF000  	CALL delay_ms_00000
+0984  EC25F003  	CALL FCD_ADC0_R_0004D
+0988  5160      	MOVF CompTempVarRet2215, W, 1
+098A  6E5A      	MOVWF gbl_FCV_POS
+098C  0E1D      	MOVLW 0x1D
+098E  025A      	MULWF gbl_FCV_POS
+0990  50F3      	MOVF PRODL, W
+0992  6E43      	MOVWF gbl_FCV_ADJ
+0994  50F4      	MOVF PRODH, W
+0996  6E44      	MOVWF gbl_FCV_ADJ+D'1'
+0998  0E64      	MOVLW 0x64
+099A  025A      	MULWF gbl_FCV_POS
+099C  50F3      	MOVF PRODL, W
+099E  6F69      	MOVWF __div_16_1_00003_arg_a, 1
+09A0  50F4      	MOVF PRODH, W
+09A2  6F6A      	MOVWF __div_16_1_00003_arg_a+D'1', 1
+09A4  0EFF      	MOVLW 0xFF
+09A6  6F6B      	MOVWF __div_16_1_00003_arg_b, 1
+09A8  6B6C      	CLRF __div_16_1_00003_arg_b+D'1', 1
+09AA  EC94F000  	CALL __div_16_1_00003
+09AE  5170      	MOVF CompTempVarRet178, W, 1
+09B0  6E53      	MOVWF gbl_FCV_PORC
+09B2  0012      	RETURN
+09B4            ; } FCM_FanControl function end
+
+	ORG 0x000009B4
+09B4            FCM_Aprese_0004F
+09B4            ; { FCM_Apresentacao ; function begin
+09B4  ECE4F002  	CALL FCD_LCDDis_00050
+09B8  0E01      	MOVLW 0x01
+09BA  6E5F      	MOVWF FCD_LCDDis_0004B_arg_x
+09BC  6B60      	CLRF FCD_LCDDis_0004B_arg_y, 1
+09BE  EC13F003  	CALL FCD_LCDDis_0004B
+09C2  0E3C      	MOVLW 0x3C
+09C4  6F62      	MOVWF CompTempVar2216, 1
+09C6  6F63      	MOVWF CompTempVar2216+D'1', 1
+09C8  0E3E      	MOVLW 0x3E
+09CA  6F6E      	MOVWF CompTempVar2216+D'12', 1
+09CC  6F6F      	MOVWF CompTempVar2216+D'13', 1
+09CE  0E41      	MOVLW 0x41
+09D0  6F64      	MOVWF CompTempVar2216+D'2', 1
+09D2  0E61      	MOVLW 0x61
+09D4  6F69      	MOVWF CompTempVar2216+D'7', 1
+09D6  0E69      	MOVLW 0x69
+09D8  6F6B      	MOVWF CompTempVar2216+D'9', 1
+09DA  0E6D      	MOVLW 0x6D
+09DC  6F68      	MOVWF CompTempVar2216+D'6', 1
+09DE  0E6E      	MOVLW 0x6E
+09E0  6F6D      	MOVWF CompTempVar2216+D'11', 1
+09E2  0E6F      	MOVLW 0x6F
+09E4  6F67      	MOVWF CompTempVar2216+D'5', 1
+09E6  6F6C      	MOVWF CompTempVar2216+D'10', 1
+09E8  0E74      	MOVLW 0x74
+09EA  6F66      	MOVWF CompTempVar2216+D'4', 1
+09EC  6F6A      	MOVWF CompTempVar2216+D'8', 1
+09EE  0E75      	MOVLW 0x75
+09F0  6F65      	MOVWF CompTempVar2216+D'3', 1
+09F2  6B70      	CLRF CompTempVar2216+D'14', 1
+09F4  0E00      	MOVLW HIGH(CompTempVar2216+D'0')
+09F6  6F61      	MOVWF FCD_LCDDis_0004C_arg_String+D'1', 1
+09F8  0E62      	MOVLW LOW(CompTempVar2216+D'0')
+09FA  6F60      	MOVWF FCD_LCDDis_0004C_arg_String, 1
+09FC  0E0E      	MOVLW 0x0E
+09FE  6E5F      	MOVWF FCD_LCDDis_0004C_arg_MSZ_String
+0A00  ECF8F002  	CALL FCD_LCDDis_0004C
+0A04  0E05      	MOVLW 0x05
+0A06  6E5F      	MOVWF FCD_LCDDis_0004B_arg_x
+0A08  0E01      	MOVLW 0x01
+0A0A  6F60      	MOVWF FCD_LCDDis_0004B_arg_y, 1
+0A0C  EC13F003  	CALL FCD_LCDDis_0004B
+0A10  0E48      	MOVLW 0x48
+0A12  6F62      	MOVWF CompTempVar2218, 1
+0A14  0E6F      	MOVLW 0x6F
+0A16  6F63      	MOVWF CompTempVar2218+D'1', 1
+0A18  0E75      	MOVLW 0x75
+0A1A  6F64      	MOVWF CompTempVar2218+D'2', 1
+0A1C  0E73      	MOVLW 0x73
+0A1E  6F65      	MOVWF CompTempVar2218+D'3', 1
+0A20  0E65      	MOVLW 0x65
+0A22  6F66      	MOVWF CompTempVar2218+D'4', 1
+0A24  6B67      	CLRF CompTempVar2218+D'5', 1
+0A26  0E00      	MOVLW HIGH(CompTempVar2218+D'0')
+0A28  6F61      	MOVWF FCD_LCDDis_0004C_arg_String+D'1', 1
+0A2A  0E62      	MOVLW LOW(CompTempVar2218+D'0')
+0A2C  6F60      	MOVWF FCD_LCDDis_0004C_arg_String, 1
+0A2E  0E05      	MOVLW 0x05
+0A30  6E5F      	MOVWF FCD_LCDDis_0004C_arg_MSZ_String
+0A32  ECF8F002  	CALL FCD_LCDDis_0004C
+0A36  0E03      	MOVLW 0x03
+0A38  6E5F      	MOVWF delay_s_00000_arg_del
+0A3A  EC3AF000  	CALL delay_s_00000
+0A3E  ECE4F002  	CALL FCD_LCDDis_00050
+0A42  6A5F      	CLRF FCD_LCDDis_0004B_arg_x
+0A44  6B60      	CLRF FCD_LCDDis_0004B_arg_y, 1
+0A46  EC13F003  	CALL FCD_LCDDis_0004B
+0A4A  0E20      	MOVLW 0x20
+0A4C  6F64      	MOVWF CompTempVar2220+D'2', 1
+0A4E  6F66      	MOVWF CompTempVar2220+D'4', 1
+0A50  6F6A      	MOVWF CompTempVar2220+D'8', 1
+0A52  6F6C      	MOVWF CompTempVar2220+D'10', 1
+0A54  6F6E      	MOVWF CompTempVar2220+D'12', 1
+0A56  0E2C      	MOVLW 0x2C
+0A58  6F69      	MOVWF CompTempVar2220+D'7', 1
+0A5A  0E2D      	MOVLW 0x2D
+0A5C  6F65      	MOVWF CompTempVar2220+D'3', 1
+0A5E  6F6D      	MOVWF CompTempVar2220+D'11', 1
+0A60  0E31      	MOVLW 0x31
+0A62  6F63      	MOVWF CompTempVar2220+D'1', 1
+0A64  0E32      	MOVLW 0x32
+0A66  6F6B      	MOVWF CompTempVar2220+D'9', 1
+0A68  0E3C      	MOVLW 0x3C
+0A6A  6F62      	MOVWF CompTempVar2220, 1
+0A6C  0E3E      	MOVLW 0x3E
+0A6E  6F71      	MOVWF CompTempVar2220+D'15', 1
+0A70  0E43      	MOVLW 0x43
+0A72  6F68      	MOVWF CompTempVar2220+D'6', 1
+0A74  6F70      	MOVWF CompTempVar2220+D'14', 1
+0A76  0E46      	MOVLW 0x46
+0A78  6F67      	MOVWF CompTempVar2220+D'5', 1
+0A7A  0E4C      	MOVLW 0x4C
+0A7C  6F6F      	MOVWF CompTempVar2220+D'13', 1
+0A7E  6B72      	CLRF CompTempVar2220+D'16', 1
+0A80  0E00      	MOVLW HIGH(CompTempVar2220+D'0')
+0A82  6F61      	MOVWF FCD_LCDDis_0004C_arg_String+D'1', 1
+0A84  0E62      	MOVLW LOW(CompTempVar2220+D'0')
+0A86  6F60      	MOVWF FCD_LCDDis_0004C_arg_String, 1
+0A88  0E10      	MOVLW 0x10
+0A8A  6E5F      	MOVWF FCD_LCDDis_0004C_arg_MSZ_String
+0A8C  ECF8F002  	CALL FCD_LCDDis_0004C
+0A90  6A5F      	CLRF FCD_LCDDis_0004B_arg_x
+0A92  0E01      	MOVLW 0x01
+0A94  6F60      	MOVWF FCD_LCDDis_0004B_arg_y, 1
+0A96  EC13F003  	CALL FCD_LCDDis_0004B
+0A9A  0E20      	MOVLW 0x20
+0A9C  6F64      	MOVWF CompTempVar2222+D'2', 1
+0A9E  6F66      	MOVWF CompTempVar2222+D'4', 1
+0AA0  6F6A      	MOVWF CompTempVar2222+D'8', 1
+0AA2  6F6C      	MOVWF CompTempVar2222+D'10', 1
+0AA4  6F6E      	MOVWF CompTempVar2222+D'12', 1
+0AA6  0E2C      	MOVLW 0x2C
+0AA8  6F69      	MOVWF CompTempVar2222+D'7', 1
+0AAA  0E2D      	MOVLW 0x2D
+0AAC  6F65      	MOVWF CompTempVar2222+D'3', 1
+0AAE  6F6D      	MOVWF CompTempVar2222+D'11', 1
+0AB0  0E33      	MOVLW 0x33
+0AB2  6F63      	MOVWF CompTempVar2222+D'1', 1
+0AB4  0E34      	MOVLW 0x34
+0AB6  6F6B      	MOVWF CompTempVar2222+D'9', 1
+0AB8  0E3C      	MOVLW 0x3C
+0ABA  6F62      	MOVWF CompTempVar2222, 1
+0ABC  0E3E      	MOVLW 0x3E
+0ABE  6F71      	MOVWF CompTempVar2222+D'15', 1
+0AC0  0E41      	MOVLW 0x41
+0AC2  6F6F      	MOVWF CompTempVar2222+D'13', 1
+0AC4  0E4D      	MOVLW 0x4D
+0AC6  6F68      	MOVWF CompTempVar2222+D'6', 1
+0AC8  0E54      	MOVLW 0x54
+0ACA  6F67      	MOVWF CompTempVar2222+D'5', 1
+0ACC  0E55      	MOVLW 0x55
+0ACE  6F70      	MOVWF CompTempVar2222+D'14', 1
+0AD0  6B72      	CLRF CompTempVar2222+D'16', 1
+0AD2  0E00      	MOVLW HIGH(CompTempVar2222+D'0')
+0AD4  6F61      	MOVWF FCD_LCDDis_0004C_arg_String+D'1', 1
+0AD6  0E62      	MOVLW LOW(CompTempVar2222+D'0')
+0AD8  6F60      	MOVWF FCD_LCDDis_0004C_arg_String, 1
+0ADA  0E10      	MOVLW 0x10
+0ADC  6E5F      	MOVWF FCD_LCDDis_0004C_arg_MSZ_String
+0ADE  ECF8F002  	CALL FCD_LCDDis_0004C
+0AE2  8852      	BSF gbl_FCV_FLAG2,4
+0AE4  9A52      	BCF gbl_FCV_FLAG3,5
+0AE6  0012      	RETURN
+0AE8            ; } FCM_Apresentacao function end
+
+	ORG 0x00000AE8
+0AE8            FCD_LCDDis_00062
+0AE8            ; { FCD_LCDDisplay0_Start ; function begin
+0AE8  9894      	BCF gbl_trisc,4
+0AEA  9882      	BCF gbl_portc,4
+0AEC  9A94      	BCF gbl_trisc,5
+0AEE  9A82      	BCF gbl_portc,5
+0AF0  9C94      	BCF gbl_trisc,6
+0AF2  9C82      	BCF gbl_portc,6
+0AF4  9E94      	BCF gbl_trisc,7
+0AF6  9E82      	BCF gbl_portc,7
+0AF8  9094      	BCF gbl_trisc,0
+0AFA  9082      	BCF gbl_portc,0
+0AFC  9694      	BCF gbl_trisc,3
+0AFE  9682      	BCF gbl_portc,3
+0B00  0E0C      	MOVLW 0x0C
+0B02  0100      	MOVLB 0x00
+0B04  6F61      	MOVWF Wdt_Delay__00034_arg_delay, 1
+0B06  ECAFF000  	CALL Wdt_Delay__00034
+0B0A  0E33      	MOVLW 0x33
+0B0C  6F74      	MOVWF FCD_LCDDis_00061_arg_in, 1
+0B0E  6B75      	CLRF FCD_LCDDis_00061_arg_mask, 1
+0B10  EC0DF001  	CALL FCD_LCDDis_00061
+0B14  0E02      	MOVLW 0x02
+0B16  6F61      	MOVWF Wdt_Delay__00034_arg_delay, 1
+0B18  ECAFF000  	CALL Wdt_Delay__00034
+0B1C  0E33      	MOVLW 0x33
+0B1E  6F74      	MOVWF FCD_LCDDis_00061_arg_in, 1
+0B20  6B75      	CLRF FCD_LCDDis_00061_arg_mask, 1
+0B22  EC0DF001  	CALL FCD_LCDDis_00061
+0B26  0E02      	MOVLW 0x02
+0B28  6F61      	MOVWF Wdt_Delay__00034_arg_delay, 1
+0B2A  ECAFF000  	CALL Wdt_Delay__00034
+0B2E  0E32      	MOVLW 0x32
+0B30  6F74      	MOVWF FCD_LCDDis_00061_arg_in, 1
+0B32  6B75      	CLRF FCD_LCDDis_00061_arg_mask, 1
+0B34  EC0DF001  	CALL FCD_LCDDis_00061
+0B38  0E02      	MOVLW 0x02
+0B3A  6F61      	MOVWF Wdt_Delay__00034_arg_delay, 1
+0B3C  ECAFF000  	CALL Wdt_Delay__00034
+0B40  0E2C      	MOVLW 0x2C
+0B42  6F74      	MOVWF FCD_LCDDis_00061_arg_in, 1
+0B44  6B75      	CLRF FCD_LCDDis_00061_arg_mask, 1
+0B46  EC0DF001  	CALL FCD_LCDDis_00061
+0B4A  0E02      	MOVLW 0x02
+0B4C  6F61      	MOVWF Wdt_Delay__00034_arg_delay, 1
+0B4E  ECAFF000  	CALL Wdt_Delay__00034
+0B52  0E06      	MOVLW 0x06
+0B54  6F74      	MOVWF FCD_LCDDis_00061_arg_in, 1
+0B56  6B75      	CLRF FCD_LCDDis_00061_arg_mask, 1
+0B58  EC0DF001  	CALL FCD_LCDDis_00061
+0B5C  0E02      	MOVLW 0x02
+0B5E  6F61      	MOVWF Wdt_Delay__00034_arg_delay, 1
+0B60  ECAFF000  	CALL Wdt_Delay__00034
+0B64  0E0C      	MOVLW 0x0C
+0B66  6F74      	MOVWF FCD_LCDDis_00061_arg_in, 1
+0B68  6B75      	CLRF FCD_LCDDis_00061_arg_mask, 1
+0B6A  EC0DF001  	CALL FCD_LCDDis_00061
+0B6E  0E02      	MOVLW 0x02
+0B70  6F61      	MOVWF Wdt_Delay__00034_arg_delay, 1
+0B72  ECAFF000  	CALL Wdt_Delay__00034
+0B76  0E01      	MOVLW 0x01
+0B78  6F74      	MOVWF FCD_LCDDis_00061_arg_in, 1
+0B7A  6B75      	CLRF FCD_LCDDis_00061_arg_mask, 1
+0B7C  EC0DF001  	CALL FCD_LCDDis_00061
+0B80  0E02      	MOVLW 0x02
+0B82  6F61      	MOVWF Wdt_Delay__00034_arg_delay, 1
+0B84  ECAFF000  	CALL Wdt_Delay__00034
+0B88  0E02      	MOVLW 0x02
+0B8A  6F74      	MOVWF FCD_LCDDis_00061_arg_in, 1
+0B8C  6B75      	CLRF FCD_LCDDis_00061_arg_mask, 1
+0B8E  EC0DF001  	CALL FCD_LCDDis_00061
+0B92  0E02      	MOVLW 0x02
+0B94  6F61      	MOVWF Wdt_Delay__00034_arg_delay, 1
+0B96  ECAFF000  	CALL Wdt_Delay__00034
+0B9A  0012      	RETURN
+0B9C            ; } FCD_LCDDisplay0_Start function end
+
+	ORG 0x00000B9C
+0B9C            main
+0B9C            ; { main ; function begin
+0B9C  6A7E      	CLRF gbl_ansel
+0B9E  6A7F      	CLRF gbl_anselh
+0BA0  EC74F005  	CALL FCD_LCDDis_00062
+0BA4  ECE4F002  	CALL FCD_LCDDis_00050
+0BA8  98F1      	BCF gbl_intcon2,4
+0BAA  8EF2      	BSF gbl_intcon,7
+0BAC  88F0      	BSF gbl_intcon3,4
+0BAE            label64
+0BAE  0455      	DECF gbl_FCV_ESCOLHA, W
+0BB0  E010      	BZ	label68
+0BB2  0E02      	MOVLW 0x02
+0BB4  6255      	CPFSEQ gbl_FCV_ESCOLHA
+0BB6  D001      	BRA	label65
+0BB8  D010      	BRA	label69
+0BBA            label65
+0BBA  0E03      	MOVLW 0x03
+0BBC  6255      	CPFSEQ gbl_FCV_ESCOLHA
+0BBE  D001      	BRA	label66
+0BC0  D010      	BRA	label70
+0BC2            label66
+0BC2  0E04      	MOVLW 0x04
+0BC4  6255      	CPFSEQ gbl_FCV_ESCOLHA
+0BC6  D001      	BRA	label67
+0BC8  D00E      	BRA	label71
+0BCA            label67
+0BCA  0E05      	MOVLW 0x05
+0BCC  6255      	CPFSEQ gbl_FCV_ESCOLHA
+0BCE  D00F      	BRA	label73
+0BD0  D00C      	BRA	label72
+0BD2            label68
+0BD2  EC6BF003  	CALL FCM_FanCon_0004A
+0BD6  9852      	BCF gbl_FCV_FLAG2,4
+0BD8  D00A      	BRA	label73
+0BDA            label69
+0BDA  EC38F003  	CALL FCM_Light__00052
+0BDE  9852      	BCF gbl_FCV_FLAG2,4
+0BE0  D006      	BRA	label73
+0BE2            label70
+0BE2  9852      	BCF gbl_FCV_FLAG2,4
+0BE4  D004      	BRA	label73
+0BE6            label71
+0BE6  9852      	BCF gbl_FCV_FLAG2,4
+0BE8  D002      	BRA	label73
+0BEA            label72
+0BEA  6A55      	CLRF gbl_FCV_ESCOLHA
+0BEC  9852      	BCF gbl_FCV_FLAG2,4
+0BEE            label73
+0BEE  6A5E      	CLRF CompTempVar2288
+0BF0  2A5E      	INCF CompTempVar2288, F
+0BF2  6655      	TSTFSZ gbl_FCV_ESCOLHA
+0BF4  905E      	BCF CompTempVar2288,0
+0BF6  6A5D      	CLRF CompTempVar2287
+0BF8  A852      	BTFSS gbl_FCV_FLAG2,4
+0BFA  2A5D      	INCF CompTempVar2287, F
+0BFC  505D      	MOVF CompTempVar2287, W
+0BFE  145E      	ANDWF CompTempVar2288, W
+0C00  A4D8      	BTFSS STATUS,Z
+0C02  ECDAF004  	CALL FCM_Aprese_0004F
+0C06  D7D3      	BRA	label64
+0C08            ; } main function end
+
+	ORG 0x00000C08
+0C08            _startup
+0C08  0ED5      	MOVLW 0xD5
+0C0A  6E2D      	MOVWF gbl_14_LSR
+0C0C  0EC4      	MOVLW 0xC4
+0C0E  6E2E      	MOVWF gbl_14_LSR+D'1'
+0C10  0EBB      	MOVLW 0xBB
+0C12  6E2F      	MOVWF gbl_14_LSR+D'2'
+0C14  0EDC      	MOVLW 0xDC
+0C16  6E30      	MOVWF gbl_14_LSR+D'3'
+0C18  6A31      	CLRF gbl_15_gbl_aSig
+0C1A  6A32      	CLRF gbl_15_gbl_aSig+D'1'
+0C1C  6A33      	CLRF gbl_15_gbl_aSig+D'2'
+0C1E  6A34      	CLRF gbl_15_gbl_aSig+D'3'
+0C20  6A35      	CLRF gbl_15_gbl_bSig
+0C22  6A36      	CLRF gbl_15_gbl_bSig+D'1'
+0C24  6A37      	CLRF gbl_15_gbl_bSig+D'2'
+0C26  6A38      	CLRF gbl_15_gbl_bSig+D'3'
+0C28  6A39      	CLRF gbl_15_gbl_zSig
+0C2A  6A3A      	CLRF gbl_15_gbl_zSig+D'1'
+0C2C  6A3B      	CLRF gbl_15_gbl_zSig+D'2'
+0C2E  6A3C      	CLRF gbl_15_gbl_zSig+D'3'
+0C30  6A4C      	CLRF gbl_15_gbl_aExp
+0C32  6A4D      	CLRF gbl_15_gbl_bExp
+0C34  6A41      	CLRF gbl_15_gbl_zExp
+0C36  6A42      	CLRF gbl_15_gbl_zExp+D'1'
+0C38  6A4E      	CLRF gbl_15_gbl_aSign
+0C3A  6A4F      	CLRF gbl_15_gbl_bSign
+0C3C  6A50      	CLRF gbl_15_gbl_zSign
+0C3E  6A51      	CLRF gbl_15_gbl_zSigZero
+0C40  6A3D      	CLRF gbl_15_gbl_ret
+0C42  6A3E      	CLRF gbl_15_gbl_ret+D'1'
+0C44  6A3F      	CLRF gbl_15_gbl_ret+D'2'
+0C46  6A40      	CLRF gbl_15_gbl_ret+D'3'
+0C48  6A4A      	CLRF gbl_float_rounding_mode
+0C4A  6A4B      	CLRF gbl_float_exception_flags
+0C4C  6A49      	CLRF gbl_float_detect_tininess
+0C4E  9052      	BCF gbl_FCV_VE,0
+0C50  6A53      	CLRF gbl_FCV_PORC
+0C52  6A05      	CLRF gbl_FCV_DYSP
+0C54  9252      	BCF gbl_FCV_EX,1
+0C56  6A43      	CLRF gbl_FCV_ADJ
+0C58  6A44      	CLRF gbl_FCV_ADJ+D'1'
+0C5A  0E7D      	MOVLW 0x7D
+0C5C  6E54      	MOVWF gbl_FCV_X
+0C5E  8452      	BSF gbl_FCV_BOT,2
+0C60  9652      	BCF gbl_FCV_FLAG1,3
+0C62  9852      	BCF gbl_FCV_FLAG2,4
+0C64  6A55      	CLRF gbl_FCV_ESCOLHA
+0C66  9A52      	BCF gbl_FCV_FLAG3,5
+0C68  9C52      	BCF gbl_FCV_FLAG4,6
+0C6A  9E52      	BCF gbl_FCV_FLAG5,7
+0C6C  9056      	BCF gbl_FCV_FLAG6,0
+0C6E  6A57      	CLRF gbl_FCV_COUNT
+0C70  6A58      	CLRF gbl_FCV_SW2
+0C72  6A59      	CLRF gbl_FCV_BOT2
+0C74  9256      	BCF gbl_FCV_EDGE,1
+0C76  6A19      	CLRF gbl_FCV_VALOR
+0C78  6A5A      	CLRF gbl_FCV_POS
+0C7A  6A45      	CLRF gbl_FCV_T
+0C7C  6A46      	CLRF gbl_FCV_T+D'1'
+0C7E  9456      	BCF gbl_FCV_CONTROLE,2
+0C80  EFCEF005  	GOTO	main
+	ORG 0x00000C84
+0C84            interrupt
+0C84            ; { interrupt ; function begin
+0C84  CFEAF001  	MOVFF FSR0H,  Int1Context
+0C88  CFE9F002  	MOVFF FSR0L,  Int1Context+D'1'
+0C8C  CFF4F003  	MOVFF PRODH,  Int1Context+D'2'
+0C90  CFF3F004  	MOVFF PRODL,  Int1Context+D'3'
+0C94  A2F0      	BTFSS gbl_intcon3,1
+0C96  D005      	BRA	label75
+0C98  A8F0      	BTFSS gbl_intcon3,4
+0C9A  D003      	BRA	label75
+0C9C  EC91F000  	CALL FCM_Escolh_0004E
+0CA0  92F0      	BCF gbl_intcon3,1
+0CA2            label75
+0CA2  A2F2      	BTFSS gbl_intcon,1
+0CA4  D005      	BRA	label76
+0CA6  A8F2      	BTFSS gbl_intcon,4
+0CA8  D003      	BRA	label76
+0CAA  EC69F000  	CALL FCM_ZeroCr_00047
+0CAE  92F2      	BCF gbl_intcon,1
+0CB0            label76
+0CB0  A0F0      	BTFSS gbl_intcon3,0
+0CB2  D005      	BRA	label77
+0CB4  A6F0      	BTFSS gbl_intcon3,3
+0CB6  D003      	BRA	label77
+0CB8  EC69F000  	CALL FCM_ZeroCr_00047
+0CBC  90F0      	BCF gbl_intcon3,0
+0CBE            label77
+0CBE  C004FFF3  	MOVFF Int1Context+D'3',  PRODL
+0CC2  C003FFF4  	MOVFF Int1Context+D'2',  PRODH
+0CC6  C002FFE9  	MOVFF Int1Context+D'1',  FSR0L
+0CCA  C001FFEA  	MOVFF Int1Context,  FSR0H
+0CCE  0011      	RETFIE 1
+0CD0            ; } interrupt function end
+
+	ORG 0x00300000
+300000  02FF      	DW 0x02FF
+300002  1E19      	DW 0x1E19
+300004  01FF      	DW 0x01FF
+300006  FF80      	DW 0xFF80
+300008  C00F      	DW 0xC00F
+30000A  FFFF      	DW 0xFFFF
+30000C  FFFF      	DW 0xFFFF

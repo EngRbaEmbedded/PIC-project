@@ -1,0 +1,39 @@
+[PROJECT]
+Target=Eeprom.HEX
+Development_Mode=2
+Processor=0x4520
+Processor_Text=PIC18F4520
+ToolSuite=CCS
+
+[Directories]
+Include=
+Library=
+LinkerScript=
+
+[Target Data]
+FileList=D:\CDs Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4520\EEPROM\Eeprom.c
+BuildTool=C-COMPILER
+OptionString=+FH
+AdditionalOptionString=
+BuildRequired=1
+
+[Eeprom.c]
+Type=4
+Path=
+FileList=
+BuildTool=
+OptionString=
+AdditionalOptionString=
+
+[mru-list]
+1=Eeprom.c
+
+[Windows]
+0=0000 Eeprom.c 0 0 796 451 3 0
+
+[Opened Files]
+1=Eeprom.c
+2=
+[Units]
+Count=1
+1=Eeprom.c (main)

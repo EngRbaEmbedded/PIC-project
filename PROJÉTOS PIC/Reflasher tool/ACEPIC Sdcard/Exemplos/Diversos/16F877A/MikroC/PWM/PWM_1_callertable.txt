@@ -1,0 +1,5 @@
+main
+	PWM_Init
+	PWM_Change_Duty
+		Mul_16x16_S
+	PWM_Start

@@ -1,0 +1,56 @@
+ #include <16f877A.h>                
+ #fuses HS,NOLVP,NOWDT,NOPROTECT     
+ #use delay(clock=8000000)          
+ #use rs232(baud=9600, UART1)       
+
+ #include <stdlib.h> // for atoi32
+
+ 
+ #use fast_io(c)
+ #define MMCSD_PIN_SCL     PIN_C3 //o
+ #define MMCSD_PIN_SDI     PIN_C4 //i
+ #define MMCSD_PIN_SDO     PIN_C5 //o
+ #define MMCSD_PIN_SELECT  PIN_C2 //o
+ #include "mmcsd.c"
+
+ #include <input.c>
+
+ void main(void)
+ {
+  BYTE value, cmd;
+  int32 address;
+  printf("Exemplo de utilizacao do SDCARD\r\n");
+  printf("\r\n");
+
+  if (mmcsd_init())
+  {
+     printf("Nao foi possivel inicializar o MMC/SD!!!!");
+     while(TRUE);
+  }
+  mmcsd_print_cid();     
+
+  do {
+     do {
+        printf("\r\nEscrever ou Ler: ");
+        cmd=getc();
+        cmd=toupper(cmd);
+        putc(cmd);
+     } while ( (cmd!='E') && (cmd!='L') );
+     printf("\r\nLocal: ");
+     address = gethex();
+     address = (address<<8)+gethex();
+     if(cmd=='L')
+     {
+        mmcsd_read_byte(address, &value);
+        printf("\r\nValor: %X\r\n", value);
+     }
+     if(cmd=='E') {
+        printf("\r\nNovo valor: ");
+        value = gethex();
+        printf("\r\n");
+        mmcsd_write_byte(address, value);
+        mmcsd_flush_buffer();
+     }
+  } while (TRUE);
+}
+

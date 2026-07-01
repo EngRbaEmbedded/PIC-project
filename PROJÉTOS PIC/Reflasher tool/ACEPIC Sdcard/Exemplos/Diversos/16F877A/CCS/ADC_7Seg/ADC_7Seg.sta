@@ -1,0 +1,50 @@
+
+ROM used: 386 (5%)
+          386 (5%) including unused fragments
+
+          1 Average locations per line
+          11 Average locations per statement
+
+RAM used: 37 (10%) at main() level
+          43 (12%) worst case
+
+Stack used: 3 worst case (out of 8 total available)
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   79    35 100  ADC_7Seg.c
+  310     0   0  C:\Arquivos de programas\PICC\devices\16F877A.h
+----- -----
+  389    35 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     22   6   1             @delay_ms1
+0    106  27   1   508  5.7  trata_t0
+0      8   2   0             @goto10047
+0    162  42   2   469  3.8  MAIN
+0     37  10   5             @DIV1616
+
+Program metrics:
+    Functions               2
+    Statements              35
+    Comments                107
+    Volume (V)              1159
+    Difficilty (D)          9.1
+    Effort to implement (E) 10584
+    Time to implement (T)   10 minutes
+    Est Delivered Bugs (B)  0
+    Cyclomatic Complexity   5
+    Maintainability (MI)    44
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00003     4  0  
+00004-00032    47  0  
+00033-007FF   335  1662  
+00800-00FFF     0  2048  
+01000-017FF     0  2048  
+01800-01FFF     0  2048  
+
+
+

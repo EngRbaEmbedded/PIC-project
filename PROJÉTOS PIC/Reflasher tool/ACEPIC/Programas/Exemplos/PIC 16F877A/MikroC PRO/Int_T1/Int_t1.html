@@ -1,0 +1,120 @@
+Version:0.9
+StartHTML:0000000105
+EndHTML:0000019476
+StartFragment:0000001249
+EndFragment:0000019460
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<title>D:\Curso MikroC Novo\ACEPIC PRO\Int_t0\int_t0.c</title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<meta name="generator" content="SynEdit HTML exporter" />
+<style type="text/css">
+<!--
+body { color: #000000; background-color: #FFFFFF; }
+body { font-family: Courier New; font-size: 14pt; }
+.cpp1-assembler { color: #FF0000; }
+.cpp1-binary { color: #800000; }
+.cpp1-character { color: #808000; }
+.cpp1-comment { color: #008000; font-style: italic; }
+.cpp1-float { color: #800000; }
+.cpp1-hexadecimal { color: #008000; }
+.cpp1-identifier { color: #000000; }
+.cpp1-illegalchar { }
+.cpp1-number { color: #008000; }
+.cpp1-octal { }
+.cpp1-preprocessor { color: #8000FF; font-style: italic; }
+.cpp1-reservedword { color: #000000; font-weight: bold; }
+.cpp1-space { color: #E0DFE3; }
+.cpp1-string { color: #0000FF; }
+.cpp1-symbol { color: #000000; }
+-->
+</style>
+</head>
+<body>
+<!--StartFragment--><pre><code><span class="cpp1-reservedword">short</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-identifier">conta</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-number">0</span><span class="cpp1-symbol">;</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;		</span><span class="cpp1-comment">//Variável&nbsp;de&nbsp;controle&nbsp;para&nbsp;contagem&nbsp;com&nbsp;o&nbsp;Timer&nbsp;0
+</span><span class="cpp1-reservedword">short</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-identifier">conta1</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-number">0</span><span class="cpp1-symbol">;</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;		</span><span class="cpp1-comment">//Variável&nbsp;de&nbsp;controle&nbsp;para&nbsp;contagem&nbsp;com&nbsp;o&nbsp;Timer&nbsp;1
+
+</span><span class="cpp1-reservedword">void</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-identifier">interrupt()</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;		</span><span class="cpp1-comment">//Função&nbsp;de&nbsp;tratamento&nbsp;da&nbsp;interrupção
+</span><span class="cpp1-symbol">{
+</span><span class="cpp1-reservedword">if</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">(INTCON.T0IF</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">==</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-number">1</span><span class="cpp1-symbol">)</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;	</span><span class="cpp1-comment">/*Se&nbsp;ocorrer&nbsp;a&nbsp;interrupção&nbsp;do&nbsp;Timer&nbsp;1,&nbsp;portanto,&nbsp;se
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;			o&nbsp;flag&nbsp;T0IF&nbsp;for&nbsp;para&nbsp;1,&nbsp;esxecuta&nbsp;o&nbsp;bloco&nbsp;abaixo&nbsp;*/
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;</span><span class="cpp1-symbol">{
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;</span><span class="cpp1-identifier">INTCON.T0IF</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-number">0</span><span class="cpp1-symbol">;</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;		</span><span class="cpp1-comment">//Limpa&nbsp;o&nbsp;flag&nbsp;de&nbsp;interrupção&nbsp;do&nbsp;Timer&nbsp;0
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;</span><span class="cpp1-identifier">TMR0</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-number">61</span><span class="cpp1-symbol">;</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;		</span><span class="cpp1-comment">//re-armazena&nbsp;o&nbsp;valor&nbsp;inicial&nbsp;do&nbsp;Timer&nbsp;0
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;</span><span class="cpp1-reservedword">if</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">(conta</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">&gt;=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-number">20</span><span class="cpp1-symbol">)</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;		</span><span class="cpp1-comment">//Se&nbsp;ocorreu&nbsp;a&nbsp;interrupção&nbsp;por&nbsp;20&nbsp;vezes
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-symbol">{
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-identifier">PORTD.F0</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">~PORTD.F0;</span><span class="cpp1-space">&nbsp;&nbsp;	</span><span class="cpp1-comment">/*Inverte&nbsp;a&nbsp;posição&nbsp;somente&nbsp;do&nbsp;pino&nbsp;0&nbsp;da&nbsp;porta&nbsp;D
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;		onde&nbsp;se&nbsp;encontra&nbsp;conectado&nbsp;o&nbsp;LED1*/
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-identifier">conta</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-number">0</span><span class="cpp1-symbol">;</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;		</span><span class="cpp1-comment">//Zera&nbsp;a&nbsp;variável&nbsp;de&nbsp;controle
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-symbol">}
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;</span><span class="cpp1-identifier">conta++;</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;		&nbsp;</span><span class="cpp1-comment">/*Incrementa&nbsp;a&nbsp;variável&nbsp;de&nbsp;controle,&nbsp;caso&nbsp;não&nbsp;tenha
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;		ocorrido&nbsp;a&nbsp;interrupção&nbsp;por&nbsp;20&nbsp;vezes*/
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;</span><span class="cpp1-symbol">}
+
+</span><span class="cpp1-reservedword">if</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">(PIR1.TMR1IE</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">==</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-number">1</span><span class="cpp1-symbol">)</span><span class="cpp1-space">&nbsp;		</span><span class="cpp1-comment">/*Se&nbsp;ocorrer&nbsp;a&nbsp;interrupção&nbsp;do&nbsp;Timer&nbsp;1,&nbsp;portanto,&nbsp;se
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;			o&nbsp;flag&nbsp;T0IF&nbsp;for&nbsp;para&nbsp;1,&nbsp;esxecuta&nbsp;o&nbsp;bloco&nbsp;abaixo&nbsp;*/
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;</span><span class="cpp1-symbol">{
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;</span><span class="cpp1-identifier">PIR1.TMR1IE</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-number">0</span><span class="cpp1-symbol">;</span><span class="cpp1-space">&nbsp;		&nbsp;</span><span class="cpp1-comment">//Limpa&nbsp;o&nbsp;flag&nbsp;de&nbsp;interrupção&nbsp;do&nbsp;Timer&nbsp;1
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;</span><span class="cpp1-identifier">TMR1L</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-hexadecimal">0xDC</span><span class="cpp1-symbol">;</span><span class="cpp1-space">&nbsp;&nbsp;	&nbsp;	</span><span class="cpp1-comment">//Parte&nbsp;menos&nbsp;significativa&nbsp;do&nbsp;valor&nbsp;0X0BDC
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;</span><span class="cpp1-identifier">TMR1H</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-hexadecimal">0x0B</span><span class="cpp1-symbol">;</span><span class="cpp1-space">&nbsp;&nbsp;	&nbsp;	</span><span class="cpp1-comment">//Parte&nbsp;mais&nbsp;significativa&nbsp;do&nbsp;valor&nbsp;0X0BDC
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;</span><span class="cpp1-reservedword">if</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">(conta1</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">&gt;=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-number">4</span><span class="cpp1-symbol">)</span><span class="cpp1-space">&nbsp;&nbsp;		</span><span class="cpp1-comment">//Se&nbsp;ocorreu&nbsp;a&nbsp;interrupção&nbsp;por&nbsp;4&nbsp;vezes
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-symbol">{
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-identifier">PORTD.F6</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">~PORTD.F6;
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-identifier">PORTD.F7</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">~PORTD.F7;</span><span class="cpp1-space">&nbsp;	</span><span class="cpp1-comment">/*Inverte&nbsp;a&nbsp;posição&nbsp;somente&nbsp;dos&nbsp;pinos&nbsp;6&nbsp;e&nbsp;7&nbsp;da&nbsp;porta&nbsp;D
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;		onde&nbsp;se&nbsp;encontram&nbsp;conectados&nbsp;os&nbsp;LED's&nbsp;7&nbsp;e&nbsp;8*/
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-identifier">conta1</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-number">0</span><span class="cpp1-symbol">;</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;		&nbsp;</span><span class="cpp1-comment">//Zera&nbsp;a&nbsp;variável&nbsp;de&nbsp;controle
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-symbol">}
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;</span><span class="cpp1-identifier">conta1++;</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;		</span><span class="cpp1-comment">/*Incrementa&nbsp;a&nbsp;variável&nbsp;de&nbsp;controle,&nbsp;caso&nbsp;não&nbsp;tenha
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;			ocorrido&nbsp;a&nbsp;interrupção&nbsp;por&nbsp;4&nbsp;vezes*/
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;</span><span class="cpp1-symbol">}
+}
+
+
+</span><span class="cpp1-reservedword">void</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-identifier">main()
+{
+TRISD</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-number">0</span><span class="cpp1-symbol">;</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;		</span><span class="cpp1-comment">//Direciona&nbsp;toda&nbsp;a&nbsp;porta&nbsp;D&nbsp;como&nbsp;saída
+</span><span class="cpp1-identifier">PORTD</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-number">0</span><span class="cpp1-symbol">;</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;		</span><span class="cpp1-comment">//Limpa&nbsp;a&nbsp;porta&nbsp;D&nbsp;apagando&nbsp;os&nbsp;LED's
+
+</span><span class="cpp1-identifier">OPTION_REG</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-hexadecimal">0X87</span><span class="cpp1-symbol">;</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;	</span><span class="cpp1-comment">/*Configura&nbsp;o&nbsp;Registrador&nbsp;OPTION_REG
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;			RBPU&nbsp;=&nbsp;1&nbsp;-&gt;&nbsp;PULL&nbsp;UP's&nbsp;porta&nbsp;B&nbsp;desligados
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;			INTEDG&nbsp;=&nbsp;0&nbsp;Interrupção&nbsp;na&nbsp;borda&nbsp;de&nbsp;descida&nbsp;do&nbsp;sinal
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;			...no&nbsp;pino&nbsp;RB0&nbsp;(não&nbsp;utilizado&nbsp;neste&nbsp;exemplo).
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;			T0CS&nbsp;=&nbsp;0&nbsp;-&gt;&nbsp;Incremento&nbsp;pelo&nbsp;ciclo&nbsp;de&nbsp;máquina
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;			...0,5us&nbsp;para&nbsp;o&nbsp;cristal&nbsp;de&nbsp;8MHz.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;			T0SE&nbsp;=&nbsp;0&nbsp;-&gt;&nbsp;Incremento&nbsp;na&nbsp;borda&nbsp;de&nbsp;subida.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;			PSA&nbsp;=&nbsp;0&nbsp;-&gt;&nbsp;Prescale&nbsp;aplicado&nbsp;ao&nbsp;Timer&nbsp;0
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;			&nbsp;PS2,&nbsp;PS1&nbsp;e&nbsp;PS0&nbsp;=&nbsp;1&nbsp;-&gt;&nbsp;Prescale&nbsp;=&nbsp;1:256*/
+
+</span><span class="cpp1-identifier">TMR0</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-number">61</span><span class="cpp1-symbol">;</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;		</span><span class="cpp1-comment">//Valor&nbsp;Inicial&nbsp;para&nbsp;o&nbsp;timer&nbsp;0
+
+</span><span class="cpp1-identifier">TMR1L</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-hexadecimal">0xDC</span><span class="cpp1-symbol">;</span><span class="cpp1-space">&nbsp;&nbsp;		</span><span class="cpp1-comment">//Parte&nbsp;menos&nbsp;significativa&nbsp;do&nbsp;valor&nbsp;0X0BDC
+</span><span class="cpp1-identifier">TMR1H</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-hexadecimal">0x0B</span><span class="cpp1-symbol">;</span><span class="cpp1-space">&nbsp;&nbsp;		</span><span class="cpp1-comment">//Parte&nbsp;mais&nbsp;significativa&nbsp;do&nbsp;valor&nbsp;0X0BDC
+
+
+</span><span class="cpp1-identifier">T1CON</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-binary">0b00110001</span><span class="cpp1-symbol">;</span><span class="cpp1-space">&nbsp;&nbsp;	</span><span class="cpp1-comment">/*Neste&nbsp;regsitrador&nbsp;será&nbsp;feita&nbsp;a&nbsp;configuração&nbsp;do&nbsp;Timer&nbsp;1
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;			T1CKPS1&nbsp;e&nbsp;T1CKPS2&nbsp;em&nbsp;nível&nbsp;lógico&nbsp;1&nbsp;para&nbsp;ajustar&nbsp;o&nbsp;pres-
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;			...caler&nbsp;de&nbsp;1:8;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;			T1OSCEN&nbsp;=&nbsp;0&nbsp;-&gt;&nbsp;Desabilitado&nbsp;o&nbsp;oscilador&nbsp;externo;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;			/T1SYNC&nbsp;=&nbsp;0&nbsp;-&gt;&nbsp;Sincronismo&nbsp;desligado;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;			TMR1CS&nbsp;=&nbsp;0&nbsp;-&gt;&nbsp;Clock&nbsp;interno&nbsp;pelo&nbsp;ciclo&nbsp;de&nbsp;máquina;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;			TMR1ON&nbsp;=&nbsp;1&nbsp;-&gt;&nbsp;Inicia&nbsp;o&nbsp;contador&nbsp;Timer&nbsp;1&nbsp;*/
+
+</span><span class="cpp1-identifier">INTCON</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-binary">0b11100000</span><span class="cpp1-symbol">;</span><span class="cpp1-space">&nbsp;&nbsp;	</span><span class="cpp1-comment">/*Configura&nbsp;o&nbsp;registrador&nbsp;INTCON
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;			&nbsp;GIE&nbsp;=&nbsp;1&nbsp;(bit7)&nbsp;-&gt;&nbsp;Habilita&nbsp;a&nbsp;interrupção&nbsp;global
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;			PEIE&nbsp;=&nbsp;1&nbsp;(bit&nbsp;6)-&gt;&nbsp;Habilita&nbsp;a&nbsp;interrupção&nbsp;dos&nbsp;periféricos
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;			T0IE&nbsp;=&nbsp;1&nbsp;(bit&nbsp;5)-&gt;&nbsp;Habilita&nbsp;a&nbsp;interrupção&nbsp;do&nbsp;Timer&nbsp;0*/
+
+</span><span class="cpp1-identifier">PIE1.TMR1IF</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-symbol">=</span><span class="cpp1-space">&nbsp;</span><span class="cpp1-number">1</span><span class="cpp1-symbol">;</span><span class="cpp1-space">		</span><span class="cpp1-comment">//Habilita&nbsp;a&nbsp;interrupção&nbsp;do&nbsp;Timer&nbsp;1
+
+
+</span><span class="cpp1-reservedword">while</span><span class="cpp1-symbol">(</span><span class="cpp1-number">1</span><span class="cpp1-symbol">)
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-symbol">{
+
+</span><span class="cpp1-space">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="cpp1-symbol">}
+
+}
+
+</span></code></pre><!--EndFragment--></body>
+</html>

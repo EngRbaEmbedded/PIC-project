@@ -1,0 +1,76 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004     @SCRATCH
+005     x
+006     lcd_ini.conta
+006     MAIN.@SCRATCH1
+007     lcd_escreve.c
+008     @delay_ms1.P1
+008     lcd_pos_xy.x
+009     lcd_pos_xy.y
+00A     lcd_pos_xy.endereco
+00B     lcd_envia_byte.nivel
+00C     lcd_envia_byte.dado
+00D     lcd_cmd.cmd
+F83     PSP_DATA
+FB4.6   C1OUT
+FB4.7   C2OUT
+FBB     CCP_2_LOW
+FBB     CCP_2
+FBB     CCP_2_HIGH
+FBE     CCP_1_HIGH
+FBE     CCP_1
+FBE     CCP_1_LOW
+FE9-FEA @WRITE_PROGRAM_MEMORY.P1
+FE9-FEA @READ_PROGRAM_MEMORY.P2
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P1
+FF6-FF8 @READ_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+0068  @delay_ms1
+008E  lcd_cmd
+00EC  lcd_envia_byte
+0112  lcd_pos_xy
+0132  lcd_escreve
+009E  lcd_ini
+017A  MAIN
+0004  @const73
+0024  @const74
+0044  @const76
+017A  @cinit
+
+
+User Memory space: 
+
+Project Directory:
+    D:\CDs Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4520\EEPROM\
+
+Project Files:
+    Eeprom.c
+    C:\Arquivos de programas\PICC\devices\18F4520.h
+    LCD8B.c
+
+Units:
+    D:\CDs Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4520\EEPROM\Eeprom.c (main)
+
+Compiler Settings:
+    Processor:      PIC18F4520
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    Errors:      Eeprom.err
+    Ext Symbols: Eeprom.esym
+    INHX32:      Eeprom.hex
+    Symbols:     Eeprom.sym
+    List:        Eeprom.lst
+    Debug/COFF:  Eeprom.cof
+    Project:     Eeprom.PJT
+    Call Tree:   Eeprom.tre
+    Statistics:  Eeprom.sta

@@ -1,0 +1,38 @@
+MPLINK 4.20, Linker
+Linker Map File - Created Mon Sep 29 21:10:47 2008
+
+                                 Section Info
+                  Section       Type    Address   Location Size(Bytes)
+                ---------  ---------  ---------  ---------  ---------
+                   .org_0       code   0x000000    program   0x00001e
+                   .cinit    romdata   0x00000f    program   0x000004
+                  .config       code   0x002007    program   0x000002
+
+
+
+                              Program Memory Usage 
+                               Start         End      
+                           ---------   ---------      
+                            0x000000    0x000010      
+                            0x002007    0x002007      
+            18 out of 2182 program addresses used, program memory utilization is 0%
+
+
+
+                              Symbols - Sorted by Name
+                     Name    Address   Location    Storage File                     
+                ---------  ---------  ---------  --------- ---------                
+                     LOOP   0x000004    program     static E:\Curso PIC Básico Asm\Projetos\Delay\Delay.asm
+                      ms1   0x000009    program     static E:\Curso PIC Básico Asm\Projetos\Delay\Delay.asm
+                      ms2   0x00000b    program     static E:\Curso PIC Básico Asm\Projetos\Delay\Delay.asm
+
+
+
+                              Symbols - Sorted by Address
+                     Name    Address   Location    Storage File                     
+                ---------  ---------  ---------  --------- ---------                
+                     LOOP   0x000004    program     static E:\Curso PIC Básico Asm\Projetos\Delay\Delay.asm
+                      ms1   0x000009    program     static E:\Curso PIC Básico Asm\Projetos\Delay\Delay.asm
+                      ms2   0x00000b    program     static E:\Curso PIC Básico Asm\Projetos\Delay\Delay.asm
+
+

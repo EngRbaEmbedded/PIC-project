@@ -1,0 +1,102 @@
+004-005 @READ_PROGRAM_MEMORY8.P1
+004     @WRITE_PROGRAM_MEMORY8.P2
+008     PSP_DATA
+015     CCP_1
+015     CCP_1_HIGH
+015     CCP_1_LOW
+01B     CCP_2
+01B     CCP_2_LOW
+01B     CCP_2_HIGH
+020     @TRIS_C
+021     MAIN.rd
+022-023 read_ext_eeprom.address
+022     @PRINTF_X_66.P1
+022     lcd_ini.conta
+022-023 write_ext_eeprom.address
+022     MAIN.@SCRATCH1
+023     @PRINTF_X_66.P1
+024     lcd_escreve.c
+024     read_ext_eeprom.output_d
+024     write_ext_eeprom.output_d
+025     @I2C_READ_1.P1
+025     lcd_pos_xy.x
+025.0   ext_eeprom_ready.ack
+025     @delay_ms1.P1
+025     write_ext_eeprom.@SCRATCH1
+025     read_ext_eeprom.@SCRATCH1
+026     lcd_pos_xy.y
+026     @I2C_READ_1.@SCRATCH1
+026     write_ext_eeprom.@SCRATCH2
+026     read_ext_eeprom.@SCRATCH2
+027     lcd_pos_xy.endereco
+027     @I2C_WRITE_1.P1
+027     @I2C_READ_1.@SCRATCH2
+028     lcd_envia_byte.nivel
+029     lcd_envia_byte.dado
+02A     lcd_cmd.cmd
+077     @SCRATCH
+078     @SCRATCH
+078     _RETURN_
+079     @SCRATCH
+07A     @SCRATCH
+07B     @SCRATCH
+09C.6   C1OUT
+09C.7   C2OUT
+10D-10E @WRITE_PROGRAM_MEMORY8.P1
+10D-10E @READ_PROGRAM_MEMORY8.P2
+
+ROM Allocation:
+0069  @delay_ms1
+007D  lcd_cmd
+00C7  lcd_envia_byte
+00F9  lcd_pos_xy
+00DF  lcd_escreve
+008B  lcd_ini
+025A  @I2C_READ_1
+0115  @I2C_WRITE_1
+00BA  init_ext_eeprom
+015F  ext_eeprom_ready
+019A  write_ext_eeprom
+01EE  read_ext_eeprom
+02DE  MAIN
+0004  @const87
+0017  @const88
+002D  @const89
+0043  @const90
+0053  @const91
+02BB  @PRINTF_X_66
+02DE  @cinit
+
+
+User Memory space: 
+
+Project Directory:
+    D:\CDs Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 16F877A\I2C\
+
+Project Files:
+    I2C.c
+    C:\Arquivos de programas\PICC\devices\16F877A.h
+    LCD8B.c
+    2404.c
+
+Units:
+    D:\CDs Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 16F877A\I2C\I2C.c (main)
+
+Compiler Settings:
+    Processor:      PIC16F877A
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    Errors:      I2C.err
+    Ext Symbols: I2C.esym
+    INHX8:       I2C.hex
+    Symbols:     I2C.sym
+    List:        I2C.lst
+    Debug/COFF:  I2C.cof
+    Project:     I2C.PJT
+    Call Tree:   I2C.tre
+    Statistics:  I2C.sta

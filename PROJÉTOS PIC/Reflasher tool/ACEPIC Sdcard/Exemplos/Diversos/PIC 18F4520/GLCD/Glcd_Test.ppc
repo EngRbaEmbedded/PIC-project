@@ -1,0 +1,33 @@
+[DeviceName]
+Value=P16F877A
+[DeviceClock]
+Value=8
+[MainUnit]
+Value=Glcd_Test.c
+[DeviceFlags]
+Count=3
+Value0=_LVP_OFF = $3F7F
+Value1=_WDT_OFF = $3FFB
+Value2=_HS_OSC = $3FFE
+[ProjectFiles]
+Count=3
+Value0=Glcd_Test.c
+Value1=bmp1.c
+Value2=bmp_Maska.c
+[SearchPath]
+Count=0
+Value4=C:\Program Files\Mikroelektronika\mikroC\2.004_beta\Uses\p16\
+Value5=C:\Program Files\Mikroelektronika\mikroC\2.004_beta\Examples\extra_examples\GLCD\P16\
+Value6=C:\Program Files\Mikroelektronika\mikroC\2.00_beta2\Defs\
+Value7=C:\Program Files\Mikroelektronika\mikroC\2.00_beta2\Uses\p16\
+Value8=C:\Program Files\Mikroelektronika\mikroC\2.00_beta2\Examples\__extra_examples\__GLCD\__P16\
+Value9=C:\Program Files\Mikroelektronika\mikroC\2.00_beta\Defs\
+Value10=C:\Program Files\Mikroelektronika\mikroC\2.00_beta\Uses\p16\
+Value11=C:\Program Files\Mikroelektronika\mikroC\2.00_beta\Examples\extra_examples\GLCD\P16\
+Value12=C:\Program Files\Mikroelektronika\mikroC\2.00_beta\Examples\extra_examples\__GLCD\_P16\
+[EEPROMinfo]
+isused=0
+[ObjLibFiles]
+Count=0
+[IncludePath]
+Count=0

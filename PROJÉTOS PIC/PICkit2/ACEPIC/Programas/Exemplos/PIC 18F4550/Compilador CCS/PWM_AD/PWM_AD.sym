@@ -1,0 +1,102 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004-005 ad
+006     ciclo
+007-008 @PRINTF_LU_75.P1
+007     lcd_ini.conta
+007     MAIN.@SCRATCH1
+007     @PSTRINGC_75.@SCRATCH1
+008     MAIN.@SCRATCH2
+008     @PSTRINGC_75.@SCRATCH2
+009-00A @DIV1616.P1
+009-00A @MUL1616.P2
+009     @PRINTF_LU_75.@SCRATCH1
+00A     @PRINTF_LU_75.@SCRATCH2
+00B-00C @MUL1616.P1
+00B-00C @DIV1616.P2
+00B     @PRINTF_LU_75.@SCRATCH3
+00C     @PRINTF_LU_75.@SCRATCH4
+00D     @MUL1616.@SCRATCH1
+00D     @DIV1616.@SCRATCH1
+00D     @PRINTF_LU_75.@SCRATCH5
+00E     @PRINTF_LU_75.@SCRATCH6
+00F     @PRINTF_LU_75.@SCRATCH7
+010     lcd_escreve.c
+011     lcd_pos_xy.x
+011     @delay_ms1.P1
+012     lcd_pos_xy.y
+013     lcd_pos_xy.endereco
+014     lcd_envia_byte.nivel
+015     lcd_envia_byte.dado
+016     lcd_cmd.cmd
+F83     PSP_DATA
+FB4.6   C1OUT
+FB4.7   C2OUT
+FBB     CCP_2
+FBB     CCP_2_LOW
+FBC     CCP_2_HIGH
+FBE     CCP_1
+FBE     CCP_1_LOW
+FBF     CCP_1_HIGH
+FE1-FE2 @WRITE_PACKED_MEMORY.P1
+FE1-FE2 @READ_PACKED_MEMORY.P2
+FE9-FEA @WRITE_PACKED_MEMORY.P1
+FE9-FEA @READ_PROGRAM_MEMORY.P2
+FE9-FEA @WRITE_PROGRAM_MEMORY.P3
+FE9-FEA @READ_PACKED_MEMORY.P4
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P1
+FF6-FF8 @READ_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+0014  @delay_ms1
+003A  lcd_cmd
+0098  lcd_envia_byte
+00BE  lcd_pos_xy
+00DE  lcd_escreve
+004A  lcd_ini
+025E  MAIN
+0004  @const83
+0126  @PSTRINGC_75
+0146  @MUL1616
+0166  @DIV1616
+000E  @const91
+01AA  @PRINTF_LU_75
+025E  @cinit
+
+
+User Memory space: 
+
+User Memory space: 
+
+Project Directory:
+    D:\CDs Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4550\PWM_AD\
+
+Project Files:
+    PWM_AD.c
+    C:\Arquivos de programas\PICC\devices\18F4550.h
+    LCD8B.c
+
+Units:
+    D:\CDs Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4550\PWM_AD\PWM_AD (main)
+
+Compiler Settings:
+    Processor:      PIC18F4550
+    Pointer Size:   16
+    ADC Range:      0-1023
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    Errors:      PWM_AD.err
+    Ext Symbols: PWM_AD.esym
+    INHX32:      PWM_AD.hex
+    Symbols:     PWM_AD.sym
+    List:        PWM_AD.lst
+    Debug/COFF:  PWM_AD.cof
+    Project:     PWM_AD.PJT
+    Call Tree:   PWM_AD.tre
+    Statistics:  PWM_AD.sta

@@ -1,0 +1,148 @@
+CCS PCH C Compiler, Version 4.057, 63712               26-set-09 15:17
+
+               Filename: H:\CDS Kits ACEPIC\CD ACEPIC SD\Programas\Exemplos\PIC18F4550\Leds\Leds.lst
+
+               ROM used: 180 bytes (1%)
+                         Largest free fragment is 32588
+               RAM used: 7 (0%) at main() level
+                         8 (0%) worst case
+               Stack:    1 locations
+
+*
+0000:  GOTO   002A
+.................... #include <18F4550.h> 
+.................... //////// Standard Header file for the PIC18F4550 device //////////////// 
+.................... #device PIC18F4550 
+.................... #list 
+....................  
+.................... #fuses HS,NOWDT,NOPROTECT,NOLVP 
+.................... #use delay(clock=8000000) 
+0004:  CLRF   FEA
+0006:  MOVLW  08
+0008:  MOVWF  FE9
+000A:  MOVF   FEF,W
+000C:  BZ    0028
+000E:  MOVLW  02
+0010:  MOVWF  01
+0012:  CLRF   00
+0014:  DECFSZ 00,F
+0016:  BRA    0014
+0018:  DECFSZ 01,F
+001A:  BRA    0012
+001C:  MOVLW  97
+001E:  MOVWF  00
+0020:  DECFSZ 00,F
+0022:  BRA    0020
+0024:  DECFSZ FEF,F
+0026:  BRA    000E
+0028:  RETLW  00
+....................  
+.................... void main() { 
+002A:  CLRF   FF8
+002C:  BCF    FD0.7
+002E:  CLRF   FEA
+0030:  CLRF   FE9
+0032:  MOVF   FC1,W
+0034:  ANDLW  C0
+0036:  IORLW  0F
+0038:  MOVWF  FC1
+003A:  MOVLW  07
+003C:  MOVWF  FB4
+....................  
+....................   int i, led; 
+....................  
+....................   led = 2; 
+003E:  MOVLW  02
+0040:  MOVWF  07
+....................   output_b(0x00); 
+0042:  CLRF   F93
+0044:  CLRF   F8A
+....................  
+....................   while(TRUE) { 
+....................                for (i=0;i<=4;i++) { 
+0046:  CLRF   06
+0048:  MOVF   06,W
+004A:  SUBLW  04
+004C:  BNC   0068
+....................                                    output_b(0x00); 
+004E:  CLRF   F93
+0050:  CLRF   F8A
+....................                                    delay_ms(100); 
+0052:  MOVLW  64
+0054:  MOVWF  08
+0056:  RCALL  0004
+....................                                    output_b(0xFC); 
+0058:  CLRF   F93
+005A:  MOVLW  FC
+005C:  MOVWF  F8A
+....................                                    delay_ms(100); 
+005E:  MOVLW  64
+0060:  MOVWF  08
+0062:  RCALL  0004
+....................                                   } 
+0064:  INCF   06,F
+0066:  BRA    0048
+....................                output_b(0x00); 
+0068:  CLRF   F93
+006A:  CLRF   F8A
+....................                for (i=2;i<=8;i++) { 
+006C:  MOVLW  02
+006E:  MOVWF  06
+0070:  MOVF   06,W
+0072:  SUBLW  08
+0074:  BNC   0088
+....................                                    delay_ms(100); 
+0076:  MOVLW  64
+0078:  MOVWF  08
+007A:  RCALL  0004
+....................                                    output_b(led); 
+007C:  CLRF   F93
+007E:  MOVFF  07,F8A
+....................                                    rotate_left(&led,1); 
+0082:  RLNCF  07,F
+....................                                   } 
+0084:  INCF   06,F
+0086:  BRA    0070
+....................                rotate_right(&led,1);                    
+0088:  RRNCF  07,F
+....................                for (i=2;i<=8;i++) { 
+008A:  MOVLW  02
+008C:  MOVWF  06
+008E:  MOVF   06,W
+0090:  SUBLW  08
+0092:  BNC   00A6
+....................                                    delay_ms(100); 
+0094:  MOVLW  64
+0096:  MOVWF  08
+0098:  RCALL  0004
+....................                                    output_b(led); 
+009A:  CLRF   F93
+009C:  MOVFF  07,F8A
+....................                                    rotate_right(&led,1); 
+00A0:  RRNCF  07,F
+....................                                   }  
+00A2:  INCF   06,F
+00A4:  BRA    008E
+....................                led = 2;                    
+00A6:  MOVLW  02
+00A8:  MOVWF  07
+....................                delay_ms(100);                    
+00AA:  MOVLW  64
+00AC:  MOVWF  08
+00AE:  RCALL  0004
+....................                                
+....................               } 
+00B0:  BRA    0046
+....................  
+.................... } 
+....................  
+00B2:  SLEEP 
+
+Configuration Fuses:
+   Word  1: 0C20   NOIESO NOFCMEN HS PLL1 CPUDIV1 USBDIV
+   Word  2: 1E1E   BROWNOUT NOWDT BORV20 PUT WDT32768 NOVREGEN RESERVED
+   Word  3: 8300   PBADEN CCP2C1 MCLR NOLPT1OSC RESERVED
+   Word  4: 0081   STVREN NODEBUG NOLVP NOXINST NOICPRT RESERVED
+   Word  5: C00F   NOPROTECT NOCPD NOCPB
+   Word  6: E00F   NOWRT NOWRTD NOWRTC NOWRTB
+   Word  7: 400F   NOEBTR NOEBTRB

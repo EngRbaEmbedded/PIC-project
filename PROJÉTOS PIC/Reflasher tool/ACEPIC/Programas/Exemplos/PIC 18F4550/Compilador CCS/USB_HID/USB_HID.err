@@ -1,0 +1,7 @@
+>>> Warning 216 "USB_HID.c" Line 177(0,1): Interrupts disabled during call to prevent re-entrancy:  (usb_token_reset)
+>>> Warning 216 "USB_HID.c" Line 177(0,1): Interrupts disabled during call to prevent re-entrancy:  (usb_flush_in)
+>>> Warning 216 "USB_HID.c" Line 177(0,1): Interrupts disabled during call to prevent re-entrancy:  (usb_flush_out)
+>>> Warning 202 "USB_HID.c" Line 91(16,30): Variable never used:   last_connected
+>>> Warning 202 "USB_HID.c" Line 92(16,31): Variable never used:   last_enumerated
+      Memory usage:   ROM=13%      RAM=53% - 55%
+      0 Errors,  5 Warnings.

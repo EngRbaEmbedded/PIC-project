@@ -1,0 +1,105 @@
+
+ROM used: 7052 (22%)
+          7052 (22%) including unused fragments
+
+          7 Average locations per line
+          15 Average locations per statement
+
+RAM used: 94 (6%) at main() level
+          110 (7%) worst case
+
+Stack used: 7 worst case (out of 30 total available)
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+  554   439  92  main.c
+    9     0   0  main.h
+  394     0   0  C:\PROGRA~1\PICC\devices\18F458.h
+   88    36   8  C:\PROGRA~1\PICC\drivers\LCD8B.c
+----- -----
+ 1045   475 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     40   0   1             @delay_ms1
+0     16   0   1    59  1.2  lcd_cmd
+0     36   0   2   127  1.8  lcd_envia_byte
+0     34   0   3   173  5.0  lcd_pos_xy
+0     70   0   1   290  4.1  lcd_escreve
+0     78   1   1   325  3.3  lcd_ini
+0     30   0   0   119  3.4  EXT2_isr
+0     30   0   0   119  3.4  EXT_isr
+0    450   3   1  2182  5.9  EXT1_isr
+0    574   4   2  1822  8.7  MAIN
+0     64   0   0             @const130
+0     46   0   0             @const131
+0    124   1  13             @DIV3232
+0     46   0   0             @const135
+0    178   1   9             @PRINTF_LU_57
+0     64   0   0             @const138
+0     50   0   0             @goto10255
+0    142   1   1   926  3.8  PRE_SELECTIONED
+0     64   0   0             @const140
+0    166   1   1  1049  3.9  VOLKSWAGEN
+0     44   0   0             @const141
+0    178   1   1  1049  3.9  FORD_DURATEC
+0     44   0   0             @const142
+0    194   1   1  1056  3.9  NISSAN
+0     46   0   0             @const143
+0    162   1   1  1049  3.9  FORD_SIGMA
+0     44   0   0             @const144
+0    154   1   1  1049  3.9  HYUNDAI
+0     44   0   0             @const145
+0    154   1   1  1056  3.9  GM
+0     42   0   0             @const146
+0    162   1   1  1049  3.9  FIAT
+0     44   0   0             @const147
+0   2008  14   2  5108  6.4  MAN_SELECTIONED
+0     60   0   0             @const148
+0     44   0   0             @const149
+0     40   0   3             @DIV88
+0    102   1   2             @PRINTF_U_57
+0     44   0   0             @const156
+0     42   0   0             @const157
+0     46   0   0             @const158
+0     46   0   0             @const159
+0     46   0   0             @const160
+0     46   0   0             @const161
+0     46   0   0             @const162
+0     46   0   0             @const163
+0     46   0   0             @const164
+0     46   0   0             @const165
+0     46   0   0             @const166
+0     46   0   0             @const167
+0     46   0   0             @const168
+0     46   0   0             @const169
+0     46   0   0             @const170
+0     46   0   0             @const171
+0     46   0   0             @const172
+0     46   0   0             @const173
+0     46   0   0             @const174
+0     46   0   0             @const175
+0     46   0   0             @const176
+0     46   0   0             @const177
+
+Program metrics:
+    Functions               18
+    Statements              475
+    Comments                171
+    Volume (V)              28698
+    Difficilty (D)          73.0
+    Effort to implement (E) 2094790
+    Time to implement (T)   32 hours, 20 minutes
+    Est Delivered Bugs (B)  5
+    Cyclomatic Complexity   90
+    Maintainability (MI)    29
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-00006     0  4  
+00008-000B4   174  0  
+000B6-07FFE  6874  25712  
+
+
+

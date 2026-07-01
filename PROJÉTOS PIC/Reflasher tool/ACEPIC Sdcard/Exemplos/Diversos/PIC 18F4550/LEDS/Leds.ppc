@@ -1,0 +1,50 @@
+[DeviceName]
+Value=P18F4550
+[DeviceClock]
+Value=48
+[MainUnit]
+Value=Leds.c
+[DeviceFlags]
+Count=21
+Value0=_PLLDIV_2_1L = $00F9
+Value1=_CPUDIV_OSC1_PLL2_1L = $00E7
+Value2=_USBDIV_2_1L = $00FF
+Value3=_FOSC_HSPLL_HS_1H = $00FE
+Value4=_FCMEM_OFF_1H = $00BF
+Value5=_IESO_OFF_1H = $007F
+Value6=_PWRT_ON_2L = $00FE
+Value7=_BOR_ON_2L = $00FF
+Value8=_BORV_43_2L = $00EF
+Value9=_VREGEN_ON_2L = $00FF
+Value10=_WDT_OFF_2H = $00FE
+Value11=_WDTPS_256_2H = $00F1
+Value12=_MCLRE_ON_3H = $00FF
+Value13=_LPT1OSC_OFF_3H = $00FB
+Value14=_PBADEN_OFF_3H = $00FD
+Value15=_CCP2MX_ON_3H = $00FF
+Value16=_STVREN_ON_4L = $00FF
+Value17=_LVP_OFF_4L = $00FB
+Value18=_ICPRT_OFF_4L = $00DF
+Value19=_XINST_OFF_4L = $00BF
+Value20=_DEBUG_OFF_4L = $00FF
+[BuildType]
+bType=0
+[ProjectFiles]
+Count=1
+Value0=Leds.c
+[HeaderFiles]
+Count=0
+[ObjLibFiles]
+Count=0
+[PLDFiles]
+Count=0
+[EEPROMinfo]
+isused=0
+[SearchPath]
+Count=4
+Value0=C:\Arquivos de programas\Mikroelektronika\mikroC\Defs\
+Value1=C:\Arquivos de programas\Mikroelektronika\mikroC\Uses\p18\
+Value2=F:\ACEPIC_PRO\Exemplos\PIC 16F877A\Exemplos MikroC\LEDS\
+Value3=G:\Curso MikroC\ACEPIC 40\LEDS\
+[IncludePath]
+Count=0

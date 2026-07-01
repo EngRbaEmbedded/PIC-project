@@ -1,0 +1,12 @@
+ÀÄCD ACEPIC PRO V2
+   ÃÄMAIN  0/300  Ram=2
+   ³  ÃÄ??0??
+   ³  ÃÄ@DIV1616  0/66  Ram=5
+   ³  ÃÄ@DIV1616  0/66  Ram=5
+   ³  ÃÄ@DIV1616  0/66  Ram=5
+   ³  ÃÄ@DIV1616  0/66  Ram=5
+   ³  ÃÄ@DIV1616  0/66  Ram=5
+   ³  ÃÄ@DIV1616  0/66  Ram=5
+   ³  ÀÄ@delay_ms1  0/40  Ram=1
+   ÀÄtrata_t0  0/162  Ram=1
+      ÀÄ@goto10048  0/34  Ram=0

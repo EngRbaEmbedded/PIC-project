@@ -1,0 +1,54 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004     @SCRATCH
+006     main.i
+007     main.led
+008     @delay_ms1.P1
+F83     PSP_DATA
+FBB     CCP_2_LOW
+FBB-FBC CCP_2
+FBC     CCP_2_HIGH
+FBE     CCP_1_LOW
+FBE-FBF CCP_1
+FBF     CCP_1_HIGH
+FE9-FEA @WRITE_PROGRAM_MEMORY.P1
+FE9-FEA @READ_PROGRAM_MEMORY.P2
+FF6-FF8 @READ_PROGRAM_MEMORY.P1
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+0004  @delay_ms1
+002A  main
+002A  @cinit
+
+Project Directory:
+    F:\ACE PIC 40\CD KIT\Exemplos\18F452\Leds\
+
+Project Files:
+    LED2.c
+    C:\Arquivos de programas\PICC\devices\18F452.h
+
+Units:
+    F:\ACE PIC 40\CD KIT\Exemplos\18F452\Leds\LED2.c (main)
+
+Compiler Settings:
+    Processor:      PIC18F452
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    Errors:      LED2.err
+    Ext Symbols: LED2.esym
+    INHX32:      LED2.hex
+    Symbols:     LED2.sym
+    List:        LED2.lst
+    Debug/COFF:  LED2.cof
+    Project:     LED2.PJT
+    Call Tree:   LED2.tre
+    Statistics:  LED2.sta

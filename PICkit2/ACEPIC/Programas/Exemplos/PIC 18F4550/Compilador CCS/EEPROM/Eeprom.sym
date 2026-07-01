@@ -1,0 +1,88 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004     x
+005     lcd_ini.conta
+005     @PSTRINGCN_75.P1
+005     MAIN.@SCRATCH1
+005     @PSTRINGC_75.@SCRATCH1
+006     @PSTRINGC_75.@SCRATCH2
+006     @PSTRINGCN_75.@SCRATCH1
+007     @PSTRINGCN_75.@SCRATCH2
+008     lcd_escreve.c
+009     lcd_pos_xy.x
+009     @delay_ms1.P1
+00A     lcd_pos_xy.y
+00B     lcd_pos_xy.endereco
+00C     lcd_envia_byte.nivel
+00D     lcd_envia_byte.dado
+00E     lcd_cmd.cmd
+F83     PSP_DATA
+FB4.6   C1OUT
+FB4.7   C2OUT
+FBB     CCP_2_LOW
+FBB     CCP_2
+FBC     CCP_2_HIGH
+FBE     CCP_1_LOW
+FBE     CCP_1
+FBF     CCP_1_HIGH
+FE1-FE2 @READ_PACKED_MEMORY.P1
+FE1-FE2 @WRITE_PACKED_MEMORY.P2
+FE9-FEA @WRITE_PROGRAM_MEMORY.P1
+FE9-FEA @READ_PROGRAM_MEMORY.P2
+FE9-FEA @WRITE_PACKED_MEMORY.P3
+FE9-FEA @READ_PACKED_MEMORY.P4
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P1
+FF6-FF8 @READ_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+0038  @delay_ms1
+005E  lcd_cmd
+00BC  lcd_envia_byte
+00E2  lcd_pos_xy
+0102  lcd_escreve
+006E  lcd_ini
+018A  MAIN
+0004  @const82
+014A  @PSTRINGC_75
+0014  @const84
+0024  @const86
+016A  @PSTRINGCN_75
+018A  @cinit
+
+
+User Memory space: 
+
+User Memory space: 
+
+Project Directory:
+    D:\CDs Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4550\EEPROM\
+
+Project Files:
+    Eeprom.c
+    C:\Arquivos de programas\PICC\devices\18F4550.h
+    LCD8B.c
+
+Units:
+    D:\CDs Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4550\EEPROM\Eeprom (main)
+
+Compiler Settings:
+    Processor:      PIC18F4550
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    Errors:      Eeprom.err
+    Ext Symbols: Eeprom.esym
+    INHX32:      Eeprom.hex
+    Symbols:     Eeprom.sym
+    List:        Eeprom.lst
+    Debug/COFF:  Eeprom.cof
+    Project:     Eeprom.PJT
+    Call Tree:   Eeprom.tre
+    Statistics:  Eeprom.sta

@@ -1,0 +1,90 @@
+
+ROM used: 3718 (11%)
+          3718 (11%) including unused fragments
+
+          1 Average locations per line
+          4 Average locations per statement
+
+RAM used: 539 (26%) at main() level
+          584 (29%) worst case
+
+Stack used: 7 worst case (out of 31 total available)
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   79    30   3  SDCARD.c
+  429     0   0  ..\..\..\..\..\..\..\..\..\..\Program Files\PICC\devices\18f4550.h
+ 1273   359  42  ..\..\..\..\..\..\..\..\..\..\Program Files\PICC\drivers\stdlib.h
+   28     0   0  ..\..\..\..\..\..\..\..\..\..\Program Files\PICC\drivers\stddef.h
+  409   121  14  ..\..\..\..\..\..\..\..\..\..\Program Files\PICC\drivers\string.h
+   28     0   0  ..\..\..\..\..\..\..\..\..\..\Program Files\PICC\drivers\ctype.h
+  883   314  36  ..\..\..\..\..\..\..\..\..\..\Program Files\PICC\drivers\mmcsd.c
+  121    38   4  ..\..\..\..\..\..\..\..\..\..\Program Files\PICC\drivers\input.c
+----- -----
+ 3250   862 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     42   1   1             @delay_ms1
+0     58   1   5             @SPI_XFER_3
+0    256   3   2  1402  7.2  mmcsd_init
+0    270   4  15   811  6.8  mmcsd_read_block
+0    266   4  13   776  8.2  mmcsd_write_block
+0     24   0   0    48  1.6  mmcsd_go_idle_state
+0     26   0   0    48  1.6  mmcsd_send_op_cond
+0     70   1   2             @PRINTF_X_9600_31766_31767
+0    548   7  20  1234  6.7  mmcsd_print_cid
+0     38   1   0             @const457
+0     44   1   0             @const458
+0     50   1   0             @const459
+0     40   1   0             @const460
+0     42   1   0             @const461
+0     48   1   0             @const462
+0     38   1   0             @const463
+0     34   0   4    53  1.7  mmcsd_set_blocklen
+0     34   0   4    53  1.7  mmcsd_read_single_block
+0     34   0   4    53  1.7  mmcsd_write_single_block
+0     26   0   0    48  1.6  mmcsd_sd_send_op_cond
+0     26   0   0    48  1.6  mmcsd_app_cmd
+0     38   1   1    74  2.2  mmcsd_crc_on_off
+0    146   2  11   821  4.9  mmcsd_send_cmd
+0     56   1   2   189  4.2  mmcsd_get_r1
+0     28   0   2    96  3.2  mmcsd_wait_for_token
+0     84   1   8   597  7.0  mmcsd_crc7
+0    114   2  10   611  7.1  mmcsd_crc16
+0      4   0   0    17  0.8  mmcsd_select
+0     18   0   0    43  1.3  mmcsd_deselect
+0     40   1   0    68  2.1  mmcsd_load_buffer
+0     54   1   0   106  2.6  mmcsd_flush_buffer
+0    122   2   9   313  4.2  mmcsd_move_buffer
+0     82   1  14   188  4.7  mmcsd_read_byte
+0     72   1  12   195  4.3  mmcsd_write_byte
+0     66   1   3   174  4.4  gethex1
+0     44   1   3   171  4.8  gethex
+0    500   7  11   869  6.7  MAIN
+0     50   1   0             @const506
+0     58   1   0             @const508
+0     36   0   0             @const509
+0     26   0   0             @const510
+0     30   0   0             @const511
+0     32   0   0             @const512
+
+Program metrics:
+    Functions               27
+    Statements              862
+    Comments                1100
+    Volume (V)              15661
+    Difficilty (D)          107.5
+    Effort to implement (E) 1683780
+    Time to implement (T)   25 hours, 59 minutes
+    Est Delivered Bugs (B)  5
+    Cyclomatic Complexity   42
+    Maintainability (MI)    59
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-07FFE  3714  29050  
+
+
+

@@ -1,0 +1,148 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004     @SCRATCH
+005     @INTERRUPT_AREA
+006     @INTERRUPT_AREA
+007     @INTERRUPT_AREA
+008     @INTERRUPT_AREA
+009     @INTERRUPT_AREA
+00A     @INTERRUPT_AREA
+00B     @INTERRUPT_AREA
+00C     @INTERRUPT_AREA
+00D     @INTERRUPT_AREA
+00E     @INTERRUPT_AREA
+00F     @INTERRUPT_AREA
+010     @INTERRUPT_AREA
+011     @INTERRUPT_AREA
+012     @INTERRUPT_AREA
+013     @INTERRUPT_AREA
+014     @INTERRUPT_AREA
+015     @INTERRUPT_AREA
+016     @INTERRUPT_AREA
+017     @INTERRUPT_AREA
+018.0   b
+018.1   d
+018.2   flag1
+018.3   flag2
+018.4   flag3
+018.5   flagA
+018.6   flagB
+018.7   flagC
+019.0   flagG
+01A     a
+01B     c
+01C     f
+01D     e
+01E     flash
+01F     g
+020     ndisc1
+021     num
+022     num1
+023     num2
+024     num3
+025     num4
+026     num5
+027     num6
+028     num7
+029     num8
+02A     ndisc
+02B     selection
+02C     debounce
+02D     debounceB
+02E     debounceC
+02F     debounceD
+030     debounceE
+031     debounceF
+032     MAIN.@SCRATCH1
+032     monitor.@SCRATCH1
+032     disarmed.@SCRATCH1
+032     startcall.@SCRATCH1
+032     armed.@SCRATCH1
+033     lcd_escreve.c
+034     lcd_pos_xy.x
+034     @delay_ms1.P1
+035     lcd_pos_xy.y
+036     lcd_pos_xy.endereco
+037     lcd_envia_byte.nivel
+038     lcd_envia_byte.dado
+039     lcd_cmd.cmd
+03A     TIMER2_isr.@SCRATCH1
+F83     PSP_DATA
+FB4.6   C1OUT
+FB4.7   C2OUT
+FBB-FBC CCP_2
+FBB     CCP_2_LOW
+FBC     CCP_2_HIGH
+FBE-FBF CCP_1
+FBE     CCP_1_LOW
+FBF     CCP_1_HIGH
+FE9-FEA @WRITE_PROGRAM_MEMORY.P1
+FE9-FEA @READ_PROGRAM_MEMORY.P2
+FF6-FF8 @READ_PROGRAM_MEMORY.P1
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+04EE  @delay_ms1
+04B8  lcd_cmd
+04CA  lcd_envia_byte
+0516  lcd_pos_xy
+0538  lcd_escreve
+0402  TIMER1_isr
+0432  TIMER2_isr
+0484  EXT_isr
+04A8  EXT2_isr
+0916  MAIN
+00C2  @const105
+00FE  @const106
+012A  @const107
+057E  monitor
+0158  @const108
+0184  @const109
+01C2  @const110
+01FE  @const112
+023C  @const114
+027A  @const116
+02B6  @const118
+02F2  @const120
+08C2  disarmed
+0330  @const122
+035C  @const123
+07AE  startcall
+0846  armed
+0398  @const124
+03C4  @const125
+0916  @cinit
+
+Project Directory:
+    F:\PIC project\PROJÉTOS PIC\Alarm house\
+
+Project Files:
+    main.c
+    main.h
+    C:\PROGRA~1\PICC\devices\18F4520.h
+    LCD8B.c
+
+Units:
+    main.c (main)
+
+Compiler Settings:
+    Processor:      PIC18F4520
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    Errors:      main.err
+    Ext Symbols: main.esym
+    INHX32:      main.hex
+    Symbols:     main.sym
+    List:        main.lst
+    Debug/COFF:  main.cof
+    Project:     main.PJT
+    Call Tree:   main.tre
+    Statistics:  main.sta

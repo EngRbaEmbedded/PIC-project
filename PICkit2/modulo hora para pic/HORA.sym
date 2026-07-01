@@ -1,0 +1,79 @@
+004-005 @READ_PROGRAM_MEMORY8.P1
+004     @WRITE_PROGRAM_MEMORY8.P2
+008     PSP_DATA
+015-016 CCP_1
+015     CCP_1_LOW
+016     CCP_1_HIGH
+01B-01C CCP_2
+01B     CCP_2_LOW
+01C     CCP_2_HIGH
+020     @INTERRUPT_AREA
+021     @INTERRUPT_AREA
+022     @INTERRUPT_AREA
+023     @INTERRUPT_AREA
+024     @INTERRUPT_AREA
+025     @INTERRUPT_AREA
+026     @INTERRUPT_AREA
+027     @INTERRUPT_AREA
+028     segundo
+029     minuto
+02A     hora
+02B     i
+02C     mes
+02D     dia
+02E     ano
+02F     @TRIS_C
+077     @SCRATCH
+078     @SCRATCH
+078     _RETURN_
+079     @SCRATCH
+07A     @SCRATCH
+07B     @SCRATCH
+07F     @INTERRUPT_AREA
+09C.6   C1OUT
+09C.7   C2OUT
+0FF     @INTERRUPT_AREA
+10D-10E @READ_PROGRAM_MEMORY8.P1
+10D-10E @WRITE_PROGRAM_MEMORY8.P2
+17F     @INTERRUPT_AREA
+1FF     @INTERRUPT_AREA
+27F     @INTERRUPT_AREA
+2FF     @INTERRUPT_AREA
+37F     @INTERRUPT_AREA
+3FF     @INTERRUPT_AREA
+
+ROM Allocation:
+003C  EXT_isr
+0040  TIMER1_isr
+006B  MAIN
+006B  @cinit
+
+Project Directory:
+    C:\Documents and Settings\antonio\Desktop\modulo hora para pic\
+
+Project Files:
+    HORA.c
+    HORA.h
+    ..\..\..\..\PROGRA~1\PICC\devices\16F877A.h
+
+Units:
+    HORA.c (main)
+
+Compiler Settings:
+    Processor:      PIC16F877A
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    Errors:      HORA.err
+    Ext Symbols: HORA.esym
+    INHX8:       HORA.hex
+    Symbols:     HORA.sym
+    List:        HORA.lst
+    Debug/COFF:  HORA.cof
+    Project:     HORA.PJT
+    Call Tree:   HORA.tre
+    Statistics:  HORA.sta

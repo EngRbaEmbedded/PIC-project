@@ -1,0 +1,177 @@
+CCS PCM C Compiler, Version 4.084, 41302               26-dez-09 11:33
+
+               Filename: D:\CDs Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 16F877A\LEDs\leds.lst
+
+               ROM used: 113 words (1%)
+                         Largest free fragment is 2048
+               RAM used: 8 (2%) at main() level
+                         9 (2%) worst case
+               Stack:    1 locations
+
+*
+0000:  MOVLW  00
+0001:  MOVWF  0A
+0002:  GOTO   018
+0003:  NOP
+.................... /******************************************************************************* 
+.................... *                     Kit de desenvolvimento ACEPIC PRO V2.0                   * 
+.................... *                      ACEPIC Tecnologia e Treinamento LTDA                    * 
+.................... *                               www.acepic.com.br                              *  
+.................... *                                                                              * 
+.................... *Objetivo: Acionamento dos Led's conectados à porta D                          * 
+.................... *Obs.:     Ligar chave 2 do DIP DP2                                            *  
+.................... ********************************************************************************/ 
+....................  
+.................... #include <16F877A.h> 
+.................... //////// Standard Header file for the PIC16F877A device //////////////// 
+.................... #device PIC16F877A 
+.................... #list 
+....................  
+.................... #fuses HS,NOWDT,NOPROTECT,NOLVP 
+.................... #use delay(clock=8000000) 
+0004:  MOVLW  23
+0005:  MOVWF  04
+0006:  BCF    03.7
+0007:  MOVF   00,W
+0008:  BTFSC  03.2
+0009:  GOTO   017
+000A:  MOVLW  02
+000B:  MOVWF  78
+000C:  CLRF   77
+000D:  DECFSZ 77,F
+000E:  GOTO   00D
+000F:  DECFSZ 78,F
+0010:  GOTO   00C
+0011:  MOVLW  97
+0012:  MOVWF  77
+0013:  DECFSZ 77,F
+0014:  GOTO   013
+0015:  DECFSZ 00,F
+0016:  GOTO   00A
+0017:  RETLW  00
+....................  
+.................... void main() { 
+0018:  CLRF   04
+0019:  BCF    03.7
+001A:  MOVLW  1F
+001B:  ANDWF  03,F
+001C:  BSF    03.5
+001D:  BSF    1F.0
+001E:  BSF    1F.1
+001F:  BSF    1F.2
+0020:  BCF    1F.3
+0021:  MOVLW  07
+0022:  MOVWF  1C
+....................  
+....................   int i, led; 
+....................  
+....................   led = 1; 
+0023:  MOVLW  01
+0024:  BCF    03.5
+0025:  MOVWF  22
+....................   set_tris_d(0x00); 
+0026:  MOVLW  00
+0027:  BSF    03.5
+0028:  MOVWF  08
+....................   output_d(0x00); 
+0029:  CLRF   08
+002A:  BCF    03.5
+002B:  CLRF   08
+....................  
+....................   while(TRUE) { 
+....................                for (i=0;i<=4;i++) { 
+002C:  CLRF   21
+002D:  MOVF   21,W
+002E:  SUBLW  04
+002F:  BTFSS  03.0
+0030:  GOTO   042
+....................                                    output_d(0x00); 
+0031:  BSF    03.5
+0032:  CLRF   08
+0033:  BCF    03.5
+0034:  CLRF   08
+....................                                    delay_ms(100); 
+0035:  MOVLW  64
+0036:  MOVWF  23
+0037:  CALL   004
+....................                                    output_d(0xFF); 
+0038:  BSF    03.5
+0039:  CLRF   08
+003A:  MOVLW  FF
+003B:  BCF    03.5
+003C:  MOVWF  08
+....................                                    delay_ms(100); 
+003D:  MOVLW  64
+003E:  MOVWF  23
+003F:  CALL   004
+....................                                   } 
+0040:  INCF   21,F
+0041:  GOTO   02D
+....................                output_d(0x00); 
+0042:  BSF    03.5
+0043:  CLRF   08
+0044:  BCF    03.5
+0045:  CLRF   08
+....................                for (i=0;i<=7;i++) { 
+0046:  CLRF   21
+0047:  MOVF   21,W
+0048:  SUBLW  07
+0049:  BTFSS  03.0
+004A:  GOTO   057
+....................                                    delay_ms(100); 
+004B:  MOVLW  64
+004C:  MOVWF  23
+004D:  CALL   004
+....................                                    output_d(led); 
+004E:  BSF    03.5
+004F:  CLRF   08
+0050:  BCF    03.5
+0051:  MOVF   22,W
+0052:  MOVWF  08
+....................                                    rotate_left(&led,1); 
+0053:  RLF    22,W
+0054:  RLF    22,F
+....................                                   } 
+0055:  INCF   21,F
+0056:  GOTO   047
+....................                rotate_right(&led,1);                    
+0057:  RRF    22,W
+0058:  RRF    22,F
+....................                for (i=0;i<=7;i++) { 
+0059:  CLRF   21
+005A:  MOVF   21,W
+005B:  SUBLW  07
+005C:  BTFSS  03.0
+005D:  GOTO   06A
+....................                                    delay_ms(100); 
+005E:  MOVLW  64
+005F:  MOVWF  23
+0060:  CALL   004
+....................                                    output_d(led); 
+0061:  BSF    03.5
+0062:  CLRF   08
+0063:  BCF    03.5
+0064:  MOVF   22,W
+0065:  MOVWF  08
+....................                                    rotate_right(&led,1); 
+0066:  RRF    22,W
+0067:  RRF    22,F
+....................                                   }  
+0068:  INCF   21,F
+0069:  GOTO   05A
+....................                led = 1;                    
+006A:  MOVLW  01
+006B:  MOVWF  22
+....................                delay_ms(100);                    
+006C:  MOVLW  64
+006D:  MOVWF  23
+006E:  CALL   004
+....................                                
+....................               } 
+006F:  GOTO   02C
+....................  
+.................... } 
+0070:  SLEEP
+
+Configuration Fuses:
+   Word  1: 3F72   HS NOWDT PUT NODEBUG NOPROTECT BROWNOUT NOLVP NOCPD NOWRT

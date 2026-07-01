@@ -1,0 +1,47 @@
+
+ROM used: 516 (2%)
+          516 (2%) including unused fragments
+
+          1 Average locations per line
+          26 Average locations per statement
+
+RAM used: 13 (1%) at main() level
+          20 (1%) worst case
+
+Stack used: 2 worst case (out of 31 total available)
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   53    20 100  USART_5.c
+  451     0   0  C:\Arquivos de programas\PICC\devices\18F4550.h
+----- -----
+  504    20 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     40   4   1             @delay_ms1
+0     94   9   0   265  4.0  trata_serial
+0     12   1   0             @const74
+0     34   3   3             @PSTRINGCN_4800_31766_31767
+0    166  16   9             @PRINTF_LU_4800_31766_31767
+0    166  16   2   299  4.9  MAIN
+
+Program metrics:
+    Functions               2
+    Statements              20
+    Comments                132
+    Volume (V)              681
+    Difficilty (D)          8.2
+    Effort to implement (E) 5594
+    Time to implement (T)   5 minutes
+    Est Delivered Bugs (B)  0
+    Cyclomatic Complexity   2
+    Maintainability (MI)    104
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-07FFE   512  32252  
+
+
+

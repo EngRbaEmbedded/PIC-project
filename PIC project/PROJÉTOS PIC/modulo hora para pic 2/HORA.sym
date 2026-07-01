@@ -1,0 +1,110 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004     @SCRATCH
+005     @INTERRUPT_AREA
+006     @INTERRUPT_AREA
+007     @INTERRUPT_AREA
+008     @INTERRUPT_AREA
+009     @INTERRUPT_AREA
+00A     @INTERRUPT_AREA
+00B     @INTERRUPT_AREA
+00C     @INTERRUPT_AREA
+00D     @INTERRUPT_AREA
+00E     @INTERRUPT_AREA
+00F     @INTERRUPT_AREA
+010     @INTERRUPT_AREA
+011     @INTERRUPT_AREA
+012     @INTERRUPT_AREA
+013     @INTERRUPT_AREA
+014     @INTERRUPT_AREA
+015     @INTERRUPT_AREA
+016     @INTERRUPT_AREA
+017     @INTERRUPT_AREA
+018     segundo
+019     minuto
+01A     hora
+01B     i
+01C     mes
+01D     dia
+01E     ano
+01F     lcd_ini.conta
+01F     MAIN.@SCRATCH1
+020     @PRINTF_D_67.P1
+021     @PRINTF_D_67.P1
+022     @PRINTF_D_67.@SCRATCH1
+023     @PRINTF_D_67.@SCRATCH2
+024     @PRINTF_D_67.@SCRATCH3
+025     @PRINTF_D_67.@SCRATCH4
+026     @DIV88.P1
+026     lcd_escreve.c
+027     @delay_ms1.P1
+027     @DIV88.P2
+027     lcd_pos_xy.x
+028     lcd_pos_xy.y
+028     @DIV88.@SCRATCH1
+029     lcd_pos_xy.endereco
+02A     lcd_envia_byte.nivel
+02B     lcd_envia_byte.dado
+02C     lcd_cmd.cmd
+F83     PSP_DATA
+FB4.6   C1OUT
+FB4.7   C2OUT
+FBB-FBC CCP_2
+FBB     CCP_2_LOW
+FBC     CCP_2_HIGH
+FBE-FBF CCP_1
+FBE     CCP_1_LOW
+FBF     CCP_1_HIGH
+FE9-FEA @READ_PROGRAM_MEMORY.P1
+FE9-FEA @WRITE_PROGRAM_MEMORY.P2
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P1
+FF6-FF8 @READ_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+012A  @delay_ms1
+0158  lcd_cmd
+01B6  lcd_envia_byte
+01DC  lcd_pos_xy
+01FE  lcd_escreve
+0168  lcd_ini
+00DA  EXT_isr
+00E2  TIMER1_isr
+0334  MAIN
+00AA  @const75
+0244  @DIV88
+026C  @PRINTF_D_67
+0334  @cinit
+
+Project Directory:
+    F:\modulo hora para pic 2\
+
+Project Files:
+    HORA.c
+    HORA.h
+    C:\Program Files\PICC\devices\18f4550.h
+    C:\Program Files\PICC\drivers\lcd8b.c
+
+Units:
+    F:\modulo hora para pic 2\HORA.c (main)
+
+Compiler Settings:
+    Processor:      PIC18F4550
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    Errors:      HORA.err
+    Ext Symbols: HORA.esym
+    INHX32:      HORA.hex
+    Symbols:     HORA.sym
+    List:        HORA.lst
+    Debug/COFF:  HORA.cof
+    Project:     HORA.PJT
+    Call Tree:   HORA.tre
+    Statistics:  HORA.sta

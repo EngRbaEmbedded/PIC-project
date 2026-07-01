@@ -1,0 +1,84 @@
+
+ROM used: 2804 (9%)
+          2804 (9%) including unused fragments
+
+          1 Average locations per line
+          3 Average locations per statement
+
+RAM used: 540 (35%) at main() level
+          585 (38%) worst case
+
+Stack used: 7 worst case (out of 31 total available)
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   78    28   3  SD_CARD.c
+  333     0   0  C:\Arquivos de programas\PICC\devices\18F452.h
+ 1273   359  42  C:\Arquivos de programas\PICC\drivers\stdlib.h
+   28     0   0  C:\Arquivos de programas\PICC\drivers\stddef.h
+  409   121  14  C:\Arquivos de programas\PICC\drivers\string.h
+   28     0   0  C:\Arquivos de programas\PICC\drivers\ctype.h
+  883   314  37  C:\Arquivos de programas\PICC\drivers\mmcsd.c
+  121    38   4  C:\Arquivos de programas\PICC\drivers\input.c
+----- -----
+ 3153   860 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     40   1   1             @delay_ms1
+0      8   0   0             @PUTCHARI_BIU_1
+0     22   0   0             @GETCH_BIU_1
+0     54   1   5             @SPI_XFER_5
+0    256   5   2  1402  7.2  mmcsd_init
+0    270   5  15   811  6.8  mmcsd_read_block
+0    248   4  13   776  8.2  mmcsd_write_block
+0     24   0   0    48  1.6  mmcsd_go_idle_state
+0     26   0   0    48  1.6  mmcsd_send_op_cond
+0     72   1   2             @PRINTF_X_9600_31766_31767
+0     34   1   4    53  1.7  mmcsd_set_blocklen
+0     34   1   4    53  1.7  mmcsd_read_single_block
+0     34   1   4    53  1.7  mmcsd_write_single_block
+0     26   0   0    48  1.6  mmcsd_sd_send_op_cond
+0     26   0   0    48  1.6  mmcsd_app_cmd
+0     38   1   1    74  2.2  mmcsd_crc_on_off
+0    146   3  11   821  4.9  mmcsd_send_cmd
+0     56   1   2   189  4.2  mmcsd_get_r1
+0     30   1   2    96  3.2  mmcsd_wait_for_token
+0     84   1   8   597  7.0  mmcsd_crc7
+0    114   2  10   611  7.1  mmcsd_crc16
+0      4   0   0    17  0.8  mmcsd_select
+0     18   0   0    43  1.3  mmcsd_deselect
+0     40   1   0    68  2.1  mmcsd_load_buffer
+0     54   1   0   106  2.6  mmcsd_flush_buffer
+0    122   2   9   313  4.2  mmcsd_move_buffer
+0     82   1  14   188  4.7  mmcsd_read_byte
+0     72   1  12   195  4.3  mmcsd_write_byte
+0     64   1   3   174  4.4  gethex1
+0     44   1   3   171  4.8  gethex
+0    454   8  11   818  6.6  MAIN
+0     34   1   0   159  4.5  @const516
+0     46   1   0             @const517
+0     34   1   0   101  3.8  @const518
+0     30   1   0  1268 11.8  @const519
+0     30   1   0             @const520
+0     30   1   0   655  9.3  @const521
+
+Program metrics:
+    Functions               30
+    Statements              860
+    Comments                1048
+    Volume (V)              17531
+    Difficilty (D)          131.4
+    Effort to implement (E) 2303844
+    Time to implement (T)   35 hours, 33 minutes
+    Est Delivered Bugs (B)  6
+    Cyclomatic Complexity   52
+    Maintainability (MI)    96
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-07FFE  2800  29964  
+
+
+

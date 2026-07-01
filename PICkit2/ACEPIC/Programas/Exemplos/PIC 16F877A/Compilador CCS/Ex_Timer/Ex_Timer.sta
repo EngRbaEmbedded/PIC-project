@@ -1,0 +1,48 @@
+
+ROM used: 151 (2%)
+          151 (2%) including unused fragments
+
+          0 Average locations per line
+          5 Average locations per statement
+
+RAM used: 18 (5%) at main() level
+          18 (5%) worst case
+
+Stack used: 1 worst case (out of 8 total available)
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   71    28 100  Ex_Timer.c
+  310     0   0  C:\Arquivos de programas\PICC\devices\16F877A.h
+----- -----
+  381    28 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     22  15   0   136  3.9  trata_t0
+0     33  22   0   169  4.0  trata_t1
+0     36  24   0   285  2.8  MAIN
+
+Program metrics:
+    Functions               3
+    Statements              28
+    Comments                126
+    Volume (V)              778
+    Difficilty (D)          10.8
+    Effort to implement (E) 8384
+    Time to implement (T)   8 minutes
+    Est Delivered Bugs (B)  0
+    Cyclomatic Complexity   2
+    Maintainability (MI)    77
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00003     4  0  
+00004-0003B    56  0  
+0003C-007FF    91  1897  
+00800-00FFF     0  2048  
+01000-017FF     0  2048  
+01800-01FFF     0  2048  
+
+
+

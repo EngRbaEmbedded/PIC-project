@@ -1,0 +1,43 @@
+
+ROM used: 246 (1%)
+          246 (1%) including unused fragments
+
+          1 Average locations per line
+          9 Average locations per statement
+
+RAM used: 7 (0%) at main() level
+          8 (1%) worst case
+
+Stack used: 1 worst case (out of 31 total available)
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   45    27 100  Botoes.c
+  435     0   0  C:\Arquivos de programas\PICC\devices\18F4520.h
+----- -----
+  480    27 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     38   8   1             @delay_ms1
+0    204  41   1   668  4.3  main
+
+Program metrics:
+    Functions               1
+    Statements              27
+    Comments                99
+    Volume (V)              671
+    Difficilty (D)          4.2
+    Effort to implement (E) 2837
+    Time to implement (T)   3 minutes
+    Est Delivered Bugs (B)  0
+    Cyclomatic Complexity   4
+    Maintainability (MI)    97
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-07FFE   242  32522  
+
+
+

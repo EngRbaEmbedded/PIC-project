@@ -1,0 +1,40 @@
+[PROJECT]
+Target=serial.HEX
+Development_Mode=2
+Processor=0x452F
+Processor_Text=PIC18F452
+ToolSuite=CCS
+
+[Directories]
+Include=
+Library=
+LinkerScript=
+
+[Target Data]
+FileList=serial.c;
+BuildTool=C-COMPILER
+OptionString=+FH
+AdditionalOptionString=
+BuildRequired=1
+
+[serial.c]
+Type=4
+Path=
+FileList=
+BuildTool=
+OptionString=
+AdditionalOptionString=
+
+[mru-list]
+1=serial.c
+
+[Windows]
+0=0000 serial.c 0 0 796 451 3 0
+
+[Units]
+Count=1
+1=serial.c (main)
+[Opened Files]
+1=serial.c
+2=C:\Arquivos de programas\PICC\Examples\ex_fat.c
+3=

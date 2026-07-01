@@ -1,0 +1,14 @@
+Line	MessageNo	File Name
+0	1	mikroCPIC1618.exe -MSF -DBG -pP18F4520 -GC -DL -O11111114 -fo8 -N"F:\Pen Drive 02\ACEPIC\Curso MikroC Pro\Projetos MikroC\INT_T0_EXT\Int_T0_Ext.mcppi" -SP"C:\Arquivos de programas\Mikroelektronika\mikroC PRO for PIC\defs\" -SP"C:\Arquivos de programas\Mikroelektronika\mikroC PRO for PIC\uses\P18\" -SP"F:\Pen Drive 02\ACEPIC\Curso MikroC Pro\Projetos MikroC\INT_T0_EXT\" "Int_T0_Ext.c" "__Lib_Math.mcl" "__Lib_MathDouble.mcl" "__Lib_System.mcl" "__Lib_Delays.mcl"	 
+hint: 0	1139	Available RAM: 1515 [bytes], Available ROM: 32768 [bytes]	 
+diagnostics: 0	126	All files Preprocessed in 329 ms	 
+diagnostics: 0	122	Compilation Started	Int_T0_Ext.c
+diagnostics: 37	123	Compiled Successfully	Int_T0_Ext.c
+diagnostics: 0	127	All files Compiled in 78 ms	 
+hint: 0	1144	Used RAM (bytes): 0 (1%)  Free RAM (bytes): 1515 (99%)	Used RAM (bytes): 0 (1%)  Free RAM (bytes): 1515 (99%)
+hint: 0	1144	Used ROM (bytes): 40 (1%)  Free ROM (bytes): 32728 (99%)	Used ROM (bytes): 40 (1%)  Free ROM (bytes): 32728 (99%)
+diagnostics: 0	125	Project Linked Successfully	Int_T0_Ext.mcppi
+hint: 0	1004	COFF file successfully generated	COFF file successfully generated
+diagnostics: 0	128	Linked in 1015 ms	 
+diagnostics: 0	129	Project 'Int_T0_Ext.mcppi' completed: 1672 ms	 
+diagnostics: 0	103	Finished successfully: 26 jul 2010, 14:02:29	Int_T0_Ext.mcppi

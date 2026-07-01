@@ -1,0 +1,40 @@
+[PROJECT]
+Target=ACEPIC_USB.HEX
+Development_Mode=2
+Processor=0x2550
+Processor_Text=PIC18F2550
+ToolSuite=CCS
+
+[Directories]
+Include=
+Library=
+LinkerScript=
+
+[Target Data]
+FileList=H:\CDS Kits ACEPIC\CD ACEPIC SD\Programas\Exemplos\PIC18F2550\USB_HID\ACEPIC_USB.c
+BuildTool=C-COMPILER
+OptionString=+FH
+AdditionalOptionString=
+BuildRequired=1
+
+[ACEPIC_USB.c]
+Type=4
+Path=
+FileList=
+BuildTool=
+OptionString=
+AdditionalOptionString=
+
+[mru-list]
+1=ACEPIC~1.C
+
+[Windows]
+0=0000 ACEPIC~1.C 0 0 796 451 3 0
+
+[Opened Files]
+1=H:\CDS Kits ACEPIC\CD ACEPIC SD\Programas\Exemplos\PIC18F2550\USB_HID\ACEPIC_USB.c
+2=
+3=
+[Units]
+Count=1
+1=ACEPIC_USB.c (main)

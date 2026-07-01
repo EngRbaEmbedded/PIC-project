@@ -1,0 +1,116 @@
+CCS PCM C Compiler, Version 4.084, 36728               09-nov-09 16:51
+
+               Filename: D:\CDS Kits ACEPIC\CD ACEPIC 18_28\PIC16F886\LEDS\leds.lst
+
+               ROM used: 71 words (1%)
+                         Largest free fragment is 2048
+               RAM used: 7 (2%) at main() level
+                         8 (2%) worst case
+               Stack:    1 locations
+
+*
+0000:  MOVLW  00
+0001:  MOVWF  0A
+0002:  GOTO   019
+0003:  NOP
+.................... //****************************************************************************** 
+.................... //Kit de desenvolvimento ACEPIC 18_28 
+.................... //Projeto: led.c 
+.................... //Descrição: faz piscar os Leds conectados à porta B em intervalos de 1 segundo 
+.................... //Desenvolvimento: Eng.: Carlos Eduardo Sandrini Luz 
+.................... //                 ACEPIC Tecnologia e Treinamento LTDA 
+.................... // 
+.................... //Obs.: Colocar em ON as chaves 6 (MCL1-MCLR), 7 (LD0-LED1) e 8 (LED) do DIP SW2 
+.................... //****************************************************************************** 
+....................  
+.................... #include <16F886.h> 
+.................... //////// Standard Header file for the PIC16F886 device //////////////// 
+.................... #device PIC16F886 
+.................... #list 
+....................  
+.................... #use delay(clock=4000000) 
+0004:  MOVLW  22
+0005:  MOVWF  04
+0006:  BCF    03.7
+0007:  MOVF   00,W
+0008:  BTFSC  03.2
+0009:  GOTO   018
+000A:  MOVLW  01
+000B:  MOVWF  78
+000C:  CLRF   77
+000D:  DECFSZ 77,F
+000E:  GOTO   00D
+000F:  DECFSZ 78,F
+0010:  GOTO   00C
+0011:  MOVLW  4A
+0012:  MOVWF  77
+0013:  DECFSZ 77,F
+0014:  GOTO   013
+0015:  GOTO   016
+0016:  DECFSZ 00,F
+0017:  GOTO   00A
+0018:  RETLW  00
+.................... #fuses INTRC_IO,NOWDT,PUT,NOBROWNOUT,NOLVP 
+....................  
+.................... void main() 
+.................... {   
+0019:  CLRF   04
+001A:  BCF    03.7
+001B:  MOVLW  1F
+001C:  ANDWF  03,F
+001D:  BSF    03.5
+001E:  BSF    03.6
+001F:  MOVF   09,W
+0020:  ANDLW  C0
+0021:  MOVWF  09
+0022:  BCF    03.6
+0023:  BCF    1F.4
+0024:  BCF    1F.5
+0025:  MOVLW  00
+0026:  BSF    03.6
+0027:  MOVWF  08
+0028:  BCF    03.5
+0029:  CLRF   07
+002A:  CLRF   08
+002B:  CLRF   09
+....................  
+.................... while (true) 
+....................          { 
+....................          output_B(0xFF);   //Apaga todos os Led's da Porta D 
+002C:  BSF    03.5
+002D:  BCF    03.6
+002E:  CLRF   06
+002F:  MOVLW  FF
+0030:  BCF    03.5
+0031:  MOVWF  06
+....................          delay_ms(1000);   //Atraso de 1000ms (1 segundo) 
+0032:  MOVLW  04
+0033:  MOVWF  21
+0034:  MOVLW  FA
+0035:  MOVWF  22
+0036:  CALL   004
+0037:  DECFSZ 21,F
+0038:  GOTO   034
+....................          output_B(0x00);   //Acende Todos os Led's da Porta D 
+0039:  BSF    03.5
+003A:  CLRF   06
+003B:  BCF    03.5
+003C:  CLRF   06
+....................          delay_ms(1000);   //Atraso de 1000ms (1segundo) 
+003D:  MOVLW  04
+003E:  MOVWF  21
+003F:  MOVLW  FA
+0040:  MOVWF  22
+0041:  CALL   004
+0042:  DECFSZ 21,F
+0043:  GOTO   03F
+....................          }    
+0044:  BSF    03.6
+0045:  GOTO   02C
+.................... }   
+....................  
+0046:  SLEEP
+
+Configuration Fuses:
+   Word  1: 2CE4   INTRC_IO NOWDT PUT MCLR NOPROTECT NOCPD NOBROWNOUT IESO FCMEN NOLVP NODEBUG
+   Word  2: 3FFF   NOWRT BORV40

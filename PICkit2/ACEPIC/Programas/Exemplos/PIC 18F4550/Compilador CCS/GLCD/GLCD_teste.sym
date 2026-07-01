@@ -1,0 +1,251 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004-403 displayData
+404-405 @sprintf_string
+406.0   MAIN.warn
+407     MAIN.adc
+408     MAIN.adc_old
+409-40E MAIN.voltText
+40F-416 MAIN.warning
+417-41A MAIN.theta
+41B     glcd_circle.x
+41B-41E sin.x
+41B     displayVoltage.adc
+41B     glcd_init.mode
+41B     MAIN.@SCRATCH1
+41C     glcd_update.i
+41C     glcd_fillScreen.color
+41C-424 displayVoltage.voltage
+41C     glcd_circle.y
+41C     MAIN.@SCRATCH2
+41D     glcd_fillScreen.data
+41D     glcd_circle.radius
+41D     glcd_update.j
+41D     MAIN.@SCRATCH3
+41E-41F glcd_update.p1
+41E-41F glcd_fillScreen.p1
+41E     glcd_circle.fill
+41E     MAIN.@SCRATCH4
+41F     glcd_circle.color
+41F     sin.@SCRATCH1
+41F     MAIN.@SCRATCH5
+420-421 glcd_update.p2
+420-421 glcd_fillScreen.p2
+420     glcd_circle.a
+420     sin.@SCRATCH2
+420     MAIN.@SCRATCH6
+421     glcd_circle.b
+421     sin.@SCRATCH3
+421     MAIN.@SCRATCH7
+422     glcd_circle.p
+422-423 glcd_fillScreen.i
+422     glcd_update.@SCRATCH1
+422     sin.@SCRATCH4
+422     MAIN.@SCRATCH8
+423     glcd_writeByte.side
+423-426 cos.x
+423     glcd_circle.@SCRATCH1
+424     glcd_writeByte.data
+424     @MUL88.P1
+424     glcd_fillScreen.@SCRATCH1
+424     glcd_circle.@SCRATCH2
+425     glcd_rect.x1
+425     glcd_text57.x
+425     @MUL88.P1
+425     glcd_fillScreen.@SCRATCH2
+425     glcd_circle.@SCRATCH3
+425     displayVoltage.@SCRATCH1
+426     glcd_text57.y
+426     glcd_rect.y1
+426     glcd_circle.@SCRATCH4
+426     displayVoltage.@SCRATCH2
+427     glcd_rect.x2
+427-428 glcd_text57.textptr
+427-42A cos.y
+427     displayVoltage.@SCRATCH3
+428     glcd_rect.y2
+428     displayVoltage.@SCRATCH4
+429     glcd_text57.size
+429     glcd_rect.fill
+429-42C @PRINTF_L32D_314FPFPF.P1
+42A     glcd_text57.color
+42A     glcd_rect.color
+42B     i
+42B     glcd_text57.j
+42B-42E cos.t
+42C     xmin
+42C     glcd_text57.k
+42D     xmax
+42D     glcd_text57.l
+42D     @PRINTF_L32D_314FPFPF.P1
+42E     ymin
+42E     glcd_text57.m
+42E     @PRINTF_L32D_314FPFPF.@SCRATCH1
+42F     ymax
+42F-433 glcd_text57.pixelData
+42F-432 cos.t2
+42F     @PRINTF_L32D_314FPFPF.@SCRATCH2
+430     glcd_line.x1
+430     @PRINTF_L32D_314FPFPF.@SCRATCH3
+431     glcd_line.y1
+431     @PRINTF_L32D_314FPFPF.@SCRATCH4
+432     glcd_line.x2
+432     @PRINTF_L32D_314FPFPF.@SCRATCH5
+433     cos.quad
+433     glcd_line.y2
+433     @PRINTF_L32D_314FPFPF.@SCRATCH6
+434     cos.i
+434     glcd_line.color
+434     glcd_text57.@SCRATCH1
+434     @PRINTF_L32D_314FPFPF.@SCRATCH7
+435-436 glcd_line.dy
+435-438 cos.frac
+435     glcd_text57.@SCRATCH2
+435     @PRINTF_L32D_314FPFPF.@SCRATCH8
+436-439 @DIV3232.P1
+436-439 @FTOSD.P2
+436     @SPRINTF.P3
+436     glcd_text57.@SCRATCH3
+437-438 glcd_line.dx
+437     glcd_text57.@SCRATCH4
+438     glcd_text57.@SCRATCH5
+439     glcd_line.addx
+439-450 cos.p
+43A-43D @DIV3232.P1
+43A     glcd_line.addy
+43A     @FTOSD.@SCRATCH1
+43B-43C glcd_line.p
+43D-43E glcd_line.diff
+43E     @DIV3232.@SCRATCH1
+43F     glcd_line.i
+43F     @DIV3232.@SCRATCH2
+440     glcd_pixel.x
+440     glcd_line.@SCRATCH1
+440     @DIV3232.@SCRATCH3
+441     glcd_pixel.y
+441     @DIV3232.@SCRATCH4
+442     glcd_pixel.color
+442     @DIV3232.@SCRATCH5
+443-444 glcd_pixel.p
+445-446 glcd_pixel.temp
+447     glcd_pixel.@SCRATCH1
+448     glcd_pixel.@SCRATCH2
+451-454 @DIVFF.P1
+451-454 @FLT.P2
+451-454 @SFTOI.P3
+451     cos.@SCRATCH1
+452     cos.@SCRATCH2
+453     cos.@SCRATCH3
+454     cos.@SCRATCH4
+455-458 @DIVFF.P1
+455-458 @MULFF.P2
+455-458 @FLT.P3
+455-458 @ADDFF.P4
+455-456 @ITOF.P5
+459-45C @MULFF.P1
+459-45C @ADDFF.P2
+459     @FLT.@SCRATCH1
+459     @DIVFF.@SCRATCH1
+45A     @FLT.@SCRATCH2
+45A     @DIVFF.@SCRATCH2
+45B     @DIVFF.@SCRATCH3
+45C     @DIVFF.@SCRATCH4
+45D     @DIVFF.@SCRATCH5
+45D     @ADDFF.@SCRATCH1
+45D     @MULFF.@SCRATCH1
+45E     @DIVFF.@SCRATCH6
+45E     @ADDFF.@SCRATCH2
+45E     @MULFF.@SCRATCH2
+45F     @ADDFF.@SCRATCH3
+45F     @MULFF.@SCRATCH3
+460     @ADDFF.@SCRATCH4
+461     @ADDFF.@SCRATCH5
+462     @ADDFF.@SCRATCH6
+463     @ADDFF.@SCRATCH7
+464     @ADDFF.@SCRATCH8
+F83     PSP_DATA
+FB4.6   C1OUT
+FB4.7   C2OUT
+FBB     CCP_2_LOW
+FBB     CCP_2
+FBC     CCP_2_HIGH
+FBE     CCP_1_LOW
+FBE     CCP_1
+FBF     CCP_1_HIGH
+FE1-FE2 @WRITE_PACKED_MEMORY.P1
+FE1-FE2 @READ_PACKED_MEMORY.P2
+FE9-FEA @READ_PROGRAM_MEMORY.P1
+FE9-FEA @WRITE_PACKED_MEMORY.P2
+FE9-FEA @READ_PACKED_MEMORY.P3
+FE9-FEA @WRITE_PROGRAM_MEMORY.P4
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P1
+FF6-FF8 @READ_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+034A  glcd_init
+0292  glcd_update
+03F4  glcd_pixel
+0236  glcd_fillScreen
+0200  glcd_writeByte
+0004  FONT
+0114  FONT2
+04B0  glcd_line
+05EE  glcd_rect
+08B2  glcd_circle
+0864  @MUL88
+06B0  glcd_text57
+11B4  @FLT
+138C  @SFTOI
+0AC6  @ITOF
+122E  @DIVFF
+0F3C  @ADDFF
+0AFC  @MULFF
+13C8  cos
+1766  sin
+0E82  displayVoltage
+0CB6  @SPRINTF
+0BF2  @FTOSD
+0C36  @DIV3232
+0CD6  @PRINTF_L32D_314FPFPF
+17B4  MAIN
+17B4  @cinit
+
+
+User Memory space: 
+
+User Memory space: 
+
+Project Directory:
+    D:\CDs Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4550\GLCD\
+
+Project Files:
+    GLCD_teste.c
+    C:\Arquivos de programas\PICC\devices\18F4550.h
+    HDM64GS12.c
+    graphics.c
+    C:\Arquivos de programas\PICC\drivers\math.h
+
+Units:
+    D:\CDs Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4550\GLCD\GLCD_teste (main)
+
+Compiler Settings:
+    Processor:      PIC18F4550
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    Errors:      GLCD_teste.err
+    Ext Symbols: GLCD_teste.esym
+    INHX32:      GLCD_teste.hex
+    Symbols:     GLCD_teste.sym
+    List:        GLCD_teste.lst
+    Debug/COFF:  GLCD_teste.cof
+    Project:     GLCD_teste.PJT
+    Call Tree:   GLCD_teste.tre
+    Statistics:  GLCD_teste.sta

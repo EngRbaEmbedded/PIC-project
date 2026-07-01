@@ -1,0 +1,84 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004     @SCRATCH
+005-006 ad0
+007     lcd_ini.conta
+007     MAIN.@SCRATCH1
+008-009 @PRINTF_LU_62.P1
+008     lcd_ini.@SCRATCH1
+009     lcd_ini.@SCRATCH2
+00A     @PRINTF_LU_62.@SCRATCH1
+00B     @PRINTF_LU_62.@SCRATCH2
+00C     @PRINTF_LU_62.@SCRATCH3
+00D     @PRINTF_LU_62.@SCRATCH4
+00E     @PRINTF_LU_62.@SCRATCH5
+00F     @PRINTF_LU_62.@SCRATCH6
+010     @PRINTF_LU_62.@SCRATCH7
+011     lcd_escreve.c
+012     lcd_pos_xy.x
+012     @delay_ms1.P1
+013     lcd_pos_xy.y
+014     lcd_pos_xy.endereco
+015     lcd_pos_xy.@SCRATCH1
+016     lcd_envia_byte.endereco
+017     lcd_envia_byte.dado
+018     lcd_envia_byte.@SCRATCH1
+019     lcd_envia_nibble.dado
+FB4.6   C1OUT
+FB4.7   C2OUT
+FBB     CCP_2_LOW
+FBB-FBC CCP_2
+FBC     CCP_2_HIGH
+FBE-FBF CCP_1
+FBE     CCP_1_LOW
+FBF     CCP_1_HIGH
+FE9-FEA @WRITE_PROGRAM_MEMORY.P1
+FE9-FEA @READ_PROGRAM_MEMORY.P2
+FF6-FF8 @READ_PROGRAM_MEMORY.P1
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+0030  @delay_ms1
+0004  INI_LCD
+0056  lcd_envia_nibble
+0090  lcd_envia_byte
+00C8  lcd_ini
+012E  lcd_pos_xy
+0152  lcd_escreve
+024C  MAIN
+0018  @const71
+0198  @PRINTF_LU_62
+024C  @cinit
+
+Project Directory:
+    H:\CDS Kits ACEPIC\CD ACEPIC SD\Programas\Exemplos\PIC18F2550\Rele\
+
+Project Files:
+    RELE.c
+    C:\Arquivos de programas\PICC\devices\18F2550.h
+    LCD_4B.c
+
+Units:
+    H:\CDS Kits ACEPIC\CD ACEPIC SD\Programas\Exemplos\PIC18F2550\Rele\RELE.c (main)
+
+Compiler Settings:
+    Processor:      PIC18F2550
+    Pointer Size:   16
+    ADC Range:      0-1023
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    Errors:      RELE.err
+    Ext Symbols: RELE.esym
+    INHX32:      RELE.hex
+    Symbols:     RELE.sym
+    List:        RELE.lst
+    Debug/COFF:  RELE.cof
+    Project:     RELE.PJT
+    Call Tree:   RELE.tre
+    Statistics:  RELE.sta

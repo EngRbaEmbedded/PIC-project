@@ -1,0 +1,46 @@
+
+ROM used: 253 (12%)
+          253 (12%) including unused fragments
+
+          1 Average locations per line
+          10 Average locations per statement
+
+RAM used: 34 (15%) at main() level
+          38 (17%) worst case
+
+Stack used: 2 worst case (out of 8 total available)
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   77    26 100  7_SEG.c
+  206     0   0  C:\Arquivos de programas\PICC\devices\16F628A.h
+----- -----
+  283    26 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     21   8   1             @delay_ms1
+0     80  32   1   357  5.6  trata_t0
+0     80  32   1   330  5.1  MAIN
+0     21   8   3   260  1.9  @DIV88
+
+Program metrics:
+    Functions               3
+    Statements              26
+    Comments                95
+    Volume (V)              1234
+    Difficilty (D)          12.4
+    Effort to implement (E) 15309
+    Time to implement (T)   14 minutes
+    Est Delivered Bugs (B)  0
+    Cyclomatic Complexity   5
+    Maintainability (MI)    137
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00003     4  0  
+00004-00032    47  0  
+00033-007FF   202  1795  
+
+
+

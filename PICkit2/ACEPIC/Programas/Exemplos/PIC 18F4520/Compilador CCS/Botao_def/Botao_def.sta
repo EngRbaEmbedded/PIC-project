@@ -1,0 +1,42 @@
+
+ROM used: 78 (0%)
+          78 (0%) including unused fragments
+
+          0 Average locations per line
+          6 Average locations per statement
+
+RAM used: 5 (0%) at main() level
+          5 (0%) worst case
+
+Stack used: 0 worst case (out of 31 total available)
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   43    13 100  Botao_def.c
+  436     0   0  C:\Arquivos de programas\PICC\devices\18F4520.h
+----- -----
+  479    13 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     74  47   0   287  2.8  main
+
+Program metrics:
+    Functions               1
+    Statements              13
+    Comments                130
+    Volume (V)              287
+    Difficilty (D)          2.8
+    Effort to implement (E) 793
+    Time to implement (T)   1 minutes
+    Est Delivered Bugs (B)  0
+    Cyclomatic Complexity   4
+    Maintainability (MI)    53
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-07FFE    74  32690  
+
+
+

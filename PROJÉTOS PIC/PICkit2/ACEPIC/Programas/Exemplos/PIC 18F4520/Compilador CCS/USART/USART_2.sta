@@ -1,0 +1,43 @@
+
+ROM used: 90 (0%)
+          90 (0%) including unused fragments
+
+          0 Average locations per line
+          11 Average locations per statement
+
+RAM used: 6 (0%) at main() level
+          6 (0%) worst case
+
+Stack used: 1 worst case (out of 31 total available)
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   27     8 100  USART_2.c
+  436     0   0  C:\Arquivos de programas\PICC\devices\18F4520.h
+----- -----
+  463     8 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     10   6   0             @PUTCHARI_BIU_1
+0     76  42   0   163  3.3  main
+
+Program metrics:
+    Functions               1
+    Statements              8
+    Comments                117
+    Volume (V)              165
+    Difficilty (D)          3.1
+    Effort to implement (E) 512
+    Time to implement (T)   0 minutes
+    Est Delivered Bugs (B)  0
+    Cyclomatic Complexity   2
+    Maintainability (MI)    67
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-07FFE    86  32678  
+
+
+

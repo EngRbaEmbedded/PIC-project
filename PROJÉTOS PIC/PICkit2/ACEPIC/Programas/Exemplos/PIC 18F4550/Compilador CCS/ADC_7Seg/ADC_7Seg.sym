@@ -1,0 +1,96 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004     @INTERRUPT_AREA
+005     @INTERRUPT_AREA
+006     @INTERRUPT_AREA
+007     @INTERRUPT_AREA
+008     @INTERRUPT_AREA
+009     @INTERRUPT_AREA
+00A     @INTERRUPT_AREA
+00B     @INTERRUPT_AREA
+00C     @INTERRUPT_AREA
+00D     @INTERRUPT_AREA
+00E     @INTERRUPT_AREA
+00F     @INTERRUPT_AREA
+010     @INTERRUPT_AREA
+011     @INTERRUPT_AREA
+012     @INTERRUPT_AREA
+013     @INTERRUPT_AREA
+014     @INTERRUPT_AREA
+015     @INTERRUPT_AREA
+016     conta
+017-018 adc
+019-01A d1
+01B-01C d2
+01D-01E d3
+01F-020 d4
+021-02A digito
+02B     MAIN.@SCRATCH1
+02C     @delay_ms1.P1
+02C     MAIN.@SCRATCH2
+02D-02E @DIV1616.P1
+02F-030 @DIV1616.P1
+031     @DIV1616.@SCRATCH1
+032     trata_t0.@SCRATCH1
+F83     PSP_DATA
+FB4.6   C1OUT
+FB4.7   C2OUT
+FBB     CCP_2_LOW
+FBB     CCP_2
+FBC     CCP_2_HIGH
+FBE     CCP_1_LOW
+FBE     CCP_1
+FBF     CCP_1_HIGH
+FE1-FE2 @READ_PACKED_MEMORY.P1
+FE1-FE2 @WRITE_PACKED_MEMORY.P2
+FE9-FEA @READ_PACKED_MEMORY.P1
+FE9-FEA @WRITE_PROGRAM_MEMORY.P2
+FE9-FEA @READ_PROGRAM_MEMORY.P3
+FE9-FEA @WRITE_PACKED_MEMORY.P4
+FF6-FF8 @READ_PROGRAM_MEMORY.P1
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+019C  @delay_ms1
+0096  trata_t0
+0138  @goto10048
+01C4  MAIN
+015A  @DIV1616
+01C4  @cinit
+
+
+User Memory space: 
+
+User Memory space: 
+
+Project Directory:
+    D:\CDs Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4550\ADC_7Seg\
+
+Project Files:
+    ADC_7Seg.c
+    C:\Arquivos de programas\PICC\devices\18F4550.h
+
+Units:
+    D:\CDs Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4550\ADC_7Seg\ADC_7Seg (main)
+
+Compiler Settings:
+    Processor:      PIC18F4550
+    Pointer Size:   16
+    ADC Range:      0-1023
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    Errors:      ADC_7Seg.err
+    Ext Symbols: ADC_7Seg.esym
+    INHX32:      ADC_7Seg.hex
+    Symbols:     ADC_7Seg.sym
+    List:        ADC_7Seg.lst
+    Debug/COFF:  ADC_7Seg.cof
+    Project:     ADC_7Seg.PJT
+    Call Tree:   ADC_7Seg.tre
+    Statistics:  ADC_7Seg.sta

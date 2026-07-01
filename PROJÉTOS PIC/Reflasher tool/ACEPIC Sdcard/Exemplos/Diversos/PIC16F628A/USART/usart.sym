@@ -1,0 +1,49 @@
+004-005 @READ_PROGRAM_MEMORY8.P1
+015     CCP_1_HIGH
+015     CCP_1_LOW
+015     CCP_1
+01F.6   C1OUT
+01F.7   C2OUT
+021     main.@SCRATCH1
+077     @SCRATCH
+078     @SCRATCH
+078     _RETURN_
+079     @SCRATCH
+07A     @SCRATCH
+07B     @SCRATCH
+10D-10E @READ_PROGRAM_MEMORY8.P1
+
+ROM Allocation:
+0004  main
+0004  @cinit
+
+
+User Memory space: 
+
+Project Directory:
+    D:\CDS Kits ACEPIC\CD ACEPIC 18_28\PIC 16F628A\USART\
+
+Project Files:
+    usart.c
+    C:\Arquivos de programas\PICC\devices\16F628A.h
+
+Units:
+    D:\CDS Kits ACEPIC\CD ACEPIC 18_28\PIC 16F628A\USART\usart.c (main)
+
+Compiler Settings:
+    Processor:      PIC16F628A
+    Pointer Size:   16
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    Errors:      usart.err
+    Ext Symbols: usart.esym
+    INHX8:       usart.hex
+    Symbols:     usart.sym
+    List:        usart.lst
+    Debug/COFF:  usart.cof
+    Project:     usart.PJT
+    Call Tree:   usart.tre
+    Statistics:  usart.sta

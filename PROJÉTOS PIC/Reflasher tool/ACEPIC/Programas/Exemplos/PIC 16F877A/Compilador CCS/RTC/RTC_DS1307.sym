@@ -1,0 +1,123 @@
+004     @WRITE_PROGRAM_MEMORY8.P1
+004-005 @READ_PROGRAM_MEMORY8.P2
+008     PSP_DATA
+015     CCP_1
+015     CCP_1_LOW
+016     CCP_1_HIGH
+01B     CCP_2_LOW
+01B     CCP_2
+01C     CCP_2_HIGH
+020     @TRIS_C
+021     MAIN.sec
+022     MAIN.min
+023     MAIN.hrs
+024     MAIN.day
+025     MAIN.month
+026     MAIN.yr
+027     MAIN.dow
+028     @PRINTF_D_106.P1
+028     lcd_ini.conta
+028     ds1307_init.seconds
+028     ds1307_set_date_time.day
+028     ds1307_get_date.@SCRATCH1
+028     ds1307_get_time.@SCRATCH1
+028     MAIN.@SCRATCH1
+029     @PRINTF_D_106.P1
+029     ds1307_set_date_time.mth
+029     ds1307_init.@SCRATCH1
+02A     ds1307_set_date_time.year
+02A     @PRINTF_D_106.@SCRATCH1
+02B     ds1307_set_date_time.dow
+02B     @PRINTF_D_106.@SCRATCH2
+02C     @I2C_READ_1.P1
+02C     ds1307_set_date_time.hr
+02C     @PRINTF_D_106.@SCRATCH3
+02D     bcd2bin.bcd_value
+02D     ds1307_set_date_time.min
+02D     @I2C_READ_1.@SCRATCH1
+02D     @PRINTF_D_106.@SCRATCH4
+02E     bcd2bin.temp
+02E     lcd_escreve.c
+02E     ds1307_set_date_time.sec
+02E     @DIV88.P1
+02E     @I2C_READ_1.@SCRATCH2
+02F     bin2bcd.binary_value
+02F     @DIV88.P1
+02F     @delay_ms1.P2
+02F     lcd_pos_xy.x
+02F     ds1307_set_date_time.@SCRATCH1
+02F     bcd2bin.@SCRATCH1
+030     bin2bcd.temp
+030     lcd_pos_xy.y
+030     @I2C_WRITE_1.P1
+030     @DIV88.@SCRATCH1
+031     lcd_pos_xy.endereco
+031     bin2bcd.retval
+032     lcd_envia_byte.nivel
+033     lcd_envia_byte.dado
+034     lcd_cmd.cmd
+077     @SCRATCH
+078     @SCRATCH
+078     _RETURN_
+079     @SCRATCH
+07A     @SCRATCH
+09C.6   C1OUT
+09C.7   C2OUT
+10D-10E @WRITE_PROGRAM_MEMORY8.P1
+10D-10E @READ_PROGRAM_MEMORY8.P2
+
+ROM Allocation:
+01E7  @delay_ms1
+004E  @I2C_READ_1
+0004  @I2C_WRITE_1
+00B9  ds1307_init
+017A  ds1307_set_date_time
+0322  ds1307_get_date
+039B  ds1307_get_time
+00A6  bin2bcd
+0093  bcd2bin
+01FB  lcd_cmd
+0238  lcd_envia_byte
+0250  lcd_pos_xy
+0260  lcd_escreve
+0209  lcd_ini
+0302  MAIN
+0288  @DIV88
+029D  @PRINTF_D_106
+0302  @cinit
+
+
+User Memory space: 
+
+User Memory space: 
+
+Project Directory:
+    G:\ACEPIC\CDS Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 16F877A\RTC\
+
+Project Files:
+    RTC_DS1307.c
+    C:\Arquivos de programas\PICC\devices\16F877A.h
+    ds1307.c
+    LCD8B.c
+
+Units:
+    G:\ACEPIC\CDS Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 16F877A\RTC\RTC_DS1307 (main)
+
+Compiler Settings:
+    Processor:      PIC16F877A
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    Errors:      RTC_DS1307.err
+    Ext Symbols: RTC_DS1307.esym
+    INHX8:       RTC_DS1307.hex
+    Symbols:     RTC_DS1307.sym
+    List:        RTC_DS1307.lst
+    Debug/COFF:  RTC_DS1307.cof
+    Project:     RTC_DS1307.PJT
+    Call Tree:   RTC_DS1307.tre
+    Statistics:  RTC_DS1307.sta

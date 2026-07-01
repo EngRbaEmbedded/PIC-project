@@ -1,0 +1,96 @@
+CCS PCH C Compiler, Version 4.057, 16769               03-set-12 12:59
+
+               Filename: G:\PIC project\PICkit2\ACEPIC\Programas\Exemplos\PIC 18F4520\Compilador CCS\USART\USART_1.lst
+
+               ROM used: 106 bytes (0%)
+                         Largest free fragment is 32662
+               RAM used: 6 (0%) at main() level
+                         7 (0%) worst case
+               Stack:    1 locations
+
+*
+0000:  GOTO   002E
+.................... /******************************************************************************* 
+.................... *                     Kit de desenvolvimento ACEPIC PRO V2.0                   * 
+.................... *                      ACEPIC Tecnologia e Treinamento LTDA                    * 
+.................... *                               www.acepic.com.br                              *  
+.................... *                                                                              * 
+.................... *Objetivo: Teste Serial                                                        * 
+.................... *Obs.:                                                                         * 
+.................... ********************************************************************************/ 
+.................... #include<18F4520.h>  
+.................... //////// Standard Header file for the PIC18F4520 device //////////////// 
+.................... #device PIC18F4520 
+.................... #list 
+....................  
+.................... #use delay (clock=16000000)         
+0004:  CLRF   FEA
+0006:  MOVLW  07
+0008:  MOVWF  FE9
+000A:  MOVF   FEF,W
+000C:  BZ    002A
+000E:  MOVLW  05
+0010:  MOVWF  01
+0012:  CLRF   00
+0014:  DECFSZ 00,F
+0016:  BRA    0014
+0018:  DECFSZ 01,F
+001A:  BRA    0012
+001C:  MOVLW  2E
+001E:  MOVWF  00
+0020:  DECFSZ 00,F
+0022:  BRA    0020
+0024:  BRA    0026
+0026:  DECFSZ FEF,F
+0028:  BRA    000E
+002A:  GOTO   0062 (RETURN)
+.................... #fuses HS, NOWDT, PUT, BROWNOUT, NOLVP  
+.................... #use RS232 (Baud=19200, xmit = PIN_C6, rcv = PIN_C7) 
+....................  
+.................... void main() 
+.................... { 
+002E:  CLRF   FF8
+0030:  BCF    FD0.7
+0032:  CLRF   FEA
+0034:  CLRF   FE9
+0036:  BCF    FB8.3
+0038:  MOVLW  0C
+003A:  MOVWF  FAF
+003C:  MOVLW  A2
+003E:  MOVWF  FAC
+0040:  MOVLW  90
+0042:  MOVWF  FAB
+0044:  MOVF   FC1,W
+0046:  ANDLW  C0
+0048:  IORLW  0F
+004A:  MOVWF  FC1
+004C:  MOVLW  07
+004E:  MOVWF  FB4
+.................... while(true) 
+....................         { 
+....................          printf("A"); 
+0050:  MOVLW  41
+0052:  BTFSS  F9E.4
+0054:  BRA    0052
+0056:  MOVWF  FAD
+....................          delay_ms(1000); 
+0058:  MOVLW  04
+005A:  MOVWF  06
+005C:  MOVLW  FA
+005E:  MOVWF  07
+0060:  BRA    0004
+0062:  DECFSZ 06,F
+0064:  BRA    005C
+....................         }  
+0066:  BRA    0050
+.................... } 
+0068:  SLEEP 
+
+Configuration Fuses:
+   Word  1: 0200   HS NOIESO NOFCMEN RESERVED
+   Word  2: 1E1E   BROWNOUT NOWDT BORV25 PUT WDT32768
+   Word  3: 8300   PBADEN CCP2C1 NOLPT1OSC MCLR RESERVED
+   Word  4: 0081   STVREN NODEBUG NOLVP NOXINST RESERVED
+   Word  5: C00F   NOPROTECT NOCPD NOCPB
+   Word  6: E00F   NOWRT NOWRTD NOWRTC NOWRTB
+   Word  7: 400F   NOEBTR NOEBTRB

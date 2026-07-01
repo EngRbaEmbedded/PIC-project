@@ -1,0 +1,40 @@
+[PROJECT]
+Target=adc_lcd.HEX
+Development_Mode=2
+Processor=0x452F
+ToolSuite=CCS
+Processor_Text=PIC18F452
+
+[Directories]
+Include=
+Library=
+LinkerScript=
+
+[Target Data]
+FileList=F:\ACE PIC 40\CD KIT\Exemplos\18F452\ADC\adc_lcd.c
+BuildTool=C-COMPILER
+OptionString=+FH
+AdditionalOptionString=
+BuildRequired=1
+
+[adc_lcd.c]
+Type=4
+Path=
+FileList=
+BuildTool=
+OptionString=
+AdditionalOptionString=
+
+[mru-list]
+1=adc_lcd.c
+
+[Windows]
+0=0000 adc_lcd.c 0 0 796 451 3 0
+
+[Opened Files]
+1=F:\ACE PIC 40\CD KIT\Exemplos\18F452\ADC\adc_lcd.C
+2=
+3=
+[Units]
+Count=1
+1=adc_lcd.c (main)

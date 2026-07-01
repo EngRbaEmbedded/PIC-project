@@ -1,0 +1,112 @@
+CCS PCH C Compiler, Version 4.104, 41302               26-jun-10 22:51
+
+               Filename: D:\CDs Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4550\USART\USART_3.lst
+
+               ROM used: 204 bytes (1%)
+                         Largest free fragment is 32564
+               RAM used: 5 (0%) at main() level
+                         6 (0%) worst case
+               Stack:    1 locations
+
+*
+0000:  GOTO   0072
+.................... /******************************************************************************* 
+.................... *                     Kit de desenvolvimento ACEPIC PRO V2.0                   * 
+.................... *                      ACEPIC Tecnologia e Treinamento LTDA                    * 
+.................... *                               www.acepic.com.br                              *  
+.................... *                                                                              * 
+.................... *Objetivo: Teste Serial                                                        * 
+.................... *Obs.:                                                                         * 
+.................... ********************************************************************************/ 
+.................... #include<18F4550.h>  
+.................... //////// Standard Header file for the PIC18F4550 device //////////////// 
+.................... #device PIC18F4550 
+.................... #list 
+....................  
+.................... #use delay (clock=8000000)         
+004C:  CLRF   FEA
+004E:  MOVLW  06
+0050:  MOVWF  FE9
+0052:  MOVF   FEF,W
+0054:  BZ    0070
+0056:  MOVLW  02
+0058:  MOVWF  01
+005A:  CLRF   00
+005C:  DECFSZ 00,F
+005E:  BRA    005C
+0060:  DECFSZ 01,F
+0062:  BRA    005A
+0064:  MOVLW  97
+0066:  MOVWF  00
+0068:  DECFSZ 00,F
+006A:  BRA    0068
+006C:  DECFSZ FEF,F
+006E:  BRA    0056
+0070:  RETLW  00
+.................... #fuses HS, NOWDT, PUT, BROWNOUT, NOLVP, CPUDIV1  
+.................... #use RS232 (Baud=4800, xmit = PIN_C6, rcv = PIN_C7) 
+....................  
+.................... void main() 
+.................... { 
+0072:  CLRF   FF8
+0074:  BCF    FD0.7
+0076:  CLRF   FEA
+0078:  CLRF   FE9
+007A:  BSF    FB8.3
+007C:  MOVLW  A0
+007E:  MOVWF  FAF
+0080:  MOVLW  01
+0082:  MOVWF  FB0
+0084:  MOVLW  A6
+0086:  MOVWF  FAC
+0088:  MOVLW  90
+008A:  MOVWF  FAB
+008C:  MOVF   FC1,W
+008E:  ANDLW  C0
+0090:  IORLW  0F
+0092:  MOVWF  FC1
+0094:  MOVLW  07
+0096:  MOVWF  FB4
+.................... while(true) 
+....................         { 
+....................          printf("ACEPIC\r\n");      //Retorna o caractere pela serial 
+0098:  MOVLW  04
+009A:  MOVWF  FF6
+009C:  MOVLW  00
+009E:  MOVWF  FF7
+00A0:  RCALL  002A
+....................          delay_ms(1000); 
+00A2:  MOVLW  04
+00A4:  MOVWF  05
+00A6:  MOVLW  FA
+00A8:  MOVWF  06
+00AA:  RCALL  004C
+00AC:  DECFSZ 05,F
+00AE:  BRA    00A6
+....................          printf("Tecnologia e Treinamento\r\n");      //Retorna o caractere pela serial 
+00B0:  MOVLW  0E
+00B2:  MOVWF  FF6
+00B4:  MOVLW  00
+00B6:  MOVWF  FF7
+00B8:  RCALL  002A
+....................          delay_ms(1000); 
+00BA:  MOVLW  04
+00BC:  MOVWF  05
+00BE:  MOVLW  FA
+00C0:  MOVWF  06
+00C2:  RCALL  004C
+00C4:  DECFSZ 05,F
+00C6:  BRA    00BE
+....................         } 
+00C8:  BRA    0098
+.................... } 
+00CA:  SLEEP 
+
+Configuration Fuses:
+   Word  1: CC27   IESO FCMEN HS PLL12 CPUDIV1 USBDIV
+   Word  2: 1E3E   BROWNOUT NOWDT BORV20 PUT WDT32768 VREGEN
+   Word  3: 8700   PBADEN CCP2C1 MCLR LPT1OSC
+   Word  4: 0081   STVREN NODEBUG NOLVP NOXINST NOICPRT
+   Word  5: C00F   NOPROTECT NOCPD NOCPB
+   Word  6: E00F   NOWRT NOWRTD NOWRTC NOWRTB
+   Word  7: 400F   NOEBTR NOEBTRB

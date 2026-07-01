@@ -1,0 +1,3991 @@
+;/////////////////////////////////////////////////////////////////////////////////
+;// Code Generator: BoostC Compiler - http://www.sourceboost.com
+;// Version       : 7.03
+;// License Type  : Pro License
+;// Limitations   : PIC18 max code size:Unlimited, max RAM banks:Unlimited
+;/////////////////////////////////////////////////////////////////////////////////
+
+/*********************************************************************
+ *                  Flowcode CAL Delays File
+ *
+ * File: PIC_CAL_Delay.c
+ *
+ * (c) 2011 Matrix Multimedia Ltd.
+ * http://www.matrixmultimedia.com
+ *
+ * Software License Agreement
+ *
+ * The software supplied herewith by Matrix Multimedia Ltd (the
+ * “Company”) for its Flowcode graphical programming language is
+ * intended and supplied to you, the Company’s customer, for use
+ * solely and exclusively on the Company's products. The software
+ * is owned by the Company, and is protected under applicable
+ * copyright laws. All rights are reserved. Any use in violation
+ * of the foregoing restrictions may subject the user to criminal
+ * sanctions under applicable laws, as well as to civil liability
+ * for the breach of the terms and conditions of this licence.
+ *
+ * THIS SOFTWARE IS PROVIDED IN AN “AS IS” CONDITION. NO WARRANTIES,
+ * WHETHER EXPRESS, IMPLIED OR STATUTORY, INCLUDING, BUT NOT LIMITED
+ * TO, IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+ * PARTICULAR PURPOSE APPLY TO THIS SOFTWARE. THE COMPANY SHALL NOT,
+ * IN ANY CIRCUMSTANCES, BE LIABLE FOR SPECIAL, INCIDENTAL OR
+ * CONSEQUENTIAL DAMAGES, FOR ANY REASON WHATSOEVER.
+ *
+ * Changelog:
+ *
+ *  date  | by | description
+ * -------+----+-----------------------------------------------------
+ * 010911 | BR | Created
+ *
+ *
+ *
+ */
+
+//Original Byte Delays
+void Wdt_Delay_S(char delay);
+void Wdt_Delay_Ms(char delay);
+
+//New Int Delays
+void FCI_DELAYINT_US(MX_UINT16 Delay);
+
+void FCI_DELAYINT_MS(MX_UINT16 Delay);
+void FCI_DELAYINTWDT_MS(MX_UINT16 Delay);
+
+void FCI_DELAYINT_S(MX_UINT16 Delay);
+void FCI_DELAYINTWDT_S(MX_UINT16 Delay);
+
+
+#ifdef HI_TECH_C
+
+	#define nop()	asm("NOP")
+
+	void delay_10us(char del);
+	void delay_us(char del);
+	void delay_ms(char del);
+	void delay_s(char del);
+
+	void delay_10us(char del)
+	{
+		char count;
+		for(count=0; count<10; count++)
+		{
+			delay_us(del);
+		}
+	}
+
+	void delay_us(char del)
+	{
+		while (del > 1)
+		{
+			__delay_us(1);
+			del = del - 1;
+		}
+	}
+
+	void delay_ms(char del)
+	{
+		while (del > 1)
+		{
+			__delay_ms(1);
+			del = del - 1;
+		}
+	}
+
+	void delay_s(char del)
+	{
+		char i;
+		for(i=0; i<del; i++)
+		{
+			delay_ms(250);
+			delay_ms(250);
+			delay_ms(250);
+			delay_ms(250);
+		}
+	}
+
+#endif
+
+void Wdt_Delay_S(char delay)
+
+{
+    char i;
+    short j;
+    for (i=0; i<delay; i++)
+0344  6A4A      	CLRF Wdt_Delay__00033_1_i
+0346            label34
+0346  5049      	MOVF Wdt_Delay__00033_arg_delay, W
+0348  604A      	CPFSLT Wdt_Delay__00033_1_i
+0372  2A4A      	INCF Wdt_Delay__00033_1_i, F
+0374  D7E8      	BRA	label34
+
+    {
+        for (j=0; j<999; j++)
+034C  6A4B      	CLRF Wdt_Delay__00033_1_j
+034E  6A4C      	CLRF Wdt_Delay__00033_1_j+D'1'
+0350            label35
+0350  0E03      	MOVLW 0x03
+0352  5C4C      	SUBWF Wdt_Delay__00033_1_j+D'1', W
+0354  E104      	BNZ	label36
+0356  0EE7      	MOVLW 0xE7
+0358  604B      	CPFSLT Wdt_Delay__00033_1_j
+035A  D001      	BRA	label36
+035C  D003      	BRA	label37
+035E            label36
+035E  E302      	BNC	label37
+0360  AE4C      	BTFSS Wdt_Delay__00033_1_j+D'1',7
+0362  D007      	BRA	label38
+0364            label37
+036C  4A4B      	INFSNZ Wdt_Delay__00033_1_j, F
+036E  2A4C      	INCF Wdt_Delay__00033_1_j+D'1', F
+0370  D7EF      	BRA	label35
+0372            label38
+
+        {
+            Wdt_Delay_Ms(1);
+0364  0E01      	MOVLW 0x01
+0366  6E4D      	MOVWF Wdt_Delay__00034_arg_delay
+0368  EC4FF001  	CALL Wdt_Delay__00034
+
+        }
+    }
+}
+034A  0012      	RETURN
+
+
+void Wdt_Delay_Ms(char delay)
+
+{
+    char i;
+    for (i=0; i<delay; i++)
+029E  6A4E      	CLRF Wdt_Delay__00034_1_i
+02A0            label33
+02A0  504D      	MOVF Wdt_Delay__00034_arg_delay, W
+02A2  604E      	CPFSLT Wdt_Delay__00034_1_i
+02B0  2A4E      	INCF Wdt_Delay__00034_1_i, F
+02B2  D7F6      	BRA	label33
+
+    {
+        MX_CLEAR_WATCHDOG;        //Clear Watchdog Timer
+02A6  0004      	CLRWDT
+
+        delay_ms(1);
+02A8  0E01      	MOVLW 0x01
+02AA  6E4F      	MOVWF delay_ms_00000_arg_del
+02AC  EC5EF000  	CALL delay_ms_00000
+
+    }
+}
+02A4  0012      	RETURN
+
+
+
+void FCI_DELAYINT_US(MX_UINT16 Delay)
+{
+  	while (Delay > 255)
+  	{
+	  	delay_us(255);
+	  	Delay = Delay - 255;
+  	}
+  	if (Delay > 0)
+  		delay_us(Delay & 0xFF);
+}
+
+void FCI_DELAYINT_MS(MX_UINT16 Delay)
+{
+  	while (Delay > 255)
+  	{
+	  	delay_ms(255);
+	  	Delay = Delay - 255;
+  	}
+  	if (Delay > 0)
+  		delay_ms(Delay & 0xFF);
+}
+
+void FCI_DELAYINTWDT_MS(MX_UINT16 Delay)
+{
+  	while (Delay > 255)
+  	{
+	  	Wdt_Delay_Ms(255);
+	  	Delay = Delay - 255;
+  	}
+  	if (Delay > 0)
+  		Wdt_Delay_Ms(Delay & 0xFF);
+}
+
+void FCI_DELAYINT_S(MX_UINT16 Delay)
+{
+  	while (Delay > 255)
+  	{
+	  	delay_s(255);
+	  	Delay = Delay - 255;
+  	}
+  	if (Delay > 0)
+  		delay_s(Delay & 0xFF);
+}
+
+void FCI_DELAYINTWDT_S(MX_UINT16 Delay)
+{
+  	while (Delay > 255)
+  	{
+	  	Wdt_Delay_S(255);
+	  	Delay = Delay - 255;
+  	}
+  	if (Delay > 0)
+  		Wdt_Delay_S(Delay & 0xFF);
+}
+
+
+
+/*********************************************************************
+ *                  Flowcode CAL String File
+ *
+ * File: PIC_CAL_String.c
+ *
+ * (c) 2011 Matrix Multimedia Ltd.
+ * http://www.matrixmultimedia.com
+ *
+ * Software License Agreement
+ *
+ * The software supplied herewith by Matrix Multimedia Ltd (the
+ * “Company”) for its Flowcode graphical programming language is
+ * intended and supplied to you, the Company’s customer, for use
+ * solely and exclusively on the Company's products. The software
+ * is owned by the Company, and is protected under applicable
+ * copyright laws. All rights are reserved. Any use in violation
+ * of the foregoing restrictions may subject the user to criminal
+ * sanctions under applicable laws, as well as to civil liability
+ * for the breach of the terms and conditions of this licence.
+ *
+ * THIS SOFTWARE IS PROVIDED IN AN “AS IS” CONDITION. NO WARRANTIES,
+ * WHETHER EXPRESS, IMPLIED OR STATUTORY, INCLUDING, BUT NOT LIMITED
+ * TO, IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+ * PARTICULAR PURPOSE APPLY TO THIS SOFTWARE. THE COMPANY SHALL NOT,
+ * IN ANY CIRCUMSTANCES, BE LIABLE FOR SPECIAL, INCIDENTAL OR
+ * CONSEQUENTIAL DAMAGES, FOR ANY REASON WHATSOEVER.
+ *
+ * Changelog:
+ *
+ *  date  | by | description
+ * -------+----+-----------------------------------------------------
+ * 010911 | BR | Created
+ * 150911 | JW | Added v5 string functions
+ * 270212 | BR | Fixed an issue with ToUpper where the 1st character was being returned as null
+ * 120312 | BR | Fixed an issue with some of the float functions not using CAL functions
+ */
+
+
+// Useful call for finding the length of an (uncorrupted) string
+#define FCI_GETLENGTH__x(str, max, idx)         for (idx = 0; idx < max; idx++) if (str[idx] == 0) break
+#define FCI_STRMOV__x(str, max, dst, dlen, ix)  for (ix = 0; ix < (max) && ix < (dlen) && str[ix] != '\0'; ix++) dst[ix] = str[ix]
+#define FCI_CONCATENATE(s0, l0, s1, l1, sd, ld) FCI_SHEAD(s0, l0, s1, l1, sd, ld)
+
+
+#ifndef MX_USES_UINT32
+	#define MX_USES_UINT32 0
+#endif
+#ifndef MX_USES_SINT32
+	#define MX_USES_SINT32 0
+#endif
+
+
+#if (MX_USES_UINT32 || MX_USES_SINT32)
+	#define MX_STRF_LONG
+	#define MX_ULONG MX_UINT32
+	#define MX_SLONG MX_SINT32
+#else
+	#define MX_ULONG MX_UINT16
+	#define MX_SLONG MX_SINT16
+#endif
+
+
+//String function definitions
+MX_UINT8 FCI_GETCHAR(MX_STRING sStr1, MX_UINT8 iStr1_len, MX_UINT8 iPos);
+MX_UINT8 FCI_GETLENGTH(MX_STRING sStr1, MX_UINT8 iStr1_len);
+MX_UINT8 FCI_MIDSTRING(MX_STRING sSrc, MX_UINT8 iSrc_len, MX_UINT8 iStart, MX_UINT8 iCount, MX_STRING sDst, MX_UINT8 iDst_len);
+MX_UINT8 FCI_LEFTSTRING(MX_STRING sSrc, MX_UINT8 iSrc_len, MX_UINT8 iCount, MX_STRING sDst, MX_UINT8 iDst_len);
+MX_UINT8 FCI_RIGHTSTRING(MX_STRING sSrc, MX_UINT8 iSrc_len, MX_UINT8 iCount, MX_STRING sDst, MX_UINT8 iDst_len);
+MX_UINT8 FCI_TOSTRING(MX_SLONG iSrc1, MX_STRING sDst, MX_UINT8 iDst_len);
+void FCI_TOLOWER(MX_STRING sSrc, MX_UINT8 iSrc_len, MX_STRING sDst, MX_UINT8 iDst_len);
+void FCI_TOUPPER(MX_STRING sSrc, MX_UINT8 iSrc_len, MX_STRING sDst, MX_UINT8 iDst_len);
+MX_UINT8 FCI_COMPARE(MX_STRING sSrc1, MX_UINT8 iSrc1_len, MX_STRING sSrc2, MX_UINT8 iSrc2_len, MX_UINT8 iNoCase);
+MX_UINT8 FCI_FLOAT_TO_STRING(MX_FLOAT Number, MX_UINT8 Precision, MX_STRING String, MX_UINT8 MSZ_String);
+MX_UINT8 FCI_NUMBER_TO_HEX(MX_ULONG Number, MX_STRING String, MX_UINT8 MSZ_String);
+MX_SINT32 FCI_STRING_TO_INT(MX_STRING String, MX_UINT8 MSZ_String);
+MX_FLOAT FCI_STRING_TO_FLOAT(MX_STRING String, MX_UINT8 MSZ_String);
+
+// Functions for contatenation
+MX_UINT8 FCI_STRREV(MX_STRING sSrc, MX_UINT8 iSrc_len, MX_STRING sDst, MX_UINT8 iDst_len);
+MX_UINT8 FCI_STRMOV(MX_STRING sSrc, MX_UINT8 iSrc_len, MX_STRING sDst, MX_UINT8 iDst_len);
+void FCI_SHEAD(MX_STRING sSrc1, MX_UINT8 iSrc1_len, MX_STRING sSrc2, MX_UINT8 iSrc2_len, MX_STRING sDst, MX_UINT8 iDst_len);
+void FCI_SCOPY(MX_STRING sSrc, MX_UINT8 iSrc_len, MX_STRING sDst, MX_UINT8 iDst_len);
+
+
+
+MX_UINT8 FCI_GETCHAR(MX_STRING sStr1, MX_UINT8 iStr1_len, MX_UINT8 iPos)
+{
+	MX_UINT8 tmp;
+	FCI_GETLENGTH__x(sStr1, iStr1_len, tmp);
+
+	if(iPos < tmp)
+		return sStr1[iPos];
+	return '\0';
+}
+
+MX_UINT8 FCI_GETLENGTH(MX_STRING sStr1, MX_UINT8 iStr1_len)
+{
+	MX_UINT8 tmp;
+	FCI_GETLENGTH__x(sStr1, iStr1_len, tmp);
+	return (tmp);
+}
+
+MX_UINT8 FCI_MIDSTRING(MX_STRING sSrc, MX_UINT8 iSrc_len, MX_UINT8 iStart, MX_UINT8 iCount, MX_STRING sDst, MX_UINT8 iDst_len)
+{
+	if (iDst_len == 0) return 0;
+	MX_UINT8 idx;
+	FCI_GETLENGTH__x(sSrc, iSrc_len, idx);	//find the length of the source string
+
+	if (iStart >= idx)
+	{
+		*sDst = '\0';						//starting position is beyond string length, so return a null string
+	}
+	else
+	{
+		if ((iStart + iCount) >= idx)		//Make sure the required length is not too big
+			iCount = idx - iStart;
+		if (iCount > (iDst_len))			//make sure the required length is not too big
+			iCount = (iDst_len);
+
+		sSrc += iStart;						//Move to the correct place in the source string
+
+		for (idx = 0; idx < iCount; idx++)	//Copy the contents of the source string
+		{
+			*sDst = *sSrc;
+			sDst++;
+			sSrc++;
+		}
+		if (idx < iDst_len)						//add terminating null (if we can)
+			*sDst = '\0';
+	}
+	return (idx);
+}
+
+MX_UINT8 FCI_LEFTSTRING(MX_STRING sSrc, MX_UINT8 iSrc_len, MX_UINT8 iCount, MX_STRING sDst, MX_UINT8 iDst_len)
+{
+	if (iDst_len == 0) return 0;
+	MX_UINT8 idx;
+	FCI_GETLENGTH__x(sSrc, iSrc_len, idx);	//find the length of the source string
+
+	if (iCount > idx)						//make sure the required length is not too big
+		iCount = idx;
+	if (iCount > (iDst_len))			//make sure the required length is not too big
+		iCount = (iDst_len);
+
+	for (idx = 0; idx < iCount; idx++)		//copy the required MX_UINT8acters
+	{
+		*sDst = *sSrc;
+		sDst++;
+		sSrc++;
+	}
+	if (idx < iDst_len)						//add terminating null (if we can)
+		*sDst = '\0';
+	return (idx);
+}
+
+MX_UINT8 FCI_RIGHTSTRING(MX_STRING sSrc, MX_UINT8 iSrc_len, MX_UINT8 iCount, MX_STRING sDst, MX_UINT8 iDst_len)
+{
+	if (iDst_len == 0) return 0;
+	MX_UINT8 idx;
+	MX_UINT8 delta;
+
+	FCI_GETLENGTH__x(sSrc, iSrc_len, idx);	//find the length of the source string
+
+	if (iCount > idx)						//make sure the required length is not too big
+		iCount = idx;
+	delta = idx - iCount;					//get the offset
+	if (iCount > (iDst_len))				//make sure the required length is not too big
+		iCount = (iDst_len);
+	sSrc += delta;							//Move to the correct place in the source string
+
+	for(idx = 0; idx < iCount; idx++)		//copy the required MX_UINT8acters
+	{
+		*sDst = *sSrc;
+		sDst++;
+		sSrc++;
+	}
+	if (idx < iDst_len)						//add terminating null (if we can)
+		*sDst = '\0';
+	return (idx);
+}
+
+MX_UINT8 FCI_TOSTRING(MX_SLONG iSrc1, MX_STRING sDst, MX_UINT8 iDst_len)
+{
+	if (iDst_len == 0) return 0;
+	MX_UINT8 tmp1;
+
+	#ifdef MX_STRF_LONG
+		unsigned long top = 1000000000; 	// Maximum power of 10 less than 4294967296
+	#else
+		unsigned short top = 10000; 		// Maximum power of 10 less than 65536
+	#endif
+
+	MX_UINT8 idx = 0;
+
+	//copy source 1 into destination:
+	//minus sign
+	if (iSrc1 < 0)
+	{
+		sDst[0] = '-';
+		idx++;
+		iSrc1 = -iSrc1;
+	}
+
+	tmp1 = 0;    // Nothing added yet
+	if (iSrc1 == 0) // Force showing zero
+	{
+		tmp1 = 1;
+		top = 1;
+	}
+	while (( idx < iDst_len) && (top > 0))
+	{
+		#ifdef MX_STRF_LONG
+		if (((unsigned long)iSrc1 >= top) || (tmp1))
+		#else
+		if (((unsigned)iSrc1 >= top) || (tmp1))
+		#endif
+		{
+			#ifdef MX_STRF_LONG
+			tmp1 = (unsigned long)iSrc1 / top;	// Top digit
+			#else
+			tmp1 = (unsigned)iSrc1 / top;	// Top digit
+			#endif
+			sDst[idx] = '0' + tmp1;			// Add digit to buffer
+			idx++;
+			iSrc1 -= tmp1 * top;			// Remove digit
+			tmp1 = 1;						// Add zeros now
+		}
+		top /= 10;							// Go to next digit
+	}
+
+	if (idx < iDst_len)						//add terminating null (if we can)
+		sDst[idx] = '\0';
+	return (idx);
+}
+
+
+
+void FCI_TOLOWER(MX_STRING sSrc, MX_UINT8 iSrc_len, MX_STRING sDst, MX_UINT8 iDst_len)
+{
+	if (iDst_len == 0) return;
+	MX_UINT8 idx;
+	MX_UINT8 ch;
+
+	if (iSrc_len < iDst_len) iSrc_len = iDst_len; // Bound so cant overflow dest
+	//copy source into destination and change to lower case
+	for (idx=0; idx<iSrc_len; idx++)
+	{
+		ch = sSrc[idx];
+		if ((ch >= 'A') && (ch <= 'Z'))
+		{
+			ch ^= 0x20;
+		}
+		sDst[idx] = ch;
+		if (ch == 0)
+		{
+			break;
+		}
+	}
+	if (idx < iDst_len)						//add terminating null (if we can)
+		sDst[idx] = '\0';
+}
+
+void FCI_TOUPPER(MX_STRING sSrc, MX_UINT8 iSrc_len, MX_STRING sDst, MX_UINT8 iDst_len)
+{
+	if (iDst_len == 0) return;
+	MX_UINT8 idx;
+	MX_UINT8 ch;
+
+	if (iSrc_len < iDst_len) iSrc_len = iDst_len; // Bound so cant overflow dest
+	//copy source into destination and change to upper case
+	for (idx=0; idx<iSrc_len; idx++)
+	{
+		ch = sSrc[idx];
+		if ((ch >= 'a') && (ch <= 'z'))
+		{
+			ch ^= 0x20;
+		}
+		sDst[idx] = ch;
+		if (ch == 0)
+		{
+			break;
+		}
+	}
+	if (idx < iDst_len)						//add terminating null (if we can)
+		sDst[idx] = '\0';
+}
+
+MX_UINT8 FCI_COMPARE(MX_STRING sSrc1, MX_UINT8 iSrc1_len, MX_STRING sSrc2, MX_UINT8 iSrc2_len, MX_UINT8 iNoCase)
+{
+	MX_UINT8 iRetVal = 0;
+	MX_UINT8 idx;
+	MX_UINT8 ch1, ch2;
+
+	for (idx=0; idx < iSrc1_len; idx++)	//compare a byte from the strings
+	{
+		if (idx < iSrc2_len)
+		{
+			ch1 = *sSrc1;
+			ch2 = *sSrc2;
+
+			if (iNoCase)
+			{
+				if ((ch1 >= 'a') && (ch1 <= 'z'))
+					ch1 = (ch1 & 0xDF);
+
+				if ((ch2 >= 'a') && (ch2 <= 'z'))
+					ch2 = (ch2 & 0xDF);
+
+			}
+
+			if (ch1 < ch2)
+			{
+				return(255);
+			}
+			else if (ch1 > ch2)
+			{
+				return(1);
+			}
+
+			sSrc1++;
+			sSrc2++;
+		}
+		else
+		{
+			if (*sSrc1 == 0)
+				return (0);				//end of source1 as well, so ok
+			else
+				return (1);				//reached the end of iSrc2, but still more of iSrc1
+		}
+	}
+
+	if (iSrc1_len == iSrc2_len)			//reached the end of iSrc1.  If we're also at the end of iSrc2, then return 0
+		return (0);
+	else
+	{
+		if (*sSrc2 == 0)
+			return (0);					//end of source1 as well, so ok
+		else
+			return (255);				//not at end of source2, so return -1
+	}
+}
+
+
+MX_UINT8 FCI_FLOAT_TO_STRING(MX_FLOAT Number, MX_UINT8 Precision, MX_STRING String, MX_UINT8 MSZ_String)
+{
+	MX_SINT16 whole;
+	MX_UINT8 str_length;
+	MX_UINT8 idx;
+	MX_UINT8 stringidx = 0;
+	MX_FLOAT real, temp;
+	MX_UINT8 old;
+	MX_UINT8 temp_string[10];
+
+	#ifdef _BOOSTC									//BoostC Floating Point
+
+		float_rounding_mode = 3;					//Always round to zero
+		whole = float32_to_int32(Number);			//Convert to whole integer
+		temp = float32_from_int32(whole);			//Convert whole number back to floating point
+
+		if (float32_ge(Number,0))
+		{
+			real = float32_sub(Number, temp);		//Subtract whole number from floating point number
+		}
+		else
+		{
+			if (whole == 0)							//Fix -0 bug
+			{
+				String[stringidx] = '-';
+				stringidx = stringidx + 1;
+			}
+
+			real = float32_sub(temp, Number);		//Subtract floating point number from whole number
+		}
+	#endif
+
+	#ifdef HI_TECH_C								//HiTECH Floating Point
+
+		whole = (int)Number;						//Convert to whole integer
+		temp = whole;								//Convert whole number back to floating point
+
+		if (Number >= 0)
+		{
+			real = Number - temp;					//Subtract whole number from floating point number
+		}
+		else
+		{
+			if (whole == 0)							//Fix -0 bug
+			{
+				String[stringidx] = '-';
+				stringidx = stringidx + 1;
+			}
+
+			real = temp - Number;					//Subtract floating point number from whole number
+		}
+	#endif
+
+	str_length = FCI_TOSTRING(whole, temp_string, 5);		//Convert integer numbers to strings
+
+	for (idx=0; idx<str_length; idx++)						//Copy whole part of number to string
+	{
+		if(stringidx < MSZ_String)
+		{
+			String[stringidx] = temp_string[idx];
+			stringidx = stringidx + 1;
+		}
+	}
+
+	if(stringidx < MSZ_String)						//Add decimal point to string
+	{
+		String[stringidx] = '.';
+		stringidx = stringidx + 1;
+	}
+
+	for (idx = 0; idx < Precision; idx++)			//Output Real Part Of Number
+	{
+		if (stringidx >= MSZ_String)
+			break;
+
+		#ifdef _BOOSTC								//BoostC Floating Point
+			real = float32_mul(real, 10);
+			whole = float32_to_int32(real);			//Convert to whole integer
+			temp = float32_from_int32(whole);		//Convert whole number back to floating point
+			real = float32_sub(real, temp);			//Subtract whole number from floating point number
+		#endif
+		#ifdef HI_TECH_C							//HiTECH Floating Point
+			real = real * 10;
+			whole = (int)real;						//Convert to whole integer
+			temp = whole;							//Convert whole number back to floating point
+			real = real - temp;						//Subtract whole number from floating point number
+		#endif
+
+		String[stringidx] = '0' + whole;
+		stringidx = stringidx + 1;
+	}
+
+	if(stringidx < MSZ_String)									//Add null termination to string
+	{
+		String[stringidx] = 0;
+	}
+
+	return stringidx;
+}
+
+
+
+
+
+
+
+
+
+
+
+MX_UINT8 FCI_NUMBER_TO_HEX(MX_ULONG Number, MX_STRING String, MX_UINT8 MSZ_String)
+{
+	MX_UINT8 stringidx;
+	MX_UINT8 idx = 0;
+	MX_UINT8 temp;
+	MX_UINT8 digit[8] = {0,0,0,0,0,0,0,0};
+
+	#ifdef MX_STRF_LONG
+		MX_UINT32 num = Number;
+	#else
+		MX_UINT16 num = Number;
+	#endif
+
+	//Check that output string is long enough to store result
+	if((Number > 0xFFFF) && (MSZ_String < 10))
+		return 0;
+
+	if((Number > 0xFF) && (MSZ_String < 6))
+		return 0;
+
+	if((Number <= 0xFF) && (MSZ_String < 4))
+		return 0;
+
+	//Initialise start of string with hexadecimal indicator
+	String[0] = '0';
+	String[1] = 'x';
+
+	//Calculate hex values
+	do
+	{
+		temp = num % 16;
+		num = num >> 4;
+
+		if(temp > 9)
+		{
+			temp = temp - 10;
+			digit[idx] = temp + 'A';
+		}
+		else
+			digit[idx] = temp + '0';
+
+		idx = idx + 1;
+	} while (num > 0);
+
+	//Copy Hex values over to output string
+	for (stringidx = 2; stringidx < (idx + 2); stringidx++)
+		String[stringidx] = digit[idx - (stringidx - 1)];
+
+	//Add null termination to string
+	if(stringidx < MSZ_String)
+	{
+		String[stringidx] = 0;
+	}
+
+	return stringidx;
+}
+
+
+MX_SINT32 FCI_STRING_TO_INT(MX_STRING String, MX_UINT8 MSZ_String)
+{
+	MX_UINT8 bNegative = 0;
+	MX_UINT8 idx = 0;
+	MX_SINT32 RetVal = 0;
+
+	//Is number negative
+	if(String[0] == '-')
+	{
+		bNegative = 1;
+		idx = 1;
+	}
+
+	//While string contains a valid number
+	while (idx < MSZ_String && String[idx] >= '0' && String[idx] <= '9')
+	{
+		//Pull MX_UINT8acter from string and add to running total
+		RetVal = (long) RetVal * 10;
+		RetVal = (long) RetVal + (String[idx] - '0');
+		idx = idx + 1;
+	}
+
+	if (bNegative)
+		RetVal = (long) 0 - RetVal;
+
+	return RetVal;
+}
+
+
+MX_FLOAT FCI_STRING_TO_FLOAT(MX_STRING String, MX_UINT8 MSZ_String)
+{
+	MX_FLOAT RetVal = 0;
+	MX_FLOAT real_divider = 1;
+	MX_UINT32 whole, real;			//Changed from INT 23/07/10
+	MX_UINT8 idx = 0;
+	MX_UINT8 idx2 = 0;
+	MX_UINT8 offset = 0;
+	MX_UINT8 bNegative = 0;
+	MX_UINT8 Comp_String[8];
+
+	//Is number negative
+	if(String[0] == '-')
+	{
+		bNegative = 1;
+		offset = 1;
+	}
+
+	//Scan for decimal point
+	for(idx=offset; idx<MSZ_String; idx++)
+	{
+		if(String[idx] == '.')
+			break;
+	}
+
+	//Convert whole portion of number from string
+	whole = FCI_STRING_TO_INT (String, idx);
+
+	//No decimal point found
+	if(idx == MSZ_String)
+	{
+		#ifdef _BOOSTC
+			RetVal = float32_from_int32(whole);
+		#endif
+		#ifdef HI_TECH_C
+			RetVal = (int)whole;
+		#endif
+		return RetVal;
+	}
+
+	//Collect real portion of number into new string
+	offset = idx + 1;
+	for(idx=offset; idx<MSZ_String; idx++)
+	{
+		if(String[idx] >= '0' && String[idx] <= '9')
+		{
+			Comp_String[idx - offset] = String[idx];
+			#ifdef _BOOSTC
+				real_divider = float32_mul(real_divider, 0.1);
+			#endif
+			#ifdef HI_TECH_C
+				real_divider = real_divider * 0.1;
+			#endif
+		}
+		else
+			break;
+	}
+
+	//Convert real portion of number from string
+	real = FCI_STRING_TO_INT (Comp_String, (idx - offset));
+
+	//Adjust weighting of values and combine into one float variable
+	#ifdef _BOOSTC
+
+		RetVal = float32_from_int32(real);
+		RetVal = float32_mul(RetVal, real_divider);
+		real_divider = float32_from_int32(whole);
+		RetVal = float32_add(RetVal, real_divider);
+
+		if (bNegative)
+			RetVal = float32_sub(0, RetVal);
+
+	#endif
+	#ifdef HI_TECH_C
+
+		RetVal = (MX_FLOAT)real;
+		RetVal = RetVal * real_divider;
+		real_divider = (MX_FLOAT)whole;
+		RetVal = RetVal + real_divider;
+
+		if (bNegative)
+			RetVal = 0 - RetVal;
+	#endif
+
+	return RetVal;
+}
+
+
+
+/*=----------------------------------------------------------------------=*\
+   Use :Move but do not null-terminate sSrc to sDst, max len iSrc_len
+       :This differs from FCI_STRMOV() in that the bytes are copied from the
+       :end of the string to the start
+       :Returns length of copy
+\*=----------------------------------------------------------------------=*/
+MX_UINT8 FCI_STRREV(MX_STRING sSrc, MX_UINT8 iSrc_len, MX_STRING sDst, MX_UINT8 iDst_len)
+{
+  MX_UINT8 ix, len;
+  FCI_GETLENGTH__x(sSrc, iSrc_len, len);
+  if (len > iDst_len)
+  {
+    len = iDst_len;
+  }
+  ix = len;
+  while (ix > 0)
+  {
+    ix--;
+    sDst[ix] = sSrc[ix];
+  }
+  // No null terminate
+  // Return length of string
+  return len;
+}
+
+
+/*=----------------------------------------------------------------------=*\
+   Use :Move but do not null-terminate sSrc to sDst, max len iSrc_len
+       :Returns length of copy
+\*=----------------------------------------------------------------------=*/
+MX_UINT8 FCI_STRMOV(MX_STRING sSrc, MX_UINT8 iSrc_len, MX_STRING sDst, MX_UINT8 iDst_len)
+{
+  MX_UINT8 ix;
+  ix = 0;
+  while (ix < iSrc_len && ix < iDst_len && sSrc[ix] != '\0')
+  {
+    sDst[ix] = sSrc[ix];
+    ix++;
+  }
+  // No null terminate
+  // Return length of string
+  return ix;
+}
+
+/*=----------------------------------------------------------------------=*\
+   Use :Concatenate sDst = (sSrc1 + sSrc2)
+       :sDst is only null terminated if the concat doesnt overflow
+       :
+\*=----------------------------------------------------------------------=*/
+void FCI_SHEAD(MX_STRING sSrc1, MX_UINT8 iSrc1_len, MX_STRING sSrc2, MX_UINT8 iSrc2_len, MX_STRING sDst, MX_UINT8 iDst_len)
+{
+  MX_UINT8 len, strt;
+
+  len = 0;
+  if (sSrc2 == sDst)
+  {
+    FCI_GETLENGTH__x(sSrc1, iSrc1_len, strt);
+    if (strt < iDst_len)
+    {
+      // Copy second, in reverse
+      // len = FCI_STRREV(sSrc2, iSrc2_len, sDst + strt, iDst_len - strt);
+      FCI_GETLENGTH__x(sSrc2, iSrc2_len, len);
+      if (len > (iDst_len - strt))
+      {
+        len = (iDst_len - strt); // Length of string to copy to
+      }
+      iSrc2_len = strt + len; // Use no longer needed var as an offset
+      strt = len;
+      while (strt > 0)
+      {
+        strt--;
+        iSrc2_len--;
+        sDst[iSrc2_len] = sSrc2[strt];
+      }
+      // Move first
+      FCI_STRMOV__x(sSrc1, iSrc1_len, sDst, iDst_len, strt);
+      len += strt;
+    }
+    else
+    {
+      // Copy first
+      FCI_STRMOV__x(sSrc1, iSrc1_len, sDst, iDst_len, len);
+    }
+  }
+  else
+  {
+    // Copy first
+    FCI_STRMOV__x(sSrc1, iSrc1_len, sDst, iDst_len, len);
+    // Copy second
+    if (len < iDst_len)
+    {
+      sSrc1 = sDst + len; // make temp copies in no longer used variables
+      iSrc1_len = iDst_len - len;
+      FCI_STRMOV__x(sSrc2, iSrc2_len, sSrc1, iSrc1_len, strt);
+      len += strt;
+    }
+  }
+  // Terminate (only if can)
+  if (len < iDst_len)
+  {
+    sDst[len] = '\0';
+  }
+}
+
+
+/*=----------------------------------------------------------------------=*\
+   Use :Copy and null-terminate sSrc to sDst, max len iSrc_len
+       :sDst is only null terminated if the concat doesnt overflow
+       :
+\*=----------------------------------------------------------------------=*/
+void FCI_SCOPY(MX_STRING sSrc, MX_UINT8 iSrc_len, MX_STRING sDst, MX_UINT8 iDst_len)
+
+{
+  MX_UINT8 len;
+
+  // Move first
+  FCI_STRMOV__x(sSrc, iSrc_len, sDst, iDst_len, len);
+0376  6A4C      	CLRF FCI_SCOPY_00000_1_len
+0378            label39
+0378  5048      	MOVF FCI_SCOPY_00000_arg_iSrc_len, W
+037A  604C      	CPFSLT FCI_SCOPY_00000_1_len
+037C  D01D      	BRA	label40
+037E  504B      	MOVF FCI_SCOPY_00000_arg_iDst_len, W
+0380  604C      	CPFSLT FCI_SCOPY_00000_1_len
+0382  D01A      	BRA	label40
+0384  5045      	MOVF FCI_SCOPY_00000_arg_sSrc+D'1', W
+0386  6EEA      	MOVWF FSR0H
+0388  5044      	MOVF FCI_SCOPY_00000_arg_sSrc, W
+038A  244C      	ADDWF FCI_SCOPY_00000_1_len, W
+038C  6EE9      	MOVWF FSR0L
+038E  52EF      	MOVF INDF0, F
+0390  E013      	BZ	label40
+0392  5045      	MOVF FCI_SCOPY_00000_arg_sSrc+D'1', W
+0394  6EEA      	MOVWF FSR0H
+0396  5044      	MOVF FCI_SCOPY_00000_arg_sSrc, W
+0398  6EE9      	MOVWF FSR0L
+039A  504C      	MOVF FCI_SCOPY_00000_1_len, W
+039C  6E4D      	MOVWF CompTempVar2144
+039E  504D      	MOVF CompTempVar2144, W
+03A0  26E9      	ADDWF FSR0L, F
+03A2  50EF      	MOVF INDF0, W
+03A4  6E4E      	MOVWF CompTempVar2145
+03A6  504A      	MOVF FCI_SCOPY_00000_arg_sDst+D'1', W
+03A8  6EEA      	MOVWF FSR0H
+03AA  5049      	MOVF FCI_SCOPY_00000_arg_sDst, W
+03AC  244C      	ADDWF FCI_SCOPY_00000_1_len, W
+03AE  6EE9      	MOVWF FSR0L
+03B0  504E      	MOVF CompTempVar2145, W
+03B2  6EEF      	MOVWF INDF0
+03B4  2A4C      	INCF FCI_SCOPY_00000_1_len, F
+03B6  D7E0      	BRA	label39
+03B8            label40
+
+  // Terminate (only if can)
+  if (len < iDst_len)
+03B8  504B      	MOVF FCI_SCOPY_00000_arg_iDst_len, W
+03BA  604C      	CPFSLT FCI_SCOPY_00000_1_len
+
+  {
+    sDst[len] = '\0';
+03BE  504A      	MOVF FCI_SCOPY_00000_arg_sDst+D'1', W
+03C0  6EEA      	MOVWF FSR0H
+03C2  5049      	MOVF FCI_SCOPY_00000_arg_sDst, W
+03C4  244C      	ADDWF FCI_SCOPY_00000_1_len, W
+03C6  6EE9      	MOVWF FSR0L
+03C8  0E00      	MOVLW 0x00
+03CA  6EEF      	MOVWF INDF0
+
+  }
+}
+03BC  0012      	RETURN
+03CC  0012      	RETURN
+
+
+
+
+
+//************************************************************************************
+//**  
+//**  File name:     G:\PIC project\FLOWCODE PROJECT\CODIGO DE SEGURANÇA\CSA3fcf.c
+//**  Title:         
+//**  Description:   
+//**  
+//**  Generated by:  Flowcode v5.2.0.0
+//**  Date:          Friday, October 05, 2012 12:13:10
+//**  Licence:       Professional
+//**  Registered to: antonio
+//**  Licence key:   57J7TV
+//**  
+//**  
+//**  http://www.matrixmultimedia.com
+//**  
+//************************************************************************************
+
+
+#define MX_PIC
+
+#define MX_USES_UINT8 1
+#define MX_USES_SINT16 0
+#define MX_USES_CHAR 2
+#define MX_USES_FLOAT 0
+#define MX_USES_SINT32 0
+#define MX_USES_BOOL 1
+#define MX_USES_UINT16 0
+#define MX_USES_UINT32 0
+//Definições para o microcontrolador
+#define P18F4550
+#define FC_CAL_PIC
+#define MX_ADC
+#define MX_ADC_TYPE_13
+#define MX_ADC_BITS_10
+#define MX_EE
+#define MX_EE_TYPE3
+#define MX_EE_SIZE 256
+#define MX_SPI_1
+#define MX_SPI_1_MISO_PORT portb
+#define MX_SPI_1_MISO_TRIS trisb
+#define MX_SPI_1_MISO_PIN 0
+#define MX_SPI_1_MOSI_PORT portc
+#define MX_SPI_1_MOSI_TRIS trisc
+#define MX_SPI_1_MOSI_PIN 7
+#define MX_SPI_1_CLK_PORT portb
+#define MX_SPI_1_CLK_TRIS trisb
+#define MX_SPI_1_CLK_PIN 1
+#define MX_SPI_1_SS_PORT porta
+#define MX_SPI_1_SS_TRIS trisa
+#define MX_SPI_1_SS_PIN 5
+#define MX_UART_1
+#define MX_UART_1_TX_PORT portc
+#define MX_UART_1_TX_TRIS trisc
+#define MX_UART_1_TX_PIN 6
+#define MX_UART_1_RX_PORT portc
+#define MX_UART_1_RX_TRIS trisc
+#define MX_UART_1_RX_PIN 7
+#define MX_I2C
+#define MX_MI2C
+#define MX_I2C_1
+#define MX_I2C_1_SDA_PORT portb
+#define MX_I2C_1_SDA_TRIS trisb
+#define MX_I2C_1_SDA_PIN 0
+#define MX_I2C_1_SCL_PORT portb
+#define MX_I2C_1_SCL_TRIS trisb
+#define MX_I2C_1_SCL_PIN 1
+#define MX_PWM
+#define MX_PWM_CNT 2
+#define MX_PWM_PSCA1
+#define MX_PWM_PSCA4
+#define MX_PWM_PSCA16
+#define MX_PWM_1_PORT portc
+#define MX_PWM_1_TRIS trisc
+#define MX_PWM_1_PIN 2
+#define MX_PWM_2_PORT portc
+#define MX_PWM_2_TRIS trisc
+#define MX_PWM_2_PIN 1
+#define MX_PWM_2_PORT_A portb
+#define MX_PWM_2_TRIS_A trisb
+#define MX_PWM_2_PIN_A 3
+#define MX_USB_TYPE1
+
+//Funções
+#define MX_CLK_SPEED 16000000
+#ifdef _BOOSTC
+#include <system.h>
+#endif
+#ifdef HI_TECH_C
+#include <pic18.h>
+#endif
+
+//Configuração de dados
+#ifdef _BOOSTC
+#pragma DATA 0x300000, 0x3b
+#endif
+#ifdef _HI_TECH_C
+%C__CONFIG(%A, %V);
+#endif
+#ifdef _BOOSTC
+#pragma DATA 0x300001, 0xe
+#endif
+#ifdef _HI_TECH_C
+%C__CONFIG(%A, %V);
+#endif
+#ifdef _BOOSTC
+#pragma DATA 0x300002, 0x8
+#endif
+#ifdef _HI_TECH_C
+%C__CONFIG(%A, %V);
+#endif
+#ifdef _BOOSTC
+#pragma DATA 0x300003, 0xe
+#endif
+#ifdef _HI_TECH_C
+%C__CONFIG(%A, %V);
+#endif
+#ifdef _BOOSTC
+#pragma DATA 0x300004, 0xff
+#endif
+#ifdef _HI_TECH_C
+%C__CONFIG(%A, %V);
+#endif
+#ifdef _BOOSTC
+#pragma DATA 0x300005, 0x1
+#endif
+#ifdef _HI_TECH_C
+%C__CONFIG(%A, %V);
+#endif
+#ifdef _BOOSTC
+#pragma DATA 0x300006, 0x85
+#endif
+#ifdef _HI_TECH_C
+%C__CONFIG(%A, %V);
+#endif
+#ifdef _BOOSTC
+#pragma DATA 0x300007, 0xff
+#endif
+#ifdef _HI_TECH_C
+%C__CONFIG(%A, %V);
+#endif
+#ifdef _BOOSTC
+#pragma DATA 0x300008, 0xf
+#endif
+#ifdef _HI_TECH_C
+%C__CONFIG(%A, %V);
+#endif
+#ifdef _BOOSTC
+#pragma DATA 0x300009, 0xc0
+#endif
+#ifdef _HI_TECH_C
+%C__CONFIG(%A, %V);
+#endif
+#ifdef _BOOSTC
+#pragma DATA 0x30000a, 0xf
+#endif
+#ifdef _HI_TECH_C
+%C__CONFIG(%A, %V);
+#endif
+#ifdef _BOOSTC
+#pragma DATA 0x30000b, 0xe0
+#endif
+#ifdef _HI_TECH_C
+%C__CONFIG(%A, %V);
+#endif
+#ifdef _BOOSTC
+#pragma DATA 0x30000c, 0xf
+#endif
+#ifdef _HI_TECH_C
+%C__CONFIG(%A, %V);
+#endif
+#ifdef _BOOSTC
+#pragma DATA 0x30000d, 0x40
+#endif
+#ifdef _HI_TECH_C
+%C__CONFIG(%A, %V);
+#endif
+
+//Funções internas
+#include "C:\Program Files\Flowcode\v5\FCD\internals.c"
+
+//Declarações da função Macro
+void FCM_teclado();
+
+
+//Declarações da variável
+#define FCSZ_LETRA 20
+#define FCV_FALSE (0)
+#define FCV_TRUE (1)
+MX_UINT8 FCV_D = (0x0);
+0ABA  6A38      	CLRF gbl_FCV_D
+
+MX_BOOL FCV_VIEWCHAR = (0);
+0ABC  9039      	BCF gbl_FCV_VIEWCHAR,0
+
+MX_BOOL FCV_PASSONOFF = (0);
+0ABE  9239      	BCF gbl_FCV_PASSONOFF,1
+
+MX_UINT8 FCV_TECLA = (0xff);
+0AC0  683A      	SETF gbl_FCV_TECLA
+
+MX_CHAR FCV_LETRA[FCSZ_LETRA];
+MX_BOOL FCV_FLAG = (0);
+0AC2  9439      	BCF gbl_FCV_FLAG,2
+
+MX_UINT8 FCV_CONTA = (0x0);
+0AC4  6A3B      	CLRF gbl_FCV_CONTA
+
+MX_UINT8 FCV_A = (0x0);
+0AC6  6A3C      	CLRF gbl_FCV_A
+
+MX_UINT8 FCV_B = (0x0);
+0AC8  6A3D      	CLRF gbl_FCV_B
+
+MX_UINT8 FCV_VALOR = (0xff);
+0ACA  683E      	SETF gbl_FCV_VALOR
+
+MX_UINT8 FCV_C = (0x0);
+0ACC  6A3F      	CLRF gbl_FCV_C
+
+
+
+
+
+//LCDDisplay(0): //Defines:
+
+/**** Macro Substitutions ****
+a = Unique Component Reference Number
+b = D1 Port Letter
+c = D2 Port Letter
+d = D3 Port Letter
+e = D4 Port Letter
+f = RS Port Letter
+g = E Port Letter
+h = Data 1_Pin
+i = Data 2 Pin
+j = Data 3 Pin
+k = Data 4 Pin
+l = RS Pin
+m = Enable Pin
+n = Row Count
+o = Column Count
+******************************/
+
+	//component connections
+	#define LCD_1__PORT0    portd
+	#define LCD_1__PORT1    portd
+	#define LCD_1__PORT2    portd
+	#define LCD_1__PORT3    portd
+	#define LCD_1__PORT4    porte
+	#define LCD_1__PORT5    porte
+	#define LCD_1__TRIS0    trisd
+	#define LCD_1__TRIS1    trisd
+	#define LCD_1__TRIS2    trisd
+	#define LCD_1__TRIS3    trisd
+	#define LCD_1__TRIS4    trise
+	#define LCD_1__TRIS5    trise
+	#define LCD_1__BIT0    	4
+	#define LCD_1__BIT1    	5
+	#define LCD_1__BIT2    	6
+	#define LCD_1__BIT3    	7
+	#define LCD_1__RS      	0
+	#define LCD_1__E       	1
+	#define LCD_1__ROWCNT	2
+	#define LCD_1__COLCNT	16
+
+	#ifdef _BOOSTC
+	  #define LCD_1__DELAY   delay_10us(10)
+	#endif
+	#ifdef _C2C_
+	  #define LCD_1__DELAY   delay_us(100)
+	#endif
+	#ifdef HI_TECH_C
+	  #define LCD_1__DELAY   __delay_us(120)
+	#endif
+	#ifndef LCD_1__DELAY
+	  #define LCD_1__DELAY   delay_us(100)
+	#endif
+
+
+
+
+//LCDDisplay(0): //Declarações da função Macro
+
+void FCD_LCDDisplay0_RawSend(MX_UINT8 in, MX_UINT8 mask);
+void FCD_LCDDisplay0_Start();
+void FCD_LCDDisplay0_Clear();
+void FCD_LCDDisplay0_PrintASCII(MX_UINT8 Character);
+void FCD_LCDDisplay0_Command(MX_UINT8 in);
+void FCD_LCDDisplay0_Cursor(MX_UINT8 x, MX_UINT8 y);
+void FCD_LCDDisplay0_PrintNumber(MX_SINT16 Number);
+void FCD_LCDDisplay0_PrintString(MX_STRING String, MX_UINT8 MSZ_String);
+void FCD_LCDDisplay0_ScrollDisplay(MX_UINT8 Direction, MX_UINT8 Num_Positions);
+void FCD_LCDDisplay0_ClearLine(MX_UINT8 Line);
+void FCD_LCDDisplay0_RAM_Write(MX_UINT8 nIdx, MX_UINT8 d0, MX_UINT8 d1, MX_UINT8 d2, MX_UINT8 d3, MX_UINT8 d4, MX_UINT8 d5, MX_UINT8 d6, MX_UINT8 d7);
+
+
+//KeyPad(0): //Defines:
+
+/**** Macro Substitutions ****
+
+a = Unique Reference
+b = Key List (Numbers)
+c = Key List (Characters)
+d = Number of Columns
+e = Column Port Letter
+f = Column Pin Number 0
+g = Column Pin Number 1
+h = Column Pin Number 2
+i = Column Pin Number 3
+j = Number of Rows
+k = Row Port Letter
+l = Row Pin Number 0
+m = Row Pin Number 1
+n = Row Pin Number 2
+o = Row Pin Number 3
+
+******************************/
+
+//Keypad Common Defines
+
+#define Keypad_2_MX_KEYPAD_COL_NUM	4
+#define Keypad_2_MX_KEYPAD_COL_PORT	portb
+#define Keypad_2_MX_KEYPAD_COL_TRIS	trisb
+#define Keypad_2_MX_KEYPAD_COL_PIN0	4
+#define Keypad_2_MX_KEYPAD_COL_PIN1	5
+#define Keypad_2_MX_KEYPAD_COL_PIN2	6
+#define Keypad_2_MX_KEYPAD_COL_PIN3	7
+#define Keypad_2_MX_KEYPAD_ROW_NUM	4
+#define Keypad_2_MX_KEYPAD_ROW_PORT	portb
+#define Keypad_2_MX_KEYPAD_ROW_TRIS	trisb
+#define Keypad_2_MX_KEYPAD_ROW_PIN0	0
+#define Keypad_2_MX_KEYPAD_ROW_PIN1	1
+#define Keypad_2_MX_KEYPAD_ROW_PIN2	2
+#define Keypad_2_MX_KEYPAD_ROW_PIN3	3
+
+//Keypad Pin Arrays
+
+ROMARRAY_S Keypad_2_MX_KEYPAD_COL ROMARRAY_E = {
+0ACE  0E00      	MOVLW 0x00
+0AD0  6E40      	MOVWF gbl_Keypad_2_MX_KEYPAD_COL
+
+	#if (Keypad_2_MX_KEYPAD_COL_NUM >= 1)
+		Keypad_2_MX_KEYPAD_COL_PIN0
+	#endif
+	#if (Keypad_2_MX_KEYPAD_COL_NUM >= 2)
+		,Keypad_2_MX_KEYPAD_COL_PIN1
+	#endif
+	#if (Keypad_2_MX_KEYPAD_COL_NUM >= 3)
+		,Keypad_2_MX_KEYPAD_COL_PIN2
+	#endif
+	#if (Keypad_2_MX_KEYPAD_COL_NUM >= 4)
+		,Keypad_2_MX_KEYPAD_COL_PIN3
+	#endif
+	};
+
+ROMARRAY_S Keypad_2_MX_KEYPAD_ROW ROMARRAY_E = {
+0AD2  0E01      	MOVLW 0x01
+0AD4  6E41      	MOVWF gbl_Keypad_2_MX_KEYPAD_ROW
+
+	#if (Keypad_2_MX_KEYPAD_ROW_NUM >= 1)
+		Keypad_2_MX_KEYPAD_ROW_PIN0
+	#endif
+	#if (Keypad_2_MX_KEYPAD_ROW_NUM >= 2)
+		,Keypad_2_MX_KEYPAD_ROW_PIN1
+	#endif
+	#if (Keypad_2_MX_KEYPAD_ROW_NUM >= 3)
+		,Keypad_2_MX_KEYPAD_ROW_PIN2
+	#endif
+	#if (Keypad_2_MX_KEYPAD_ROW_NUM >= 4)
+		,Keypad_2_MX_KEYPAD_ROW_PIN3
+	#endif
+	};
+
+//Keypad Keypress Data Arrays
+
+ROMARRAY_S Keypad_2_mtxKeysAsNumbers ROMARRAY_E = {1,4,7,13,2,5,8,14,3,6,9,15,10,11,12,16};
+0AD6  0E02      	MOVLW 0x02
+0AD8  6E42      	MOVWF gbl_Keypad_2_mtxKeysAsNumbers
+
+ROMARRAY_S Keypad_2_mtxKeysAsChars ROMARRAY_E = {'1','4','7','*','2','5','8','0','3','6','9','#','A','B','C','D'};
+0ADA  0E03      	MOVLW 0x03
+0ADC  6E43      	MOVWF gbl_Keypad_2_mtxKeysAsChars
+
+
+
+
+
+//KeyPad(0): //Declarações da função Macro
+
+MX_UINT8 FCD_KeyPad0_GetKeypadNumber();
+MX_UINT8 FCD_KeyPad0_GetKeypadAscii();
+
+
+//SWITCH(0): //Defines:
+
+/**** Macro Substitutions ****
+a = Unique Reference
+b = Switch Port Letter
+c = Switch Pin Number
+d = Switch Polarity Control
+e = Switch Debounce Delay Value (us)
+******************************/
+
+#define Switch_3_SW_PORT		porta
+#define Switch_3_SW_TRIS		trisa
+#define Switch_3_SW_PIN		0
+#define Switch_3_SW_POLE		1 - 0
+
+//Work out a schema for debounce delays
+#define Switch_3_SW_DELAY		0 * 90					//90% + overhead
+#define Switch_3_SW_DEL		delay_us(10)
+
+#if (Switch_3_SW_DELAY > 65535)
+	#undef Switch_3_SW_DELAY
+	#undef Switch_3_SW_DEL
+	#define Switch_3_SW_DELAY		0 * 9				//90% + overhead
+	#define Switch_3_SW_DEL		delay_us(100)
+	#if (Switch_3_SW_DELAY > 65535)
+		#undef Switch_3_SW_DELAY
+		#undef Switch_3_SW_DEL
+		#define Switch_3_SW_DELAY		0
+		#define Switch_3_SW_DEL		delay_ms(1)
+		#if (Switch_3_SW_DELAY > 65535)
+			#error "Switch Switch_3 Debounce Delay Too Large."
+		#endif
+	#endif
+#endif
+
+
+
+
+//SWITCH(0): //Declarações da função Macro
+
+MX_UINT8 FCD_SWITCH0_ReadState();
+void FCD_SWITCH0_WaitUntilHigh();
+void FCD_SWITCH0_WaitUntilLow();
+
+
+
+//LCDDisplay(0): //Implementações Macro
+
+
+void FCD_LCDDisplay0_RawSend(MX_UINT8 in, MX_UINT8 mask)
+
+{
+	
+		MX_UINT8 pt;
+
+		FC_CAL_Bit_Low(LCD_1__PORT0, LCD_1__BIT0);
+02B4  9883      	BCF gbl_portd,4
+
+		FC_CAL_Bit_Low(LCD_1__PORT1, LCD_1__BIT1);
+02B6  9A83      	BCF gbl_portd,5
+
+		FC_CAL_Bit_Low(LCD_1__PORT2, LCD_1__BIT2);
+02B8  9C83      	BCF gbl_portd,6
+
+		FC_CAL_Bit_Low(LCD_1__PORT3, LCD_1__BIT3);
+02BA  9E83      	BCF gbl_portd,7
+
+		FC_CAL_Bit_Low(LCD_1__PORT4, LCD_1__RS);
+02BC  9084      	BCF gbl_porte,0
+
+		FC_CAL_Bit_Low(LCD_1__PORT5, LCD_1__E);
+02BE  9284      	BCF gbl_porte,1
+
+		pt = ((in >> 4) & 0x0f);
+02C0  385D      	SWAPF FCD_LCDDis_00049_arg_in, W
+02C2  0B0F      	ANDLW 0x0F
+02C4  6E5F      	MOVWF FCD_LCDDis_00049_1_pt
+02C6  0E0F      	MOVLW 0x0F
+02C8  165F      	ANDWF FCD_LCDDis_00049_1_pt, F
+
+		if (pt & 0x01)
+02CA  B05F      	BTFSC FCD_LCDDis_00049_1_pt,0
+
+		    FC_CAL_Bit_High(LCD_1__PORT0, LCD_1__BIT0);
+02CC  8883      	BSF gbl_portd,4
+
+		if (pt & 0x02)
+02CE  B25F      	BTFSC FCD_LCDDis_00049_1_pt,1
+
+		    FC_CAL_Bit_High(LCD_1__PORT1, LCD_1__BIT1);
+02D0  8A83      	BSF gbl_portd,5
+
+		if (pt & 0x04)
+02D2  B45F      	BTFSC FCD_LCDDis_00049_1_pt,2
+
+		    FC_CAL_Bit_High(LCD_1__PORT2, LCD_1__BIT2);
+02D4  8C83      	BSF gbl_portd,6
+
+		if (pt & 0x08)
+02D6  B65F      	BTFSC FCD_LCDDis_00049_1_pt,3
+
+		    FC_CAL_Bit_High(LCD_1__PORT3, LCD_1__BIT3);
+02D8  8E83      	BSF gbl_portd,7
+
+		if (mask)
+02DA  525E      	MOVF FCD_LCDDis_00049_arg_mask, F
+02DC  A4D8      	BTFSS STATUS,Z
+
+		    FC_CAL_Bit_High(LCD_1__PORT4, LCD_1__RS);
+02DE  8084      	BSF gbl_porte,0
+
+		LCD_1__DELAY;
+02E0  0E0A      	MOVLW 0x0A
+02E2  0100      	MOVLB 0x00
+02E4  6F60      	MOVWF delay_10us_00000_arg_del, 1
+02E6  EC82F000  	CALL delay_10us_00000
+
+		FC_CAL_Bit_High (LCD_1__PORT5, LCD_1__E);
+02EA  8284      	BSF gbl_porte,1
+
+		LCD_1__DELAY;
+02EC  0E0A      	MOVLW 0x0A
+02EE  6F60      	MOVWF delay_10us_00000_arg_del, 1
+02F0  EC82F000  	CALL delay_10us_00000
+
+		FC_CAL_Bit_Low (LCD_1__PORT5, LCD_1__E);
+02F4  9284      	BCF gbl_porte,1
+
+		pt = (in & 0x0f);
+02F6  0E0F      	MOVLW 0x0F
+02F8  145D      	ANDWF FCD_LCDDis_00049_arg_in, W
+02FA  6E5F      	MOVWF FCD_LCDDis_00049_1_pt
+
+		LCD_1__DELAY;
+02FC  0E0A      	MOVLW 0x0A
+02FE  6F60      	MOVWF delay_10us_00000_arg_del, 1
+0300  EC82F000  	CALL delay_10us_00000
+
+		FC_CAL_Bit_Low(LCD_1__PORT0, LCD_1__BIT0);
+0304  9883      	BCF gbl_portd,4
+
+		FC_CAL_Bit_Low(LCD_1__PORT1, LCD_1__BIT1);
+0306  9A83      	BCF gbl_portd,5
+
+		FC_CAL_Bit_Low(LCD_1__PORT2, LCD_1__BIT2);
+0308  9C83      	BCF gbl_portd,6
+
+		FC_CAL_Bit_Low(LCD_1__PORT3, LCD_1__BIT3);
+030A  9E83      	BCF gbl_portd,7
+
+		FC_CAL_Bit_Low(LCD_1__PORT4, LCD_1__RS);
+030C  9084      	BCF gbl_porte,0
+
+		FC_CAL_Bit_Low(LCD_1__PORT5, LCD_1__E);
+030E  9284      	BCF gbl_porte,1
+
+		if (pt & 0x01)
+0310  B05F      	BTFSC FCD_LCDDis_00049_1_pt,0
+
+		    FC_CAL_Bit_High(LCD_1__PORT0, LCD_1__BIT0);
+0312  8883      	BSF gbl_portd,4
+
+		if (pt & 0x02)
+0314  B25F      	BTFSC FCD_LCDDis_00049_1_pt,1
+
+		    FC_CAL_Bit_High(LCD_1__PORT1, LCD_1__BIT1);
+0316  8A83      	BSF gbl_portd,5
+
+		if (pt & 0x04)
+0318  B45F      	BTFSC FCD_LCDDis_00049_1_pt,2
+
+		    FC_CAL_Bit_High(LCD_1__PORT2, LCD_1__BIT2);
+031A  8C83      	BSF gbl_portd,6
+
+		if (pt & 0x08)
+031C  B65F      	BTFSC FCD_LCDDis_00049_1_pt,3
+
+		    FC_CAL_Bit_High(LCD_1__PORT3, LCD_1__BIT3);
+031E  8E83      	BSF gbl_portd,7
+
+		if (mask)
+0320  525E      	MOVF FCD_LCDDis_00049_arg_mask, F
+0322  A4D8      	BTFSS STATUS,Z
+
+		    FC_CAL_Bit_High(LCD_1__PORT4, LCD_1__RS);
+0324  8084      	BSF gbl_porte,0
+
+		LCD_1__DELAY;
+0326  0E0A      	MOVLW 0x0A
+0328  6F60      	MOVWF delay_10us_00000_arg_del, 1
+032A  EC82F000  	CALL delay_10us_00000
+
+		FC_CAL_Bit_High (LCD_1__PORT5, LCD_1__E);
+032E  8284      	BSF gbl_porte,1
+
+		LCD_1__DELAY;
+0330  0E0A      	MOVLW 0x0A
+0332  6F60      	MOVWF delay_10us_00000_arg_del, 1
+0334  EC82F000  	CALL delay_10us_00000
+
+		FC_CAL_Bit_Low (LCD_1__PORT5, LCD_1__E);
+0338  9284      	BCF gbl_porte,1
+
+		LCD_1__DELAY;
+033A  0E0A      	MOVLW 0x0A
+033C  6F60      	MOVWF delay_10us_00000_arg_del, 1
+033E  EC82F000  	CALL delay_10us_00000
+
+
+}
+0342  0012      	RETURN
+
+
+void FCD_LCDDisplay0_Start()
+
+{
+	
+		FC_CAL_Bit_Low_DDR(LCD_1__PORT0, LCD_1__TRIS0, LCD_1__BIT0);
+0638  9895      	BCF gbl_trisd,4
+063A  9883      	BCF gbl_portd,4
+
+		FC_CAL_Bit_Low_DDR(LCD_1__PORT1, LCD_1__TRIS1, LCD_1__BIT1);
+063C  9A95      	BCF gbl_trisd,5
+063E  9A83      	BCF gbl_portd,5
+
+		FC_CAL_Bit_Low_DDR(LCD_1__PORT2, LCD_1__TRIS2, LCD_1__BIT2);
+0640  9C95      	BCF gbl_trisd,6
+0642  9C83      	BCF gbl_portd,6
+
+		FC_CAL_Bit_Low_DDR(LCD_1__PORT3, LCD_1__TRIS3, LCD_1__BIT3);
+0644  9E95      	BCF gbl_trisd,7
+0646  9E83      	BCF gbl_portd,7
+
+		FC_CAL_Bit_Low_DDR(LCD_1__PORT4, LCD_1__TRIS4, LCD_1__RS);
+0648  9096      	BCF gbl_trise,0
+064A  9084      	BCF gbl_porte,0
+
+		FC_CAL_Bit_Low_DDR(LCD_1__PORT5, LCD_1__TRIS5, LCD_1__E);
+064C  9296      	BCF gbl_trise,1
+064E  9284      	BCF gbl_porte,1
+
+
+		Wdt_Delay_Ms(12);
+0650  0E0C      	MOVLW 0x0C
+0652  6E4D      	MOVWF Wdt_Delay__00034_arg_delay
+0654  EC4FF001  	CALL Wdt_Delay__00034
+
+
+		FCD_LCDDisplay0_RawSend(0x33, 0);
+0658  0E33      	MOVLW 0x33
+065A  6E5D      	MOVWF FCD_LCDDis_00049_arg_in
+065C  6A5E      	CLRF FCD_LCDDis_00049_arg_mask
+065E  EC5AF001  	CALL FCD_LCDDis_00049
+
+		Wdt_Delay_Ms(2);
+0662  0E02      	MOVLW 0x02
+0664  6E4D      	MOVWF Wdt_Delay__00034_arg_delay
+0666  EC4FF001  	CALL Wdt_Delay__00034
+
+		FCD_LCDDisplay0_RawSend(0x33, 0);
+066A  0E33      	MOVLW 0x33
+066C  6E5D      	MOVWF FCD_LCDDis_00049_arg_in
+066E  6A5E      	CLRF FCD_LCDDis_00049_arg_mask
+0670  EC5AF001  	CALL FCD_LCDDis_00049
+
+		Wdt_Delay_Ms(2);
+0674  0E02      	MOVLW 0x02
+0676  6E4D      	MOVWF Wdt_Delay__00034_arg_delay
+0678  EC4FF001  	CALL Wdt_Delay__00034
+
+		FCD_LCDDisplay0_RawSend(0x32, 0);
+067C  0E32      	MOVLW 0x32
+067E  6E5D      	MOVWF FCD_LCDDis_00049_arg_in
+0680  6A5E      	CLRF FCD_LCDDis_00049_arg_mask
+0682  EC5AF001  	CALL FCD_LCDDis_00049
+
+		Wdt_Delay_Ms(2);
+0686  0E02      	MOVLW 0x02
+0688  6E4D      	MOVWF Wdt_Delay__00034_arg_delay
+068A  EC4FF001  	CALL Wdt_Delay__00034
+
+		FCD_LCDDisplay0_RawSend(0x2c, 0);
+068E  0E2C      	MOVLW 0x2C
+0690  6E5D      	MOVWF FCD_LCDDis_00049_arg_in
+0692  6A5E      	CLRF FCD_LCDDis_00049_arg_mask
+0694  EC5AF001  	CALL FCD_LCDDis_00049
+
+		Wdt_Delay_Ms(2);
+0698  0E02      	MOVLW 0x02
+069A  6E4D      	MOVWF Wdt_Delay__00034_arg_delay
+069C  EC4FF001  	CALL Wdt_Delay__00034
+
+		FCD_LCDDisplay0_RawSend(0x06, 0);
+06A0  0E06      	MOVLW 0x06
+06A2  6E5D      	MOVWF FCD_LCDDis_00049_arg_in
+06A4  6A5E      	CLRF FCD_LCDDis_00049_arg_mask
+06A6  EC5AF001  	CALL FCD_LCDDis_00049
+
+		Wdt_Delay_Ms(2);
+06AA  0E02      	MOVLW 0x02
+06AC  6E4D      	MOVWF Wdt_Delay__00034_arg_delay
+06AE  EC4FF001  	CALL Wdt_Delay__00034
+
+		FCD_LCDDisplay0_RawSend(0x0c, 0);
+06B2  0E0C      	MOVLW 0x0C
+06B4  6E5D      	MOVWF FCD_LCDDis_00049_arg_in
+06B6  6A5E      	CLRF FCD_LCDDis_00049_arg_mask
+06B8  EC5AF001  	CALL FCD_LCDDis_00049
+
+		Wdt_Delay_Ms(2);
+06BC  0E02      	MOVLW 0x02
+06BE  6E4D      	MOVWF Wdt_Delay__00034_arg_delay
+06C0  EC4FF001  	CALL Wdt_Delay__00034
+
+
+		//clear the display
+		FCD_LCDDisplay0_RawSend(0x01, 0);
+06C4  0E01      	MOVLW 0x01
+06C6  6E5D      	MOVWF FCD_LCDDis_00049_arg_in
+06C8  6A5E      	CLRF FCD_LCDDis_00049_arg_mask
+06CA  EC5AF001  	CALL FCD_LCDDis_00049
+
+		Wdt_Delay_Ms(2);
+06CE  0E02      	MOVLW 0x02
+06D0  6E4D      	MOVWF Wdt_Delay__00034_arg_delay
+06D2  EC4FF001  	CALL Wdt_Delay__00034
+
+		FCD_LCDDisplay0_RawSend(0x02, 0);
+06D6  0E02      	MOVLW 0x02
+06D8  6E5D      	MOVWF FCD_LCDDis_00049_arg_in
+06DA  6A5E      	CLRF FCD_LCDDis_00049_arg_mask
+06DC  EC5AF001  	CALL FCD_LCDDis_00049
+
+		Wdt_Delay_Ms(2);
+06E0  0E02      	MOVLW 0x02
+06E2  6E4D      	MOVWF Wdt_Delay__00034_arg_delay
+06E4  EC4FF001  	CALL Wdt_Delay__00034
+
+
+}
+06E8  0012      	RETURN
+
+
+void FCD_LCDDisplay0_Clear()
+
+{
+	
+		FCD_LCDDisplay0_RawSend(0x01, 0);
+0612  0E01      	MOVLW 0x01
+0614  6E5D      	MOVWF FCD_LCDDis_00049_arg_in
+0616  6A5E      	CLRF FCD_LCDDis_00049_arg_mask
+0618  EC5AF001  	CALL FCD_LCDDis_00049
+
+		Wdt_Delay_Ms(2);
+061C  0E02      	MOVLW 0x02
+061E  6E4D      	MOVWF Wdt_Delay__00034_arg_delay
+0620  EC4FF001  	CALL Wdt_Delay__00034
+
+		FCD_LCDDisplay0_RawSend(0x02, 0);
+0624  0E02      	MOVLW 0x02
+0626  6E5D      	MOVWF FCD_LCDDis_00049_arg_in
+0628  6A5E      	CLRF FCD_LCDDis_00049_arg_mask
+062A  EC5AF001  	CALL FCD_LCDDis_00049
+
+		Wdt_Delay_Ms(2);
+062E  0E02      	MOVLW 0x02
+0630  6E4D      	MOVWF Wdt_Delay__00034_arg_delay
+0632  EC4FF001  	CALL Wdt_Delay__00034
+
+
+}
+0636  0012      	RETURN
+
+
+void FCD_LCDDisplay0_PrintASCII(MX_UINT8 Character)
+{
+	
+		FCD_LCDDisplay0_RawSend(Character, 0x10);
+
+}
+
+void FCD_LCDDisplay0_Command(MX_UINT8 in)
+{
+	
+		FCD_LCDDisplay0_RawSend(in, 0);
+		Wdt_Delay_Ms(2);
+
+}
+
+void FCD_LCDDisplay0_Cursor(MX_UINT8 x, MX_UINT8 y)
+
+{
+	
+	  #if (LCD_1__ROWCNT == 1)
+	    y=0x80;
+	  #endif
+
+	  #if (LCD_1__ROWCNT == 2)
+		if (y==0)
+05EE  524A      	MOVF FCD_LCDDis_0004E_arg_y, F
+05F0  E103      	BNZ	label65
+05F8            label65
+
+			y=0x80;
+05F2  0E80      	MOVLW 0x80
+05F4  6E4A      	MOVWF FCD_LCDDis_0004E_arg_y
+
+		else
+05F6  D002      	BRA	label66
+05FC            label66
+
+			y=0xc0;
+05F8  0EC0      	MOVLW 0xC0
+05FA  6E4A      	MOVWF FCD_LCDDis_0004E_arg_y
+
+	  #endif
+
+	  #if (LCD_1__ROWCNT == 4)
+		if (y==0)
+			y=0x80;
+		else if (y==1)
+			y=0xc0;
+
+		#if (LCD_1__COLCNT == 16)
+			else if (y==2)
+				y=0x90;
+			else
+				y=0xd0;
+		#endif
+
+		#if (LCD_1__COLCNT == 20)
+			else if (y==2)
+				y=0x94;
+			else
+				y=0xd4;
+		#endif
+	  #endif
+
+		FCD_LCDDisplay0_RawSend(y+x, 0);
+05FC  5049      	MOVF FCD_LCDDis_0004E_arg_x, W
+05FE  244A      	ADDWF FCD_LCDDis_0004E_arg_y, W
+0600  6E5D      	MOVWF FCD_LCDDis_00049_arg_in
+0602  6A5E      	CLRF FCD_LCDDis_00049_arg_mask
+0604  EC5AF001  	CALL FCD_LCDDis_00049
+
+		Wdt_Delay_Ms(2);
+0608  0E02      	MOVLW 0x02
+060A  6E4D      	MOVWF Wdt_Delay__00034_arg_delay
+060C  EC4FF001  	CALL Wdt_Delay__00034
+
+
+}
+0610  0012      	RETURN
+
+
+void FCD_LCDDisplay0_PrintNumber(MX_SINT16 Number)
+
+{
+	
+		MX_SINT16 tmp_int;
+		MX_UINT8 tmp_byte;
+
+		if (Number < 0)
+0412  AE4B      	BTFSS FCD_LCDDis_0004F_arg_Number+D'1',7
+0414  D00E      	BRA	label42
+0432            label42
+
+		{
+			FCD_LCDDisplay0_RawSend('-', 0x10);
+0416  0E2D      	MOVLW 0x2D
+0418  6E5D      	MOVWF FCD_LCDDis_00049_arg_in
+041A  0E10      	MOVLW 0x10
+041C  6E5E      	MOVWF FCD_LCDDis_00049_arg_mask
+041E  EC5AF001  	CALL FCD_LCDDis_00049
+
+			Number = 0 - Number;
+0422  504A      	MOVF FCD_LCDDis_0004F_arg_Number, W
+0424  0800      	SUBLW 0x00
+0426  6E4F      	MOVWF CompTempVar2203
+0428  1E4B      	COMF FCD_LCDDis_0004F_arg_Number+D'1', F
+042A  B0D8      	BTFSC STATUS,C
+042C  2A4B      	INCF FCD_LCDDis_0004F_arg_Number+D'1', F
+042E  504F      	MOVF CompTempVar2203, W
+0430  6E4A      	MOVWF FCD_LCDDis_0004F_arg_Number
+
+		}
+
+		tmp_int = Number;
+0432  504A      	MOVF FCD_LCDDis_0004F_arg_Number, W
+0434  6E4C      	MOVWF FCD_LCDDis_0004F_1_tmp_int
+0436  504B      	MOVF FCD_LCDDis_0004F_arg_Number+D'1', W
+0438  6E4D      	MOVWF FCD_LCDDis_0004F_1_tmp_int+D'1'
+
+		if (Number >= 10000)
+043A  504B      	MOVF FCD_LCDDis_0004F_arg_Number+D'1', W
+043C  0827      	SUBLW 0x27
+043E  E102      	BNZ	label43
+0440  504A      	MOVF FCD_LCDDis_0004F_arg_Number, W
+0442  0810      	SUBLW 0x10
+0444            label43
+0444  E301      	BNC	label44
+0446  E12B      	BNZ	label48
+0448            label44
+0448  BE4B      	BTFSC FCD_LCDDis_0004F_arg_Number+D'1',7
+044A  D029      	BRA	label48
+
+		{
+			tmp_byte = tmp_int / 10000;
+044C  6A53      	CLRF CompTempVar2206
+044E  504C      	MOVF FCD_LCDDis_0004F_1_tmp_int, W
+0450  6E4F      	MOVWF __div_16_1_00003_arg_a
+0452  504D      	MOVF FCD_LCDDis_0004F_1_tmp_int+D'1', W
+0454  6E50      	MOVWF __div_16_1_00003_arg_a+D'1'
+0456  AE4D      	BTFSS FCD_LCDDis_0004F_1_tmp_int+D'1',7
+0458  D006      	BRA	label45
+045A  1E4F      	COMF __div_16_1_00003_arg_a, F
+045C  1E50      	COMF __div_16_1_00003_arg_a+D'1', F
+045E  2A4F      	INCF __div_16_1_00003_arg_a, F
+0460  B4D8      	BTFSC STATUS,Z
+0462  2A50      	INCF __div_16_1_00003_arg_a+D'1', F
+0464  2A53      	INCF CompTempVar2206, F
+0466            label45
+0466  0E10      	MOVLW 0x10
+0468  6E51      	MOVWF __div_16_1_00003_arg_b
+046A  0E27      	MOVLW 0x27
+046C  6E52      	MOVWF __div_16_1_00003_arg_b+D'1'
+046E  EC34F001  	CALL __div_16_1_00003
+0472  5058      	MOVF CompTempVarRet178, W
+0474  6E4E      	MOVWF FCD_LCDDis_0004F_1_tmp_byte
+0476  A053      	BTFSS CompTempVar2206,0
+0478  D002      	BRA	label46
+047A  1E4E      	COMF FCD_LCDDis_0004F_1_tmp_byte, F
+047C  2A4E      	INCF FCD_LCDDis_0004F_1_tmp_byte, F
+047E            label46
+
+			FCD_LCDDisplay0_RawSend('0' + tmp_byte, 0x10);
+047E  504E      	MOVF FCD_LCDDis_0004F_1_tmp_byte, W
+0480  0F30      	ADDLW 0x30
+0482  6E5D      	MOVWF FCD_LCDDis_00049_arg_in
+0484  0E10      	MOVLW 0x10
+0486  6E5E      	MOVWF FCD_LCDDis_00049_arg_mask
+0488  EC5AF001  	CALL FCD_LCDDis_00049
+
+
+			while (tmp_byte > 0)
+048C            label47
+048C  0E00      	MOVLW 0x00
+048E  644E      	CPFSGT FCD_LCDDis_0004F_1_tmp_byte
+0490  D006      	BRA	label48
+049C  D7F7      	BRA	label47
+049E            label48
+
+			{
+				tmp_int = tmp_int - 10000;
+0492  0E10      	MOVLW 0x10
+0494  5E4C      	SUBWF FCD_LCDDis_0004F_1_tmp_int, F
+0496  0E27      	MOVLW 0x27
+0498  5A4D      	SUBWFB FCD_LCDDis_0004F_1_tmp_int+D'1', F
+
+				tmp_byte--;
+049A  064E      	DECF FCD_LCDDis_0004F_1_tmp_byte, F
+
+			}
+		}
+		if (Number >= 1000)
+049E  504B      	MOVF FCD_LCDDis_0004F_arg_Number+D'1', W
+04A0  0803      	SUBLW 0x03
+04A2  E102      	BNZ	label49
+04A4  504A      	MOVF FCD_LCDDis_0004F_arg_Number, W
+04A6  08E8      	SUBLW 0xE8
+04A8            label49
+04A8  E301      	BNC	label50
+04AA  E12D      	BNZ	label54
+04AC            label50
+04AC  BE4B      	BTFSC FCD_LCDDis_0004F_arg_Number+D'1',7
+04AE  D02B      	BRA	label54
+
+		{
+			tmp_byte = tmp_int / 1000;
+04B0  6A54      	CLRF CompTempVar2210
+04B2  504C      	MOVF FCD_LCDDis_0004F_1_tmp_int, W
+04B4  6E4F      	MOVWF __div_16_1_00003_arg_a
+04B6  504D      	MOVF FCD_LCDDis_0004F_1_tmp_int+D'1', W
+04B8  6E50      	MOVWF __div_16_1_00003_arg_a+D'1'
+04BA  AE4D      	BTFSS FCD_LCDDis_0004F_1_tmp_int+D'1',7
+04BC  D006      	BRA	label51
+04BE  1E4F      	COMF __div_16_1_00003_arg_a, F
+04C0  1E50      	COMF __div_16_1_00003_arg_a+D'1', F
+04C2  2A4F      	INCF __div_16_1_00003_arg_a, F
+04C4  B4D8      	BTFSC STATUS,Z
+04C6  2A50      	INCF __div_16_1_00003_arg_a+D'1', F
+04C8  2A54      	INCF CompTempVar2210, F
+04CA            label51
+04CA  0EE8      	MOVLW 0xE8
+04CC  6E51      	MOVWF __div_16_1_00003_arg_b
+04CE  0E03      	MOVLW 0x03
+04D0  6E52      	MOVWF __div_16_1_00003_arg_b+D'1'
+04D2  EC34F001  	CALL __div_16_1_00003
+04D6  5058      	MOVF CompTempVarRet178, W
+04D8  6E53      	MOVWF CompTempVar2209
+04DA  A054      	BTFSS CompTempVar2210,0
+04DC  D002      	BRA	label52
+04DE  1E53      	COMF CompTempVar2209, F
+04E0  2A53      	INCF CompTempVar2209, F
+04E2            label52
+04E2  5053      	MOVF CompTempVar2209, W
+04E4  6E4E      	MOVWF FCD_LCDDis_0004F_1_tmp_byte
+
+			FCD_LCDDisplay0_RawSend('0' + tmp_byte, 0x10);
+04E6  504E      	MOVF FCD_LCDDis_0004F_1_tmp_byte, W
+04E8  0F30      	ADDLW 0x30
+04EA  6E5D      	MOVWF FCD_LCDDis_00049_arg_in
+04EC  0E10      	MOVLW 0x10
+04EE  6E5E      	MOVWF FCD_LCDDis_00049_arg_mask
+04F0  EC5AF001  	CALL FCD_LCDDis_00049
+
+
+			while (tmp_byte > 0)
+04F4            label53
+04F4  0E00      	MOVLW 0x00
+04F6  644E      	CPFSGT FCD_LCDDis_0004F_1_tmp_byte
+04F8  D006      	BRA	label54
+0504  D7F7      	BRA	label53
+0506            label54
+
+			{
+				tmp_int = tmp_int - 1000;
+04FA  0EE8      	MOVLW 0xE8
+04FC  5E4C      	SUBWF FCD_LCDDis_0004F_1_tmp_int, F
+04FE  0E03      	MOVLW 0x03
+0500  5A4D      	SUBWFB FCD_LCDDis_0004F_1_tmp_int+D'1', F
+
+				tmp_byte--;
+0502  064E      	DECF FCD_LCDDis_0004F_1_tmp_byte, F
+
+			}
+		}
+		if (Number >= 100)
+0506  504B      	MOVF FCD_LCDDis_0004F_arg_Number+D'1', W
+0508  0E64      	MOVLW 0x64
+050A  B4D8      	BTFSC STATUS,Z
+050C  604A      	CPFSLT FCD_LCDDis_0004F_arg_Number
+050E  D001      	BRA	label55
+0510  D030      	BRA	label59
+0512            label55
+0512  BE4B      	BTFSC FCD_LCDDis_0004F_arg_Number+D'1',7
+0514  D02E      	BRA	label59
+
+		{
+			tmp_byte = tmp_int / 100;
+0516  6A54      	CLRF CompTempVar2214
+0518  504C      	MOVF FCD_LCDDis_0004F_1_tmp_int, W
+051A  6E4F      	MOVWF __div_16_1_00003_arg_a
+051C  504D      	MOVF FCD_LCDDis_0004F_1_tmp_int+D'1', W
+051E  6E50      	MOVWF __div_16_1_00003_arg_a+D'1'
+0520  AE4D      	BTFSS FCD_LCDDis_0004F_1_tmp_int+D'1',7
+0522  D006      	BRA	label56
+0524  1E4F      	COMF __div_16_1_00003_arg_a, F
+0526  1E50      	COMF __div_16_1_00003_arg_a+D'1', F
+0528  2A4F      	INCF __div_16_1_00003_arg_a, F
+052A  B4D8      	BTFSC STATUS,Z
+052C  2A50      	INCF __div_16_1_00003_arg_a+D'1', F
+052E  2A54      	INCF CompTempVar2214, F
+0530            label56
+0530  0E64      	MOVLW 0x64
+0532  6E51      	MOVWF __div_16_1_00003_arg_b
+0534  6A52      	CLRF __div_16_1_00003_arg_b+D'1'
+0536  EC34F001  	CALL __div_16_1_00003
+053A  5058      	MOVF CompTempVarRet178, W
+053C  6E53      	MOVWF CompTempVar2213
+053E  A054      	BTFSS CompTempVar2214,0
+0540  D002      	BRA	label57
+0542  1E53      	COMF CompTempVar2213, F
+0544  2A53      	INCF CompTempVar2213, F
+0546            label57
+0546  5053      	MOVF CompTempVar2213, W
+0548  6E4E      	MOVWF FCD_LCDDis_0004F_1_tmp_byte
+
+			FCD_LCDDisplay0_RawSend('0' + tmp_byte, 0x10);
+054A  504E      	MOVF FCD_LCDDis_0004F_1_tmp_byte, W
+054C  0F30      	ADDLW 0x30
+054E  6E5D      	MOVWF FCD_LCDDis_00049_arg_in
+0550  0E10      	MOVLW 0x10
+0552  6E5E      	MOVWF FCD_LCDDis_00049_arg_mask
+0554  EC5AF001  	CALL FCD_LCDDis_00049
+
+
+			while (tmp_byte > 0)
+0558            label58
+0558  0E00      	MOVLW 0x00
+055A  644E      	CPFSGT FCD_LCDDis_0004F_1_tmp_byte
+055C  D00A      	BRA	label59
+0570  D7F3      	BRA	label58
+0572            label59
+
+			{
+				tmp_int = tmp_int - 100;
+055E  0E64      	MOVLW 0x64
+0560  5C4C      	SUBWF FCD_LCDDis_0004F_1_tmp_int, W
+0562  6E4F      	MOVWF CompTempVar2215
+0564  584C      	SUBWFB FCD_LCDDis_0004F_1_tmp_int, W
+0566  0864      	SUBLW 0x64
+0568  5E4D      	SUBWF FCD_LCDDis_0004F_1_tmp_int+D'1', F
+056A  504F      	MOVF CompTempVar2215, W
+056C  6E4C      	MOVWF FCD_LCDDis_0004F_1_tmp_int
+
+				tmp_byte--;
+056E  064E      	DECF FCD_LCDDis_0004F_1_tmp_byte, F
+
+			}
+		}
+		if (Number >= 10)
+0572  504B      	MOVF FCD_LCDDis_0004F_arg_Number+D'1', W
+0574  0E0A      	MOVLW 0x0A
+0576  B4D8      	BTFSC STATUS,Z
+0578  604A      	CPFSLT FCD_LCDDis_0004F_arg_Number
+057A  D001      	BRA	label60
+057C  D030      	BRA	label64
+057E            label60
+057E  BE4B      	BTFSC FCD_LCDDis_0004F_arg_Number+D'1',7
+0580  D02E      	BRA	label64
+
+		{
+			tmp_byte = tmp_int / 10;
+0582  6A54      	CLRF CompTempVar2218
+0584  504C      	MOVF FCD_LCDDis_0004F_1_tmp_int, W
+0586  6E4F      	MOVWF __div_16_1_00003_arg_a
+0588  504D      	MOVF FCD_LCDDis_0004F_1_tmp_int+D'1', W
+058A  6E50      	MOVWF __div_16_1_00003_arg_a+D'1'
+058C  AE4D      	BTFSS FCD_LCDDis_0004F_1_tmp_int+D'1',7
+058E  D006      	BRA	label61
+0590  1E4F      	COMF __div_16_1_00003_arg_a, F
+0592  1E50      	COMF __div_16_1_00003_arg_a+D'1', F
+0594  2A4F      	INCF __div_16_1_00003_arg_a, F
+0596  B4D8      	BTFSC STATUS,Z
+0598  2A50      	INCF __div_16_1_00003_arg_a+D'1', F
+059A  2A54      	INCF CompTempVar2218, F
+059C            label61
+059C  0E0A      	MOVLW 0x0A
+059E  6E51      	MOVWF __div_16_1_00003_arg_b
+05A0  6A52      	CLRF __div_16_1_00003_arg_b+D'1'
+05A2  EC34F001  	CALL __div_16_1_00003
+05A6  5058      	MOVF CompTempVarRet178, W
+05A8  6E53      	MOVWF CompTempVar2217
+05AA  A054      	BTFSS CompTempVar2218,0
+05AC  D002      	BRA	label62
+05AE  1E53      	COMF CompTempVar2217, F
+05B0  2A53      	INCF CompTempVar2217, F
+05B2            label62
+05B2  5053      	MOVF CompTempVar2217, W
+05B4  6E4E      	MOVWF FCD_LCDDis_0004F_1_tmp_byte
+
+			FCD_LCDDisplay0_RawSend('0' + tmp_byte, 0x10);
+05B6  504E      	MOVF FCD_LCDDis_0004F_1_tmp_byte, W
+05B8  0F30      	ADDLW 0x30
+05BA  6E5D      	MOVWF FCD_LCDDis_00049_arg_in
+05BC  0E10      	MOVLW 0x10
+05BE  6E5E      	MOVWF FCD_LCDDis_00049_arg_mask
+05C0  EC5AF001  	CALL FCD_LCDDis_00049
+
+
+			while (tmp_byte > 0)
+05C4            label63
+05C4  0E00      	MOVLW 0x00
+05C6  644E      	CPFSGT FCD_LCDDis_0004F_1_tmp_byte
+05C8  D00A      	BRA	label64
+05DC  D7F3      	BRA	label63
+05DE            label64
+
+			{
+				tmp_int = tmp_int - 10;
+05CA  0E0A      	MOVLW 0x0A
+05CC  5C4C      	SUBWF FCD_LCDDis_0004F_1_tmp_int, W
+05CE  6E4F      	MOVWF CompTempVar2219
+05D0  584C      	SUBWFB FCD_LCDDis_0004F_1_tmp_int, W
+05D2  080A      	SUBLW 0x0A
+05D4  5E4D      	SUBWF FCD_LCDDis_0004F_1_tmp_int+D'1', F
+05D6  504F      	MOVF CompTempVar2219, W
+05D8  6E4C      	MOVWF FCD_LCDDis_0004F_1_tmp_int
+
+				tmp_byte--;
+05DA  064E      	DECF FCD_LCDDis_0004F_1_tmp_byte, F
+
+			}
+		}
+		FCD_LCDDisplay0_RawSend('0' + tmp_int, 0x10);
+05DE  504C      	MOVF FCD_LCDDis_0004F_1_tmp_int, W
+05E0  0F30      	ADDLW 0x30
+05E2  6E5D      	MOVWF FCD_LCDDis_00049_arg_in
+05E4  0E10      	MOVLW 0x10
+05E6  6E5E      	MOVWF FCD_LCDDis_00049_arg_mask
+05E8  EC5AF001  	CALL FCD_LCDDis_00049
+
+
+}
+05EC  0012      	RETURN
+
+
+void FCD_LCDDisplay0_PrintString(MX_STRING String, MX_UINT8 MSZ_String)
+
+{
+	
+		MX_UINT8 idx = 0;
+03DE  6A5C      	CLRF FCD_LCDDis_00050_1_idx
+
+
+		for (idx=0; idx<MSZ_String; idx++)
+03E0  6A5C      	CLRF FCD_LCDDis_00050_1_idx
+03E2            label41
+03E2  505B      	MOVF FCD_LCDDis_00050_arg_MSZ_String, W
+03E4  605C      	CPFSLT FCD_LCDDis_00050_1_idx
+040E  2A5C      	INCF FCD_LCDDis_00050_1_idx, F
+0410  D7E8      	BRA	label41
+
+		{
+			if (String[idx] == 0)
+03E8  504B      	MOVF FCD_LCDDis_00050_arg_String+D'1', W
+03EA  6EEA      	MOVWF FSR0H
+03EC  504A      	MOVF FCD_LCDDis_00050_arg_String, W
+03EE  245C      	ADDWF FCD_LCDDis_00050_1_idx, W
+03F0  6EE9      	MOVWF FSR0L
+03F2  52EF      	MOVF INDF0, F
+03F4  B4D8      	BTFSC STATUS,Z
+
+			{
+				break;
+
+			}
+			FCD_LCDDisplay0_RawSend(String[idx], 0x10);
+03F8  504B      	MOVF FCD_LCDDis_00050_arg_String+D'1', W
+03FA  6EEA      	MOVWF FSR0H
+03FC  504A      	MOVF FCD_LCDDis_00050_arg_String, W
+03FE  245C      	ADDWF FCD_LCDDis_00050_1_idx, W
+0400  6EE9      	MOVWF FSR0L
+0402  50EF      	MOVF INDF0, W
+0404  6E5D      	MOVWF FCD_LCDDis_00049_arg_in
+0406  0E10      	MOVLW 0x10
+0408  6E5E      	MOVWF FCD_LCDDis_00049_arg_mask
+040A  EC5AF001  	CALL FCD_LCDDis_00049
+
+		}
+
+}
+03E6  0012      	RETURN
+03F6  0012      	RETURN
+
+
+void FCD_LCDDisplay0_ScrollDisplay(MX_UINT8 Direction, MX_UINT8 Num_Positions)
+{
+	
+		MX_UINT8 cmd = 0;
+		MX_UINT8 count;
+
+		//Choose the direction
+		switch (Direction)
+		{
+			case 0:
+			case 'l':
+			case 'L':
+
+				cmd = 0x18;
+				break;
+
+			case 1:
+			case 'r':
+			case 'R':
+
+				cmd = 0x1C;
+				break;
+
+			default:
+				break;
+		}
+
+		//If direction accepted then scroll the specified amount
+		if (cmd)
+		{
+			for (count = 0; count < Num_Positions; count++)
+				FCD_LCDDisplay0_Command(cmd);
+		}
+
+}
+
+void FCD_LCDDisplay0_ClearLine(MX_UINT8 Line)
+{
+	
+		MX_UINT8 count;
+		MX_UINT8 rowcount;
+
+		//Define number of columns per line
+		#if (LCD_1__ROWCNT == 1)
+			rowcount=80;
+		#endif
+
+		#if (LCD_1__ROWCNT == 2)
+			rowcount=40;
+		#endif
+
+		#if (LCD_1__ROWCNT == 4)
+			#if (LCD_1__COLCNT == 16)
+				rowcount=16;
+			#endif
+			#if (LCD_1__COLCNT == 20)
+				rowcount=20;
+			#endif
+		#endif
+
+		//Start at beginning of the line
+		FCD_LCDDisplay0_Cursor (0, Line);
+
+		//Send out spaces to clear line
+		for (count = 0; count < rowcount; count++)
+			FCD_LCDDisplay0_RawSend(' ', 0x10);
+
+		//Move back to the beginning of the line.
+		FCD_LCDDisplay0_Cursor (0, Line);
+
+}
+
+void FCD_LCDDisplay0_RAM_Write(MX_UINT8 nIdx, MX_UINT8 d0, MX_UINT8 d1, MX_UINT8 d2, MX_UINT8 d3, MX_UINT8 d4, MX_UINT8 d5, MX_UINT8 d6, MX_UINT8 d7)
+{
+	   //set CGRAM address
+
+	   FCD_LCDDisplay0_RawSend(64 + (nIdx << 3), 0);
+	   delay_ms(2);
+
+	   //write CGRAM data
+	   FCD_LCDDisplay0_RawSend(d0, 0x10);
+	   FCD_LCDDisplay0_RawSend(d1, 0x10);
+	   FCD_LCDDisplay0_RawSend(d2, 0x10);
+	   FCD_LCDDisplay0_RawSend(d3, 0x10);
+	   FCD_LCDDisplay0_RawSend(d4, 0x10);
+	   FCD_LCDDisplay0_RawSend(d5, 0x10);
+	   FCD_LCDDisplay0_RawSend(d6, 0x10);
+	   FCD_LCDDisplay0_RawSend(d7, 0x10);
+
+	   //Clear the display
+	   FCD_LCDDisplay0_RawSend(0x01, 0);
+	   delay_ms(2);
+	   FCD_LCDDisplay0_RawSend(0x02, 0);
+	   delay_ms(2);
+
+}
+
+
+
+//KeyPad(0): //Implementações Macro
+
+
+MX_UINT8 FCD_KeyPad0_GetKeypadNumber()
+
+{
+	
+		MX_UINT8 iCol, iRow, idx;
+
+		for (iCol = 0; iCol < Keypad_2_MX_KEYPAD_COL_NUM; iCol++)
+011C  0100      	MOVLB 0x00
+011E  6B61      	CLRF FCD_KeyPad_00048_1_iCol, 1
+0120            label12
+0120  0E04      	MOVLW 0x04
+0122  6161      	CPFSLT FCD_KeyPad_00048_1_iCol, 1
+0124  D090      	BRA	label28
+0242  2B61      	INCF FCD_KeyPad_00048_1_iCol, F, 1
+0244  D76D      	BRA	label12
+0246            label28
+
+		{
+			FC_CAL_Bit_High_DDR ( Keypad_2_MX_KEYPAD_COL_PORT, Keypad_2_MX_KEYPAD_COL_TRIS, Keypad_2_MX_KEYPAD_COL[iCol] ); 		//output the appropriate column high
+0126  5040      	MOVF gbl_Keypad_2_MX_KEYPAD_COL, W
+0128  6F64      	MOVWF __rom_get_00000_arg_objNumb, 1
+012A  5161      	MOVF FCD_KeyPad_00048_1_iCol, W, 1
+012C  6F65      	MOVWF __rom_get_00000_arg_idx, 1
+012E  EC0AF000  	CALL __rom_get_00000
+0132  6F66      	MOVWF CompTempVar2178, 1
+0134  0E01      	MOVLW 0x01
+0136  6F67      	MOVWF CompTempVar2179, 1
+0138  6B68      	CLRF CompTempVar2180, 1
+013A  5166      	MOVF CompTempVar2178, W, 1
+013C            label13
+013C  0BFF      	ANDLW 0xFF
+013E  E005      	BZ	label14
+0140  90D8      	BCF STATUS,C
+0142  3767      	RLCF CompTempVar2179, F, 1
+0144  3768      	RLCF CompTempVar2180, F, 1
+0146  0FFF      	ADDLW 0xFF
+0148  D7F9      	BRA	label13
+014A            label14
+014A  1D67      	COMF CompTempVar2179, W, 1
+014C  1693      	ANDWF gbl_trisb, F
+014E  5040      	MOVF gbl_Keypad_2_MX_KEYPAD_COL, W
+0150  6F64      	MOVWF __rom_get_00000_arg_objNumb, 1
+0152  5161      	MOVF FCD_KeyPad_00048_1_iCol, W, 1
+0154  6F65      	MOVWF __rom_get_00000_arg_idx, 1
+0156  EC0AF000  	CALL __rom_get_00000
+015A  6F66      	MOVWF CompTempVar2182, 1
+015C  0E01      	MOVLW 0x01
+015E  6F67      	MOVWF CompTempVar2183, 1
+0160  5166      	MOVF CompTempVar2182, W, 1
+0162            label15
+0162  0BFF      	ANDLW 0xFF
+0164  E004      	BZ	label16
+0166  90D8      	BCF STATUS,C
+0168  3767      	RLCF CompTempVar2183, F, 1
+016A  0FFF      	ADDLW 0xFF
+016C  D7FA      	BRA	label15
+016E            label16
+016E  5167      	MOVF CompTempVar2183, W, 1
+0170  1281      	IORWF gbl_portb, F
+
+			delay_us(10);																//delay to allow input to settle
+0172  0E0A      	MOVLW 0x0A
+0174  6F64      	MOVWF delay_us_00000_arg_del, 1
+0176  EC06F000  	CALL delay_us_00000
+
+
+			for (iRow = 0; iRow < Keypad_2_MX_KEYPAD_ROW_NUM; iRow++)
+017A  6B62      	CLRF FCD_KeyPad_00048_1_iRow, 1
+017C            label17
+017C  0E04      	MOVLW 0x04
+017E  6162      	CPFSLT FCD_KeyPad_00048_1_iRow, 1
+0180  D04E      	BRA	label25
+021A  2B62      	INCF FCD_KeyPad_00048_1_iRow, F, 1
+021C  D7AF      	BRA	label17
+021E            label25
+
+			{
+				FC_CAL_Bit_In_DDR ( Keypad_2_MX_KEYPAD_ROW_PORT, Keypad_2_MX_KEYPAD_ROW_TRIS, Keypad_2_MX_KEYPAD_ROW[iRow] );
+0182  5041      	MOVF gbl_Keypad_2_MX_KEYPAD_ROW, W
+0184  6F64      	MOVWF __rom_get_00000_arg_objNumb, 1
+0186  5162      	MOVF FCD_KeyPad_00048_1_iRow, W, 1
+0188  6F65      	MOVWF __rom_get_00000_arg_idx, 1
+018A  EC0AF000  	CALL __rom_get_00000
+018E  6F69      	MOVWF CompTempVar2188, 1
+0190  0E01      	MOVLW 0x01
+0192  6F6A      	MOVWF CompTempVar2189, 1
+0194  5169      	MOVF CompTempVar2188, W, 1
+0196            label18
+0196  0BFF      	ANDLW 0xFF
+0198  E004      	BZ	label19
+019A  90D8      	BCF STATUS,C
+019C  376A      	RLCF CompTempVar2189, F, 1
+019E  0FFF      	ADDLW 0xFF
+01A0  D7FA      	BRA	label18
+01A2            label19
+01A2  516A      	MOVF CompTempVar2189, W, 1
+01A4  1293      	IORWF gbl_trisb, F
+
+				if ( FC_CAL_Bit_In ( Keypad_2_MX_KEYPAD_ROW_PORT, Keypad_2_MX_KEYPAD_ROW[iRow] ))
+01A6  5041      	MOVF gbl_Keypad_2_MX_KEYPAD_ROW, W
+01A8  6F64      	MOVWF __rom_get_00000_arg_objNumb, 1
+01AA  5162      	MOVF FCD_KeyPad_00048_1_iRow, W, 1
+01AC  6F65      	MOVWF __rom_get_00000_arg_idx, 1
+01AE  EC0AF000  	CALL __rom_get_00000
+01B2  6F66      	MOVWF CompTempVar2185, 1
+01B4  0E01      	MOVLW 0x01
+01B6  6F67      	MOVWF CompTempVar2186, 1
+01B8  6B68      	CLRF CompTempVar2187, 1
+01BA  5166      	MOVF CompTempVar2185, W, 1
+01BC            label20
+01BC  0BFF      	ANDLW 0xFF
+01BE  E005      	BZ	label21
+01C0  90D8      	BCF STATUS,C
+01C2  3767      	RLCF CompTempVar2186, F, 1
+01C4  3768      	RLCF CompTempVar2187, F, 1
+01C6  0FFF      	ADDLW 0xFF
+01C8  D7F9      	BRA	label20
+01CA            label21
+01CA  5167      	MOVF CompTempVar2186, W, 1
+01CC  1481      	ANDWF gbl_portb, W
+01CE  E025      	BZ	label24
+021A            label24
+
+				{
+					idx = (iCol * Keypad_2_MX_KEYPAD_ROW_NUM) + iRow;
+01D0  5161      	MOVF FCD_KeyPad_00048_1_iCol, W, 1
+01D2  6F63      	MOVWF FCD_KeyPad_00048_1_idx, 1
+01D4  6B69      	CLRF CompTempVar2195, 1
+01D6  3763      	RLCF FCD_KeyPad_00048_1_idx, F, 1
+01D8  3769      	RLCF CompTempVar2195, F, 1
+01DA  3763      	RLCF FCD_KeyPad_00048_1_idx, F, 1
+01DC  3769      	RLCF CompTempVar2195, F, 1
+01DE  0EFC      	MOVLW 0xFC
+01E0  1763      	ANDWF FCD_KeyPad_00048_1_idx, F, 1
+01E2  5162      	MOVF FCD_KeyPad_00048_1_iRow, W, 1
+01E4  2763      	ADDWF FCD_KeyPad_00048_1_idx, F, 1
+
+					FC_CAL_Bit_In_DDR ( Keypad_2_MX_KEYPAD_COL_PORT, Keypad_2_MX_KEYPAD_COL_TRIS, Keypad_2_MX_KEYPAD_COL[iCol] ); 	//Allow the column pin to float
+01E6  5040      	MOVF gbl_Keypad_2_MX_KEYPAD_COL, W
+01E8  6F64      	MOVWF __rom_get_00000_arg_objNumb, 1
+01EA  5161      	MOVF FCD_KeyPad_00048_1_iCol, W, 1
+01EC  6F65      	MOVWF __rom_get_00000_arg_idx, 1
+01EE  EC0AF000  	CALL __rom_get_00000
+01F2  6F69      	MOVWF CompTempVar2196, 1
+01F4  0E01      	MOVLW 0x01
+01F6  6F6A      	MOVWF CompTempVar2197, 1
+01F8  5169      	MOVF CompTempVar2196, W, 1
+01FA            label22
+01FA  0BFF      	ANDLW 0xFF
+01FC  E004      	BZ	label23
+01FE  90D8      	BCF STATUS,C
+0200  376A      	RLCF CompTempVar2197, F, 1
+0202  0FFF      	ADDLW 0xFF
+0204  D7FA      	BRA	label22
+0206            label23
+0206  516A      	MOVF CompTempVar2197, W, 1
+0208  1293      	IORWF gbl_trisb, F
+
+					return (Keypad_2_mtxKeysAsNumbers[idx]);
+020A  5042      	MOVF gbl_Keypad_2_mtxKeysAsNumbers, W
+020C  6F64      	MOVWF __rom_get_00000_arg_objNumb, 1
+020E  5163      	MOVF FCD_KeyPad_00048_1_idx, W, 1
+0210  6F65      	MOVWF __rom_get_00000_arg_idx, 1
+0212  EC0AF000  	CALL __rom_get_00000
+0216  6F69      	MOVWF CompTempVarRet2177, 1
+
+				}
+			}
+			FC_CAL_Bit_In_DDR ( Keypad_2_MX_KEYPAD_COL_PORT, Keypad_2_MX_KEYPAD_COL_TRIS, Keypad_2_MX_KEYPAD_COL[iCol] ); 		//Allow the column pin to float
+021E  5040      	MOVF gbl_Keypad_2_MX_KEYPAD_COL, W
+0220  6F64      	MOVWF __rom_get_00000_arg_objNumb, 1
+0222  5161      	MOVF FCD_KeyPad_00048_1_iCol, W, 1
+0224  6F65      	MOVWF __rom_get_00000_arg_idx, 1
+0226  EC0AF000  	CALL __rom_get_00000
+022A  6F66      	MOVWF CompTempVar2199, 1
+022C  0E01      	MOVLW 0x01
+022E  6F67      	MOVWF CompTempVar2200, 1
+0230  5166      	MOVF CompTempVar2199, W, 1
+0232            label26
+0232  0BFF      	ANDLW 0xFF
+0234  E004      	BZ	label27
+0236  90D8      	BCF STATUS,C
+0238  3767      	RLCF CompTempVar2200, F, 1
+023A  0FFF      	ADDLW 0xFF
+023C  D7FA      	BRA	label26
+023E            label27
+023E  5167      	MOVF CompTempVar2200, W, 1
+0240  1293      	IORWF gbl_trisb, F
+
+		}
+		return (255);																	//if it gets here, it has not been found...
+0246  6969      	SETF CompTempVarRet2177, 1
+
+
+}
+0218  0012      	RETURN
+0248  0012      	RETURN
+
+
+MX_UINT8 FCD_KeyPad0_GetKeypadAscii()
+{
+	
+		MX_UINT8 iCol, iRow, idx;
+
+		for (iCol = 0; iCol < Keypad_2_MX_KEYPAD_COL_NUM; iCol++)
+		{
+			FC_CAL_Bit_High_DDR ( Keypad_2_MX_KEYPAD_COL_PORT, Keypad_2_MX_KEYPAD_COL_TRIS, Keypad_2_MX_KEYPAD_COL[iCol] ); 		//output the appropriate column high
+			delay_us(10);																//delay to allow input to settle
+
+			for (iRow = 0; iRow < Keypad_2_MX_KEYPAD_ROW_NUM; iRow++)
+			{
+				FC_CAL_Bit_In_DDR ( Keypad_2_MX_KEYPAD_ROW_PORT, Keypad_2_MX_KEYPAD_ROW_TRIS, Keypad_2_MX_KEYPAD_ROW[iRow] );
+				if ( FC_CAL_Bit_In ( Keypad_2_MX_KEYPAD_ROW_PORT, Keypad_2_MX_KEYPAD_ROW[iRow] ))
+				{
+					idx = (iCol * Keypad_2_MX_KEYPAD_ROW_NUM) + iRow;
+					FC_CAL_Bit_In_DDR ( Keypad_2_MX_KEYPAD_COL_PORT, Keypad_2_MX_KEYPAD_COL_TRIS, Keypad_2_MX_KEYPAD_COL[iCol] ); 	//Allow the column pin to float
+					return (Keypad_2_mtxKeysAsChars[idx]);
+				}
+			}
+			FC_CAL_Bit_In_DDR ( Keypad_2_MX_KEYPAD_COL_PORT, Keypad_2_MX_KEYPAD_COL_TRIS, Keypad_2_MX_KEYPAD_COL[iCol] ); 		//Allow the column pin to float
+		}
+		return (255);																	//if it gets here, it has not been found...
+
+}
+
+
+
+//SWITCH(0): //Implementações Macro
+
+
+MX_UINT8 FCD_SWITCH0_ReadState()
+
+{
+	
+		MX_UINT8 switchval = 255;
+03CE  6845      	SETF FCD_SWITCH_00056_1_switchval
+
+
+	  #if Switch_3_SW_DELAY > 0
+		MX_UINT16 del_count;
+		MX_UINT8 old_switchval;
+	  #endif
+
+		FC_CAL_Bit_In_DDR( Switch_3_SW_PORT , Switch_3_SW_TRIS , Switch_3_SW_PIN );		//Convert pin to input
+03D0  8092      	BSF gbl_trisa,0
+
+		switchval = FC_CAL_Bit_In( Switch_3_SW_PORT , Switch_3_SW_PIN );			//Sample input
+03D2  0E01      	MOVLW 0x01
+03D4  1480      	ANDWF gbl_porta, W
+03D6  6E45      	MOVWF FCD_SWITCH_00056_1_switchval
+
+
+	  #if (Switch_3_SW_POLE == 0)
+		if (switchval)													//Invert logic if required
+			switchval = 0;
+		else
+			switchval = 1;
+	  #endif
+
+	  #if (Switch_3_SW_DELAY > 0)
+
+		del_count = 0;
+		old_switchval = 255;
+
+		while (del_count < Switch_3_SW_DELAY)									//Debounce input
+		{
+			Switch_3_SW_DEL;
+			switchval = FC_CAL_Bit_In( Switch_3_SW_PORT , Switch_3_SW_PIN );		//Sample input
+
+		  #if (Switch_3_SW_POLE == 0)
+			if (switchval)												//Invert logic if required
+				switchval = 0;
+			else
+				switchval = 1;
+		  #endif
+
+			if (switchval == old_switchval)								//Is switch the same state?
+				del_count++;											//Increment counter
+			else
+				del_count = 0;											//Else reset counter
+
+			old_switchval = switchval;									//Update the old state
+		}
+	  #endif
+
+		return (switchval);												//Return state of switch as least significant bit
+03D8  5045      	MOVF FCD_SWITCH_00056_1_switchval, W
+03DA  6E46      	MOVWF CompTempVarRet2254
+
+
+}
+03DC  0012      	RETURN
+
+
+void FCD_SWITCH0_WaitUntilHigh()
+{
+	
+		MX_UINT8 switchval = 255;
+
+	  #if Switch_3_SW_DELAY > 0
+		MX_UINT16 del_count;
+		MX_UINT8 old_switchval;
+	  #endif
+
+		FC_CAL_Bit_In_DDR ( Switch_3_SW_PORT , Switch_3_SW_TRIS , Switch_3_SW_PIN );
+
+		while (switchval != Switch_3_SW_POLE)										//While state not active
+		{
+			switchval = FC_CAL_Bit_In ( Switch_3_SW_PORT, Switch_3_SW_PIN );			//Convert pin to input
+
+		  #if (Switch_3_SW_DELAY > 0)
+
+		  	del_count = 0;
+		  	old_switchval = 255;
+
+			while (del_count < Switch_3_SW_DELAY)									//Debounce input
+			{
+				Switch_3_SW_DEL;
+				switchval = FC_CAL_Bit_In ( Switch_3_SW_PORT , Switch_3_SW_PIN );		//Sample input
+
+				if (switchval == old_switchval)								//Is switch the same state?
+					del_count++;											//Increment counter
+				else
+					del_count = 0;											//Else reset counter
+
+				old_switchval = switchval;									//Update the old state
+			}
+		  #endif
+		}
+
+}
+
+void FCD_SWITCH0_WaitUntilLow()
+{
+	
+		MX_UINT8 switchval = Switch_3_SW_POLE;
+
+	  #if Switch_3_SW_DELAY > 0
+		MX_UINT16 del_count = 0;
+		MX_UINT8 old_switchval;
+	  #endif
+
+		FC_CAL_Bit_In_DDR ( Switch_3_SW_PORT, Switch_3_SW_TRIS , Switch_3_SW_PIN );			//Convert pin to input
+
+		while (switchval == Switch_3_SW_POLE)										//While state active
+		{
+			switchval = FC_CAL_Bit_In ( Switch_3_SW_PORT, Switch_3_SW_PIN );			//Sample input
+
+		  #if (Switch_3_SW_DELAY > 0)
+
+		  	del_count = 0;
+		  	old_switchval = 255;
+
+			while (del_count < Switch_3_SW_DELAY)									//Debounce input
+			{
+				Switch_3_SW_DEL;
+				switchval = FC_CAL_Bit_In ( Switch_3_SW_PORT, Switch_3_SW_PIN );		//Sample input
+
+				if (switchval == old_switchval)								//Is switch the same state?
+					del_count++;											//Increment counter
+				else
+					del_count = 0;											//Else reset counter
+
+				old_switchval = switchval;									//Update the old state
+			}
+		  #endif
+		}
+
+}
+
+#include "C:\Program Files\Flowcode\v5\CAL\includes.c"
+
+//Implementações Macro
+
+
+void FCM_teclado()
+
+{
+
+	//Chamar Macro de Componente
+	//Chamar Macro de Componente: valor=GetKeypadNumber()
+	FCV_VALOR = FCD_KeyPad0_GetKeypadNumber();
+024A  EC8EF000  	CALL FCD_KeyPad_00048
+024E  5169      	MOVF CompTempVarRet2177, W, 1
+0250  6E3E      	MOVWF gbl_FCV_VALOR
+
+
+	//Cálculo
+	//Cálculo:
+	//  valor = NOT valor
+	FCV_VALOR = ~FCV_VALOR;
+0252  1C3E      	COMF gbl_FCV_VALOR, W
+0254  6E3E      	MOVWF gbl_FCV_VALOR
+
+
+	//Decisão
+	//Decisão: valor >= 1?
+	if (FCV_VALOR >= 1)
+0256  0E01      	MOVLW 0x01
+0258  603E      	CPFSLT gbl_FCV_VALOR
+025A  D001      	BRA	label29
+025C  D003      	BRA	label30
+025E            label29
+0264            label30
+
+	{
+
+		//Cálculo
+		//Cálculo:
+		//  tecla = valor
+		FCV_TECLA = FCV_VALOR;
+025E  503E      	MOVF gbl_FCV_VALOR, W
+0260  6E3A      	MOVWF gbl_FCV_TECLA
+
+
+	} else {
+
+		//Cálculo
+		//Cálculo:
+		//  valor = 0
+		FCV_VALOR = 0;
+0264  6A3E      	CLRF gbl_FCV_VALOR
+
+
+	}
+
+}
+0262  0012      	RETURN
+0266  0012      	RETURN
+
+
+
+void main()
+
+{
+	//Inicialização
+	adcon1 = 0x0F;
+06EA  0E0F      	MOVLW 0x0F
+06EC  6EC1      	MOVWF gbl_adcon1
+
+	ucfg = 0x08;
+06EE  0E08      	MOVLW 0x08
+06F0  6E6F      	MOVWF gbl_ucfg
+
+cr_bit(pie2, USBIE);
+06F2  9AA0      	BCF gbl_pie2,5
+
+
+
+	//Código de inicialização da interrupção
+	
+
+
+	//Chamar Macro de Componente
+	//Chamar Macro de Componente: Inicializar()
+	FCD_LCDDisplay0_Start();
+06F4  EC1CF003  	CALL FCD_LCDDis_0004A
+
+
+	//Ponto de ligação
+	//Ponto de ligação: [A]: A
+FCC_Main_A:
+06F8            label67
+
+;
+
+	//Chamar Macro de Componente
+	//Chamar Macro de Componente: Limpar()
+	FCD_LCDDisplay0_Clear();
+06F8  EC09F003  	CALL FCD_LCDDis_0004B
+
+
+	//Chamar Macro de Componente
+	//Chamar Macro de Componente: EscreverString(" Password test")
+	FCD_LCDDisplay0_PrintString(" Password test", 14);
+06FC  0E20      	MOVLW 0x20
+06FE  6E4C      	MOVWF CompTempVar2255
+0700  6E55      	MOVWF CompTempVar2255+D'9'
+0702  0E50      	MOVLW 0x50
+0704  6E4D      	MOVWF CompTempVar2255+D'1'
+0706  0E61      	MOVLW 0x61
+0708  6E4E      	MOVWF CompTempVar2255+D'2'
+070A  0E64      	MOVLW 0x64
+070C  6E54      	MOVWF CompTempVar2255+D'8'
+070E  0E65      	MOVLW 0x65
+0710  6E57      	MOVWF CompTempVar2255+D'11'
+0712  0E6F      	MOVLW 0x6F
+0714  6E52      	MOVWF CompTempVar2255+D'6'
+0716  0E72      	MOVLW 0x72
+0718  6E53      	MOVWF CompTempVar2255+D'7'
+071A  0E73      	MOVLW 0x73
+071C  6E4F      	MOVWF CompTempVar2255+D'3'
+071E  6E50      	MOVWF CompTempVar2255+D'4'
+0720  6E58      	MOVWF CompTempVar2255+D'12'
+0722  0E74      	MOVLW 0x74
+0724  6E56      	MOVWF CompTempVar2255+D'10'
+0726  6E59      	MOVWF CompTempVar2255+D'13'
+0728  0E77      	MOVLW 0x77
+072A  6E51      	MOVWF CompTempVar2255+D'5'
+072C  6A5A      	CLRF CompTempVar2255+D'14'
+072E  0E00      	MOVLW HIGH(CompTempVar2255+D'0')
+0730  6E4B      	MOVWF FCD_LCDDis_00050_arg_String+D'1'
+0732  0E4C      	MOVLW LOW(CompTempVar2255+D'0')
+0734  6E4A      	MOVWF FCD_LCDDis_00050_arg_String
+0736  0E0E      	MOVLW 0x0E
+0738  6E5B      	MOVWF FCD_LCDDis_00050_arg_MSZ_String
+073A  ECEFF001  	CALL FCD_LCDDis_00050
+
+
+	//Chamar Macro de Componente
+	//Chamar Macro de Componente: Cursor(1, 1)
+	FCD_LCDDisplay0_Cursor(1, 1);
+073E  0E01      	MOVLW 0x01
+0740  6E49      	MOVWF FCD_LCDDis_0004E_arg_x
+0742  6E4A      	MOVWF FCD_LCDDis_0004E_arg_y
+0744  ECF7F002  	CALL FCD_LCDDis_0004E
+
+
+	//Chamar Macro de Componente
+	//Chamar Macro de Componente: EscreverString("Insert:")
+	FCD_LCDDisplay0_PrintString("Insert:", 7);
+0748  0E49      	MOVLW 0x49
+074A  6E4C      	MOVWF CompTempVar2257
+074C  0E6E      	MOVLW 0x6E
+074E  6E4D      	MOVWF CompTempVar2257+D'1'
+0750  0E73      	MOVLW 0x73
+0752  6E4E      	MOVWF CompTempVar2257+D'2'
+0754  0E65      	MOVLW 0x65
+0756  6E4F      	MOVWF CompTempVar2257+D'3'
+0758  0E72      	MOVLW 0x72
+075A  6E50      	MOVWF CompTempVar2257+D'4'
+075C  0E74      	MOVLW 0x74
+075E  6E51      	MOVWF CompTempVar2257+D'5'
+0760  0E3A      	MOVLW 0x3A
+0762  6E52      	MOVWF CompTempVar2257+D'6'
+0764  6A53      	CLRF CompTempVar2257+D'7'
+0766  0E00      	MOVLW HIGH(CompTempVar2257+D'0')
+0768  6E4B      	MOVWF FCD_LCDDis_00050_arg_String+D'1'
+076A  0E4C      	MOVLW LOW(CompTempVar2257+D'0')
+076C  6E4A      	MOVWF FCD_LCDDis_00050_arg_String
+076E  0E07      	MOVLW 0x07
+0770  6E5B      	MOVWF FCD_LCDDis_00050_arg_MSZ_String
+0772  ECEFF001  	CALL FCD_LCDDis_00050
+
+
+	//Chamar Macro de Componente
+	//Chamar Macro de Componente: Cursor(9, 1)
+	FCD_LCDDisplay0_Cursor(9, 1);
+0776  0E09      	MOVLW 0x09
+0778  6E49      	MOVWF FCD_LCDDis_0004E_arg_x
+077A  0E01      	MOVLW 0x01
+077C  6E4A      	MOVWF FCD_LCDDis_0004E_arg_y
+077E  ECF7F002  	CALL FCD_LCDDis_0004E
+
+
+	//Interrupção
+	//Interrupção: Habilitar TMR2
+	st_bit(intcon, PEIE);
+0782  8CF2      	BSF gbl_intcon,6
+
+	cr_bit(t2con, T2CKPS0);
+0784  90CA      	BCF gbl_t2con,0
+
+	cr_bit(t2con, T2CKPS1);
+0786  92CA      	BCF gbl_t2con,1
+
+	st_bit(t2con, TMR2ON);
+0788  84CA      	BSF gbl_t2con,2
+
+	t2con = (t2con & 0x07) | 0x08;
+078A  0E07      	MOVLW 0x07
+078C  14CA      	ANDWF gbl_t2con, W
+078E  6E44      	MOVWF CompTempVar2259
+0790  0E08      	MOVLW 0x08
+0792  1044      	IORWF CompTempVar2259, W
+0794  6ECA      	MOVWF gbl_t2con
+
+	pr2=256-1;
+0796  68CB      	SETF gbl_pr2
+
+	st_bit(intcon, GIE);
+0798  8EF2      	BSF gbl_intcon,7
+
+	st_bit(pie1, TMR2IE);
+079A  829D      	BSF gbl_pie1,1
+
+
+	//Ciclo
+	//Ciclo: Enquanto1
+	while (1)
+079C            label68
+0A72  D694      	BRA	label68
+
+	{
+
+		//Decisão
+		//Decisão: valor > 0?
+		if (FCV_VALOR > 0)
+079C  0E00      	MOVLW 0x00
+079E  643E      	CPFSGT gbl_FCV_VALOR
+07A0  D051      	BRA	label78
+0844            label78
+
+		{
+
+			//Cálculo
+			//Cálculo:
+			//  conta = conta + 1
+			FCV_CONTA = FCV_CONTA + 1;
+07A2  283B      	INCF gbl_FCV_CONTA, W
+07A4  6E3B      	MOVWF gbl_FCV_CONTA
+
+
+			//Decisão
+			//Decisão: viewchar == 1?
+			if (FCV_VIEWCHAR == 1)
+07A6  A039      	BTFSS gbl_FCV_VIEWCHAR,0
+07A8  D038      	BRA	label76
+081A            label76
+
+			{
+
+				//Decisão
+				//Decisão: tecla == 10 OR tecla == 11 OR tecla == 12 OR tecla == 13 OR tecla == 15 OR tecla == 16?
+				if (FCV_TECLA == 10 | FCV_TECLA == 11 | FCV_TECLA == 12 | FCV_TECLA == 13 | FCV_TECLA == 15 | FCV_TECLA == 16)
+07AA  6A49      	CLRF CompTempVar2269
+07AC  0E0A      	MOVLW 0x0A
+07AE  623A      	CPFSEQ gbl_FCV_TECLA
+07B0  D001      	BRA	label69
+07B2  2A49      	INCF CompTempVar2269, F
+07B4            label69
+07B4  6A44      	CLRF CompTempVar2260
+07B6  0E0B      	MOVLW 0x0B
+07B8  623A      	CPFSEQ gbl_FCV_TECLA
+07BA  D001      	BRA	label70
+07BC  2A44      	INCF CompTempVar2260, F
+07BE            label70
+07BE  5044      	MOVF CompTempVar2260, W
+07C0  1249      	IORWF CompTempVar2269, F
+07C2  6A45      	CLRF CompTempVar2262
+07C4  0E0C      	MOVLW 0x0C
+07C6  623A      	CPFSEQ gbl_FCV_TECLA
+07C8  D001      	BRA	label71
+07CA  2A45      	INCF CompTempVar2262, F
+07CC            label71
+07CC  5045      	MOVF CompTempVar2262, W
+07CE  1249      	IORWF CompTempVar2269, F
+07D0  6A46      	CLRF CompTempVar2264
+07D2  0E0D      	MOVLW 0x0D
+07D4  623A      	CPFSEQ gbl_FCV_TECLA
+07D6  D001      	BRA	label72
+07D8  2A46      	INCF CompTempVar2264, F
+07DA            label72
+07DA  5046      	MOVF CompTempVar2264, W
+07DC  1249      	IORWF CompTempVar2269, F
+07DE  6A47      	CLRF CompTempVar2266
+07E0  0E0F      	MOVLW 0x0F
+07E2  623A      	CPFSEQ gbl_FCV_TECLA
+07E4  D001      	BRA	label73
+07E6  2A47      	INCF CompTempVar2266, F
+07E8            label73
+07E8  5047      	MOVF CompTempVar2266, W
+07EA  1249      	IORWF CompTempVar2269, F
+07EC  6A48      	CLRF CompTempVar2268
+07EE  0E10      	MOVLW 0x10
+07F0  623A      	CPFSEQ gbl_FCV_TECLA
+07F2  D001      	BRA	label74
+07F4  2A48      	INCF CompTempVar2268, F
+07F6            label74
+07F6  5048      	MOVF CompTempVar2268, W
+07F8  1049      	IORWF CompTempVar2269, W
+07FA  E009      	BZ	label75
+080E            label75
+
+				{
+
+					//Chamar Macro de Componente
+					//Chamar Macro de Componente: EscreverString(letra)
+					FCD_LCDDisplay0_PrintString(FCV_LETRA, FCSZ_LETRA);
+07FC  0E00      	MOVLW HIGH(gbl_FCV_LETRA+D'0')
+07FE  6E4B      	MOVWF FCD_LCDDis_00050_arg_String+D'1'
+0800  0E05      	MOVLW LOW(gbl_FCV_LETRA+D'0')
+0802  6E4A      	MOVWF FCD_LCDDis_00050_arg_String
+0804  0E14      	MOVLW 0x14
+0806  6E5B      	MOVWF FCD_LCDDis_00050_arg_MSZ_String
+0808  ECEFF001  	CALL FCD_LCDDis_00050
+
+
+				} else {
+080C  D011      	BRA	label77
+
+
+					//Chamar Macro de Componente
+					//Chamar Macro de Componente: EscreverNumero(tecla)
+					FCD_LCDDisplay0_PrintNumber(FCV_TECLA);
+080E  503A      	MOVF gbl_FCV_TECLA, W
+0810  6E4A      	MOVWF FCD_LCDDis_0004F_arg_Number
+0812  6A4B      	CLRF FCD_LCDDis_0004F_arg_Number+D'1'
+0814  EC09F002  	CALL FCD_LCDDis_0004F
+
+
+				}
+
+			} else {
+0818  D00B      	BRA	label77
+0830            label77
+
+
+				//Chamar Macro de Componente
+				//Chamar Macro de Componente: EscreverString("*")
+				FCD_LCDDisplay0_PrintString("*", 1);
+081A  0E2A      	MOVLW 0x2A
+081C  6E46      	MOVWF CompTempVar2271
+081E  6A47      	CLRF CompTempVar2271+D'1'
+0820  0E00      	MOVLW HIGH(CompTempVar2271+D'0')
+0822  6E4B      	MOVWF FCD_LCDDis_00050_arg_String+D'1'
+0824  0E46      	MOVLW LOW(CompTempVar2271+D'0')
+0826  6E4A      	MOVWF FCD_LCDDis_00050_arg_String
+0828  0E01      	MOVLW 0x01
+082A  6E5B      	MOVWF FCD_LCDDis_00050_arg_MSZ_String
+082C  ECEFF001  	CALL FCD_LCDDis_00050
+
+
+			}
+
+			//Atraso
+			//Atraso: 600 ms
+			Wdt_Delay_Ms(255);
+0830  684D      	SETF Wdt_Delay__00034_arg_delay
+0832  EC4FF001  	CALL Wdt_Delay__00034
+
+			Wdt_Delay_Ms(255);
+0836  684D      	SETF Wdt_Delay__00034_arg_delay
+0838  EC4FF001  	CALL Wdt_Delay__00034
+
+			Wdt_Delay_Ms(90);
+083C  0E5A      	MOVLW 0x5A
+083E  6E4D      	MOVWF Wdt_Delay__00034_arg_delay
+0840  EC4FF001  	CALL Wdt_Delay__00034
+
+
+		// } else {
+
+		}
+
+		//Decisão
+		//Decisão: tecla == 5?
+		if (FCV_TECLA == 5)
+0844  0E05      	MOVLW 0x05
+0846  623A      	CPFSEQ gbl_FCV_TECLA
+0848  D011      	BRA	label79
+086C            label79
+
+		{
+
+			//Cálculo
+			//Cálculo:
+			//  letra = "A"
+			FCI_SCOPY("A",1, FCV_LETRA,FCSZ_LETRA);
+084A  0E41      	MOVLW 0x41
+084C  6E46      	MOVWF CompTempVar2273
+084E  6A47      	CLRF CompTempVar2273+D'1'
+0850  0E00      	MOVLW HIGH(CompTempVar2273+D'0')
+0852  6E45      	MOVWF FCI_SCOPY_00000_arg_sSrc+D'1'
+0854  0E46      	MOVLW LOW(CompTempVar2273+D'0')
+0856  6E44      	MOVWF FCI_SCOPY_00000_arg_sSrc
+0858  0E01      	MOVLW 0x01
+085A  6E48      	MOVWF FCI_SCOPY_00000_arg_iSrc_len
+085C  0E00      	MOVLW HIGH(gbl_FCV_LETRA+D'0')
+085E  6E4A      	MOVWF FCI_SCOPY_00000_arg_sDst+D'1'
+0860  0E05      	MOVLW LOW(gbl_FCV_LETRA+D'0')
+0862  6E49      	MOVWF FCI_SCOPY_00000_arg_sDst
+0864  0E14      	MOVLW 0x14
+0866  6E4B      	MOVWF FCI_SCOPY_00000_arg_iDst_len
+0868  ECBBF001  	CALL FCI_SCOPY_00000
+
+
+		// } else {
+
+		}
+
+		//Decisão
+		//Decisão: tecla == 4?
+		if (FCV_TECLA == 4)
+086C  0E04      	MOVLW 0x04
+086E  623A      	CPFSEQ gbl_FCV_TECLA
+0870  D011      	BRA	label80
+0894            label80
+
+		{
+
+			//Cálculo
+			//Cálculo:
+			//  letra = "B"
+			FCI_SCOPY("B",1, FCV_LETRA,FCSZ_LETRA);
+0872  0E42      	MOVLW 0x42
+0874  6E46      	MOVWF CompTempVar2276
+0876  6A47      	CLRF CompTempVar2276+D'1'
+0878  0E00      	MOVLW HIGH(CompTempVar2276+D'0')
+087A  6E45      	MOVWF FCI_SCOPY_00000_arg_sSrc+D'1'
+087C  0E46      	MOVLW LOW(CompTempVar2276+D'0')
+087E  6E44      	MOVWF FCI_SCOPY_00000_arg_sSrc
+0880  0E01      	MOVLW 0x01
+0882  6E48      	MOVWF FCI_SCOPY_00000_arg_iSrc_len
+0884  0E00      	MOVLW HIGH(gbl_FCV_LETRA+D'0')
+0886  6E4A      	MOVWF FCI_SCOPY_00000_arg_sDst+D'1'
+0888  0E05      	MOVLW LOW(gbl_FCV_LETRA+D'0')
+088A  6E49      	MOVWF FCI_SCOPY_00000_arg_sDst
+088C  0E14      	MOVLW 0x14
+088E  6E4B      	MOVWF FCI_SCOPY_00000_arg_iDst_len
+0890  ECBBF001  	CALL FCI_SCOPY_00000
+
+
+		// } else {
+
+		}
+
+		//Decisão
+		//Decisão: tecla == 3?
+		if (FCV_TECLA == 3)
+0894  0E03      	MOVLW 0x03
+0896  623A      	CPFSEQ gbl_FCV_TECLA
+0898  D011      	BRA	label81
+08BC            label81
+
+		{
+
+			//Cálculo
+			//Cálculo:
+			//  letra = "C"
+			FCI_SCOPY("C",1, FCV_LETRA,FCSZ_LETRA);
+089A  0E43      	MOVLW 0x43
+089C  6E46      	MOVWF CompTempVar2279
+089E  6A47      	CLRF CompTempVar2279+D'1'
+08A0  0E00      	MOVLW HIGH(CompTempVar2279+D'0')
+08A2  6E45      	MOVWF FCI_SCOPY_00000_arg_sSrc+D'1'
+08A4  0E46      	MOVLW LOW(CompTempVar2279+D'0')
+08A6  6E44      	MOVWF FCI_SCOPY_00000_arg_sSrc
+08A8  0E01      	MOVLW 0x01
+08AA  6E48      	MOVWF FCI_SCOPY_00000_arg_iSrc_len
+08AC  0E00      	MOVLW HIGH(gbl_FCV_LETRA+D'0')
+08AE  6E4A      	MOVWF FCI_SCOPY_00000_arg_sDst+D'1'
+08B0  0E05      	MOVLW LOW(gbl_FCV_LETRA+D'0')
+08B2  6E49      	MOVWF FCI_SCOPY_00000_arg_sDst
+08B4  0E14      	MOVLW 0x14
+08B6  6E4B      	MOVWF FCI_SCOPY_00000_arg_iDst_len
+08B8  ECBBF001  	CALL FCI_SCOPY_00000
+
+
+		// } else {
+
+		}
+
+		//Decisão
+		//Decisão: tecla == 2?
+		if (FCV_TECLA == 2)
+08BC  0E02      	MOVLW 0x02
+08BE  623A      	CPFSEQ gbl_FCV_TECLA
+08C0  D011      	BRA	label82
+08E4            label82
+
+		{
+
+			//Cálculo
+			//Cálculo:
+			//  letra = "*"
+			FCI_SCOPY("*",1, FCV_LETRA,FCSZ_LETRA);
+08C2  0E2A      	MOVLW 0x2A
+08C4  6E46      	MOVWF CompTempVar2282
+08C6  6A47      	CLRF CompTempVar2282+D'1'
+08C8  0E00      	MOVLW HIGH(CompTempVar2282+D'0')
+08CA  6E45      	MOVWF FCI_SCOPY_00000_arg_sSrc+D'1'
+08CC  0E46      	MOVLW LOW(CompTempVar2282+D'0')
+08CE  6E44      	MOVWF FCI_SCOPY_00000_arg_sSrc
+08D0  0E01      	MOVLW 0x01
+08D2  6E48      	MOVWF FCI_SCOPY_00000_arg_iSrc_len
+08D4  0E00      	MOVLW HIGH(gbl_FCV_LETRA+D'0')
+08D6  6E4A      	MOVWF FCI_SCOPY_00000_arg_sDst+D'1'
+08D8  0E05      	MOVLW LOW(gbl_FCV_LETRA+D'0')
+08DA  6E49      	MOVWF FCI_SCOPY_00000_arg_sDst
+08DC  0E14      	MOVLW 0x14
+08DE  6E4B      	MOVWF FCI_SCOPY_00000_arg_iDst_len
+08E0  ECBBF001  	CALL FCI_SCOPY_00000
+
+
+		// } else {
+
+		}
+
+		//Decisão
+		//Decisão: tecla == 1?
+		if (FCV_TECLA == 1)
+08E4  043A      	DECF gbl_FCV_TECLA, W
+08E6  B4D8      	BTFSC STATUS,Z
+
+		{
+
+			//Cálculo
+			//Cálculo:
+			//  tecla = 0
+			FCV_TECLA = 0;
+08E8  6A3A      	CLRF gbl_FCV_TECLA
+
+
+		// } else {
+
+		}
+
+		//Decisão
+		//Decisão: tecla == 0?
+		if (FCV_TECLA == 0)
+08EA  523A      	MOVF gbl_FCV_TECLA, F
+08EC  E111      	BNZ	label83
+0910            label83
+
+		{
+
+			//Cálculo
+			//Cálculo:
+			//  letra = "#"
+			FCI_SCOPY("#",1, FCV_LETRA,FCSZ_LETRA);
+08EE  0E23      	MOVLW 0x23
+08F0  6E46      	MOVWF CompTempVar2285
+08F2  6A47      	CLRF CompTempVar2285+D'1'
+08F4  0E00      	MOVLW HIGH(CompTempVar2285+D'0')
+08F6  6E45      	MOVWF FCI_SCOPY_00000_arg_sSrc+D'1'
+08F8  0E46      	MOVLW LOW(CompTempVar2285+D'0')
+08FA  6E44      	MOVWF FCI_SCOPY_00000_arg_sSrc
+08FC  0E01      	MOVLW 0x01
+08FE  6E48      	MOVWF FCI_SCOPY_00000_arg_iSrc_len
+0900  0E00      	MOVLW HIGH(gbl_FCV_LETRA+D'0')
+0902  6E4A      	MOVWF FCI_SCOPY_00000_arg_sDst+D'1'
+0904  0E05      	MOVLW LOW(gbl_FCV_LETRA+D'0')
+0906  6E49      	MOVWF FCI_SCOPY_00000_arg_sDst
+0908  0E14      	MOVLW 0x14
+090A  6E4B      	MOVWF FCI_SCOPY_00000_arg_iDst_len
+090C  ECBBF001  	CALL FCI_SCOPY_00000
+
+
+		// } else {
+
+		}
+
+		//Decisão
+		//Decisão: tecla == 15?
+		if (FCV_TECLA == 15)
+0910  0E0F      	MOVLW 0x0F
+0912  623A      	CPFSEQ gbl_FCV_TECLA
+0914  D011      	BRA	label84
+0938            label84
+
+		{
+
+			//Cálculo
+			//Cálculo:
+			//  letra = "D"
+			FCI_SCOPY("D",1, FCV_LETRA,FCSZ_LETRA);
+0916  0E44      	MOVLW 0x44
+0918  6E46      	MOVWF CompTempVar2288
+091A  6A47      	CLRF CompTempVar2288+D'1'
+091C  0E00      	MOVLW HIGH(CompTempVar2288+D'0')
+091E  6E45      	MOVWF FCI_SCOPY_00000_arg_sSrc+D'1'
+0920  0E46      	MOVLW LOW(CompTempVar2288+D'0')
+0922  6E44      	MOVWF FCI_SCOPY_00000_arg_sSrc
+0924  0E01      	MOVLW 0x01
+0926  6E48      	MOVWF FCI_SCOPY_00000_arg_iSrc_len
+0928  0E00      	MOVLW HIGH(gbl_FCV_LETRA+D'0')
+092A  6E4A      	MOVWF FCI_SCOPY_00000_arg_sDst+D'1'
+092C  0E05      	MOVLW LOW(gbl_FCV_LETRA+D'0')
+092E  6E49      	MOVWF FCI_SCOPY_00000_arg_sDst
+0930  0E14      	MOVLW 0x14
+0932  6E4B      	MOVWF FCI_SCOPY_00000_arg_iDst_len
+0934  ECBBF001  	CALL FCI_SCOPY_00000
+
+
+		// } else {
+
+		}
+
+		//Decisão
+		//Decisão: conta == 1?
+		if (FCV_CONTA == 1)
+0938  043B      	DECF gbl_FCV_CONTA, W
+093A  E102      	BNZ	label85
+0940            label85
+
+		{
+
+			//Cálculo
+			//Cálculo:
+			//  a = tecla
+			FCV_A = FCV_TECLA;
+093C  503A      	MOVF gbl_FCV_TECLA, W
+093E  6E3C      	MOVWF gbl_FCV_A
+
+
+		// } else {
+
+		}
+
+		//Decisão
+		//Decisão: conta == 2?
+		if (FCV_CONTA == 2)
+0940  0E02      	MOVLW 0x02
+0942  623B      	CPFSEQ gbl_FCV_CONTA
+0944  D002      	BRA	label86
+094A            label86
+
+		{
+
+			//Cálculo
+			//Cálculo:
+			//  b = tecla
+			FCV_B = FCV_TECLA;
+0946  503A      	MOVF gbl_FCV_TECLA, W
+0948  6E3D      	MOVWF gbl_FCV_B
+
+
+		// } else {
+
+		}
+
+		//Decisão
+		//Decisão: conta == 3?
+		if (FCV_CONTA == 3)
+094A  0E03      	MOVLW 0x03
+094C  623B      	CPFSEQ gbl_FCV_CONTA
+094E  D002      	BRA	label87
+0954            label87
+
+		{
+
+			//Cálculo
+			//Cálculo:
+			//  c = tecla
+			FCV_C = FCV_TECLA;
+0950  503A      	MOVF gbl_FCV_TECLA, W
+0952  6E3F      	MOVWF gbl_FCV_C
+
+
+		// } else {
+
+		}
+
+		//Decisão
+		//Decisão: conta == 4?
+		if (FCV_CONTA == 4)
+0954  0E04      	MOVLW 0x04
+0956  623B      	CPFSEQ gbl_FCV_CONTA
+0958  D07D      	BRA	label94
+0A54            label94
+
+		{
+
+			//Cálculo
+			//Cálculo:
+			//  d = tecla
+			FCV_D = FCV_TECLA;
+095A  503A      	MOVF gbl_FCV_TECLA, W
+095C  6E38      	MOVWF gbl_FCV_D
+
+
+			//Decisão
+			//Decisão: conta == 4 AND a == 5 AND b == 2 AND c == 7 AND d == 10?
+			if (FCV_CONTA == 4 & FCV_A == 5 & FCV_B == 2 & FCV_C == 7 & FCV_D == 10)
+095E  6A48      	CLRF CompTempVar2298
+0960  0E04      	MOVLW 0x04
+0962  623B      	CPFSEQ gbl_FCV_CONTA
+0964  D001      	BRA	label88
+0966  2A48      	INCF CompTempVar2298, F
+0968            label88
+0968  6A44      	CLRF CompTempVar2291
+096A  0E05      	MOVLW 0x05
+096C  623C      	CPFSEQ gbl_FCV_A
+096E  D001      	BRA	label89
+0970  2A44      	INCF CompTempVar2291, F
+0972            label89
+0972  5044      	MOVF CompTempVar2291, W
+0974  1648      	ANDWF CompTempVar2298, F
+0976  6A45      	CLRF CompTempVar2293
+0978  0E02      	MOVLW 0x02
+097A  623D      	CPFSEQ gbl_FCV_B
+097C  D001      	BRA	label90
+097E  2A45      	INCF CompTempVar2293, F
+0980            label90
+0980  5045      	MOVF CompTempVar2293, W
+0982  1648      	ANDWF CompTempVar2298, F
+0984  6A46      	CLRF CompTempVar2295
+0986  0E07      	MOVLW 0x07
+0988  623F      	CPFSEQ gbl_FCV_C
+098A  D001      	BRA	label91
+098C  2A46      	INCF CompTempVar2295, F
+098E            label91
+098E  5046      	MOVF CompTempVar2295, W
+0990  1648      	ANDWF CompTempVar2298, F
+0992  6A47      	CLRF CompTempVar2297
+0994  0E0A      	MOVLW 0x0A
+0996  6238      	CPFSEQ gbl_FCV_D
+0998  D001      	BRA	label92
+099A  2A47      	INCF CompTempVar2297, F
+099C            label92
+099C  5047      	MOVF CompTempVar2297, W
+099E  1448      	ANDWF CompTempVar2298, W
+09A0  E02C      	BZ	label93
+09FA            label93
+
+			{
+
+				//Chamar Macro de Componente
+				//Chamar Macro de Componente: Cursor(1, 1)
+				FCD_LCDDisplay0_Cursor(1, 1);
+09A2  0E01      	MOVLW 0x01
+09A4  6E49      	MOVWF FCD_LCDDis_0004E_arg_x
+09A6  6E4A      	MOVWF FCD_LCDDis_0004E_arg_y
+09A8  ECF7F002  	CALL FCD_LCDDis_0004E
+
+
+				//Chamar Macro de Componente
+				//Chamar Macro de Componente: EscreverString("Pass. Correct")
+				FCD_LCDDisplay0_PrintString("Pass. Correct", 13);
+09AC  0E50      	MOVLW 0x50
+09AE  6E4C      	MOVWF CompTempVar2299
+09B0  0E61      	MOVLW 0x61
+09B2  6E4D      	MOVWF CompTempVar2299+D'1'
+09B4  0E73      	MOVLW 0x73
+09B6  6E4E      	MOVWF CompTempVar2299+D'2'
+09B8  6E4F      	MOVWF CompTempVar2299+D'3'
+09BA  0E2E      	MOVLW 0x2E
+09BC  6E50      	MOVWF CompTempVar2299+D'4'
+09BE  0E20      	MOVLW 0x20
+09C0  6E51      	MOVWF CompTempVar2299+D'5'
+09C2  0E43      	MOVLW 0x43
+09C4  6E52      	MOVWF CompTempVar2299+D'6'
+09C6  0E6F      	MOVLW 0x6F
+09C8  6E53      	MOVWF CompTempVar2299+D'7'
+09CA  0E72      	MOVLW 0x72
+09CC  6E54      	MOVWF CompTempVar2299+D'8'
+09CE  6E55      	MOVWF CompTempVar2299+D'9'
+09D0  0E65      	MOVLW 0x65
+09D2  6E56      	MOVWF CompTempVar2299+D'10'
+09D4  0E63      	MOVLW 0x63
+09D6  6E57      	MOVWF CompTempVar2299+D'11'
+09D8  0E74      	MOVLW 0x74
+09DA  6E58      	MOVWF CompTempVar2299+D'12'
+09DC  6A59      	CLRF CompTempVar2299+D'13'
+09DE  0E00      	MOVLW HIGH(CompTempVar2299+D'0')
+09E0  6E4B      	MOVWF FCD_LCDDis_00050_arg_String+D'1'
+09E2  0E4C      	MOVLW LOW(CompTempVar2299+D'0')
+09E4  6E4A      	MOVWF FCD_LCDDis_00050_arg_String
+09E6  0E0D      	MOVLW 0x0D
+09E8  6E5B      	MOVWF FCD_LCDDis_00050_arg_MSZ_String
+09EA  ECEFF001  	CALL FCD_LCDDis_00050
+
+
+				//Cálculo
+				//Cálculo:
+				//  conta = 0
+				FCV_CONTA = 0;
+09EE  6A3B      	CLRF gbl_FCV_CONTA
+
+
+				//Atraso
+				//Atraso: 2 s
+				Wdt_Delay_S(2);
+09F0  0E02      	MOVLW 0x02
+09F2  6E49      	MOVWF Wdt_Delay__00033_arg_delay
+09F4  ECA2F001  	CALL Wdt_Delay__00033
+
+
+				//VaiPara Ponto de ligação 
+				//VaiPara Ponto de ligação : [A]: A
+				goto FCC_Main_A;
+09F8  D67F      	BRA	label67
+
+
+			} else {
+
+				//Chamar Macro de Componente
+				//Chamar Macro de Componente: Cursor(1, 1)
+				FCD_LCDDisplay0_Cursor(1, 1);
+09FA  0E01      	MOVLW 0x01
+09FC  6E49      	MOVWF FCD_LCDDis_0004E_arg_x
+09FE  6E4A      	MOVWF FCD_LCDDis_0004E_arg_y
+0A00  ECF7F002  	CALL FCD_LCDDis_0004E
+
+
+				//Chamar Macro de Componente
+				//Chamar Macro de Componente: EscreverString("Incorrect pass")
+				FCD_LCDDisplay0_PrintString("Incorrect pass", 14);
+0A04  0E20      	MOVLW 0x20
+0A06  6E55      	MOVWF CompTempVar2301+D'9'
+0A08  0E49      	MOVLW 0x49
+0A0A  6E4C      	MOVWF CompTempVar2301
+0A0C  0E61      	MOVLW 0x61
+0A0E  6E57      	MOVWF CompTempVar2301+D'11'
+0A10  0E63      	MOVLW 0x63
+0A12  6E4E      	MOVWF CompTempVar2301+D'2'
+0A14  6E53      	MOVWF CompTempVar2301+D'7'
+0A16  0E65      	MOVLW 0x65
+0A18  6E52      	MOVWF CompTempVar2301+D'6'
+0A1A  0E6E      	MOVLW 0x6E
+0A1C  6E4D      	MOVWF CompTempVar2301+D'1'
+0A1E  0E6F      	MOVLW 0x6F
+0A20  6E4F      	MOVWF CompTempVar2301+D'3'
+0A22  0E70      	MOVLW 0x70
+0A24  6E56      	MOVWF CompTempVar2301+D'10'
+0A26  0E72      	MOVLW 0x72
+0A28  6E50      	MOVWF CompTempVar2301+D'4'
+0A2A  6E51      	MOVWF CompTempVar2301+D'5'
+0A2C  0E73      	MOVLW 0x73
+0A2E  6E58      	MOVWF CompTempVar2301+D'12'
+0A30  6E59      	MOVWF CompTempVar2301+D'13'
+0A32  0E74      	MOVLW 0x74
+0A34  6E54      	MOVWF CompTempVar2301+D'8'
+0A36  6A5A      	CLRF CompTempVar2301+D'14'
+0A38  0E00      	MOVLW HIGH(CompTempVar2301+D'0')
+0A3A  6E4B      	MOVWF FCD_LCDDis_00050_arg_String+D'1'
+0A3C  0E4C      	MOVLW LOW(CompTempVar2301+D'0')
+0A3E  6E4A      	MOVWF FCD_LCDDis_00050_arg_String
+0A40  0E0E      	MOVLW 0x0E
+0A42  6E5B      	MOVWF FCD_LCDDis_00050_arg_MSZ_String
+0A44  ECEFF001  	CALL FCD_LCDDis_00050
+
+
+				//Cálculo
+				//Cálculo:
+				//  conta = 0
+				FCV_CONTA = 0;
+0A48  6A3B      	CLRF gbl_FCV_CONTA
+
+
+				//Atraso
+				//Atraso: 2 s
+				Wdt_Delay_S(2);
+0A4A  0E02      	MOVLW 0x02
+0A4C  6E49      	MOVWF Wdt_Delay__00033_arg_delay
+0A4E  ECA2F001  	CALL Wdt_Delay__00033
+
+
+				//VaiPara Ponto de ligação 
+				//VaiPara Ponto de ligação : [A]: A
+				goto FCC_Main_A;
+0A52  D652      	BRA	label67
+
+
+			}
+
+			//Cálculo
+			//Cálculo:
+			//  a = 0
+			//  b = 0
+			//  c = 0
+			//  d = 0
+			FCV_A = 0;
+
+			FCV_B = 0;
+
+			FCV_C = 0;
+
+			FCV_D = 0;
+
+
+		// } else {
+
+		}
+
+		//Chamar Macro de Componente
+		//Chamar Macro de Componente: passonoff=LerEstado()
+		FCV_PASSONOFF = FCD_SWITCH0_ReadState();
+0A54  ECE7F001  	CALL FCD_SWITCH_00056
+0A58  6A44      	CLRF CompTempVar2303
+0A5A  6646      	TSTFSZ CompTempVarRet2254
+0A5C  8044      	BSF CompTempVar2303,0
+0A5E  9239      	BCF gbl_FCV_PASSONOFF,1
+0A60  5044      	MOVF CompTempVar2303, W
+0A62  A4D8      	BTFSS STATUS,Z
+0A64  8239      	BSF gbl_FCV_PASSONOFF,1
+
+
+		//Decisão
+		//Decisão: passonoff == 1?
+		if (FCV_PASSONOFF == 1)
+0A66  B239      	BTFSC gbl_FCV_PASSONOFF,1
+
+		{
+
+			//VaiPara Ponto de ligação 
+			//VaiPara Ponto de ligação : [A]: A
+			goto FCC_Main_A;
+0A68  D647      	BRA	label67
+
+
+		// } else {
+
+		}
+
+		//Atraso
+		//Atraso: 20 ms
+		Wdt_Delay_Ms(20);
+0A6A  0E14      	MOVLW 0x14
+0A6C  6E4D      	MOVWF Wdt_Delay__00034_arg_delay
+0A6E  EC4FF001  	CALL Wdt_Delay__00034
+
+
+
+	}
+
+	mainendloop: goto mainendloop;
+}
+
+
+void MX_INTERRUPT_MACRO(void)
+
+{
+	//Handler code for [TMR2]
+	#ifndef MX_INTHANDLER_pir1_TMR2IF
+	#define MX_INTHANDLER_pir1_TMR2IF
+	if (ts_bit(pir1, TMR2IF) && ts_bit(pie1, TMR2IE))
+0AE2  CFEAF001  	MOVFF FSR0H,  Int1Context
+0AE6  CFE9F002  	MOVFF FSR0L,  Int1Context+D'1'
+0AEA  CFF4F003  	MOVFF PRODH,  Int1Context+D'2'
+0AEE  CFF3F004  	MOVFF PRODL,  Int1Context+D'3'
+0AF2  A29E      	BTFSS gbl_pir1,1
+0AF4  D005      	BRA	label96
+0AF6  A29D      	BTFSS gbl_pie1,1
+0AF8  D003      	BRA	label96
+0B00            label96
+
+	{
+		#ifdef USE_FLOWCODE_ICD
+			extern char ICD_Interrupt_Enable = 1;
+		#endif
+		FCM_teclado();
+0AFA  EC25F001  	CALL FCM_teclad_00047
+
+		cr_bit(pir1, TMR2IF);
+0AFE  929E      	BCF gbl_pir1,1
+
+		#ifdef USE_FLOWCODE_ICD
+			extern char ICD_Interrupt_Enable = 0;
+		#endif	
+	}
+	#else
+	#warning "This interrupt has previously been enabled, so the macro <teclado> may never get called."
+	#endif
+
+}
+0B00  C004FFF3  	MOVFF Int1Context+D'3',  PRODL
+0B04  C003FFF4  	MOVFF Int1Context+D'2',  PRODH
+0B08  C002FFE9  	MOVFF Int1Context+D'1',  FSR0L
+0B0C  C001FFEA  	MOVFF Int1Context,  FSR0H
+0B10  0011      	RETFIE 1
+
+
+
+
+
+////////////////////////////////////////
+// Code with no source :-)
+////////////////////////////////////////
+0000  EF3AF005  	GOTO	_startup
+
+0008  EF71F005  	GOTO	interrupt
+000C            delay_us_00000
+000C            ; { delay_us ; function begin
+000C            label1
+000C  0000      	NOP
+000E  2F64      	DECFSZ delay_us_00000_arg_del, F, 1
+0010  D7FD      	BRA	label1
+0012  0012      	RETURN
+0014            ; } delay_us function end
+
+0014            __rom_get_00000
+0014            ; { __rom_get ; function begin
+0014  5165      	MOVF __rom_get_00000_arg_idx, W, 1
+0016  6F6D      	MOVWF __rom_get_00000_1_romAddr+D'2', 1
+0018  5164      	MOVF __rom_get_00000_arg_objNumb, W, 1
+001A  6F6B      	MOVWF __rom_get_00000_1_romAddr, 1
+001C  6B6C      	CLRF __rom_get_00000_1_romAddr+D'1', 1
+001E  90D8      	BCF STATUS,C
+0020  376B      	RLCF __rom_get_00000_1_romAddr, F, 1
+0022  376C      	RLCF __rom_get_00000_1_romAddr+D'1', F, 1
+0024  376B      	RLCF __rom_get_00000_1_romAddr, F, 1
+0026  376C      	RLCF __rom_get_00000_1_romAddr+D'1', F, 1
+0028  376B      	RLCF __rom_get_00000_1_romAddr, F, 1
+002A  376C      	RLCF __rom_get_00000_1_romAddr+D'1', F, 1
+002C  376B      	RLCF __rom_get_00000_1_romAddr, F, 1
+002E  376C      	RLCF __rom_get_00000_1_romAddr+D'1', F, 1
+0030  0E46      	MOVLW	LOW( label2 )
+0032  276B      	ADDWF __rom_get_00000_1_romAddr, F, 1
+0034  0E00      	MOVLW	HIGH( label2 )
+0036  236C      	ADDWFC __rom_get_00000_1_romAddr+D'1', F, 1
+0038  0E00      	MOVLW	UPPER( label2 )
+003A  6EFB      	MOVWF PCLATU
+003C  22FB      	ADDWFC PCLATU, F
+003E  516C      	MOVF __rom_get_00000_1_romAddr+D'1', W, 1
+0040  6EFA      	MOVWF PCLATH
+0042  516B      	MOVF __rom_get_00000_1_romAddr, W, 1
+0044  6EF9      	MOVWF PCL
+0046            label2
+0046  0E00      	MOVLW	UPPER( label4 )
+0048  6EF8      	MOVWF TBLPTRU
+004A  0E00      	MOVLW	HIGH( label4 )
+004C  6EF7      	MOVWF TBLPTRH
+004E  0E94      	MOVLW	LOW( label4 )
+0050  6EF6      	MOVWF TBLPTRL
+0052  EF41F000  	GOTO	label3
+0056  0E00      	MOVLW	UPPER( label5 )
+0058  6EF8      	MOVWF TBLPTRU
+005A  0E00      	MOVLW	HIGH( label5 )
+005C  6EF7      	MOVWF TBLPTRH
+005E  0E98      	MOVLW	LOW( label5 )
+0060  6EF6      	MOVWF TBLPTRL
+0062  EF41F000  	GOTO	label3
+0066  0E00      	MOVLW	UPPER( label6 )
+0068  6EF8      	MOVWF TBLPTRU
+006A  0E00      	MOVLW	HIGH( label6 )
+006C  6EF7      	MOVWF TBLPTRH
+006E  0E9C      	MOVLW	LOW( label6 )
+0070  6EF6      	MOVWF TBLPTRL
+0072  EF41F000  	GOTO	label3
+0076  0E00      	MOVLW	UPPER( label7 )
+0078  6EF8      	MOVWF TBLPTRU
+007A  0E00      	MOVLW	HIGH( label7 )
+007C  6EF7      	MOVWF TBLPTRH
+007E  0EAC      	MOVLW	LOW( label7 )
+0080  6EF6      	MOVWF TBLPTRL
+0082            label3
+0082  516D      	MOVF __rom_get_00000_1_romAddr+D'2', W, 1
+0084  26F6      	ADDWF TBLPTRL, F
+0086  B0D8      	BTFSC STATUS,C
+0088  2AF7      	INCF TBLPTRH, F
+008A  B0D8      	BTFSC STATUS,C
+008C  2AF8      	INCF TBLPTRU, F
+008E  0008      	TBLRD*
+0090  50F5      	MOVF TABLAT, W
+0092  0012      	RETURN
+0094            label4
+0094  0504      	DW 0x0504
+0096  0706      	DW 0x0706
+0098            label5
+0098  0100      	DW 0x0100
+009A  0302      	DW 0x0302
+009C            label6
+009C  0401      	DW 0x0401
+009E  0D07      	DW 0x0D07
+00A0  0502      	DW 0x0502
+00A2  0E08      	DW 0x0E08
+00A4  0603      	DW 0x0603
+00A6  0F09      	DW 0x0F09
+00A8  0B0A      	DW 0x0B0A
+00AA  100C      	DW 0x100C
+00AC            label7
+00AC  3431      	DW 0x3431
+00AE  2A37      	DW 0x2A37
+00B0  3532      	DW 0x3532
+00B2  3038      	DW 0x3038
+00B4  3633      	DW 0x3633
+00B6  2339      	DW 0x2339
+00B8  4241      	DW 0x4241
+00BA  4443      	DW 0x4443
+00BC            ; } __rom_get function end
+
+00BC            delay_ms_00000
+00BC            ; { delay_ms ; function begin
+00BC  524F      	MOVF delay_ms_00000_arg_del, F
+00BE  0000      	NOP
+00C0  E101      	BNZ	label8
+00C2  0012      	RETURN
+00C4            label8
+00C4  0EF9      	MOVLW 0xF9
+00C6            label9
+00C6  0000      	NOP
+00C8  0000      	NOP
+00CA  0000      	NOP
+00CC  0000      	NOP
+00CE  0000      	NOP
+00D0  0000      	NOP
+00D2  0000      	NOP
+00D4  0000      	NOP
+00D6  0000      	NOP
+00D8  0000      	NOP
+00DA  0000      	NOP
+00DC  0000      	NOP
+00DE  0FFF      	ADDLW 0xFF
+00E0  A4D8      	BTFSS STATUS,Z
+00E2  D7F1      	BRA	label9
+00E4  0000      	NOP
+00E6  0000      	NOP
+00E8  0000      	NOP
+00EA  0000      	NOP
+00EC  0000      	NOP
+00EE  0000      	NOP
+00F0  0000      	NOP
+00F2  0000      	NOP
+00F4  0000      	NOP
+00F6  0000      	NOP
+00F8  0000      	NOP
+00FA  0000      	NOP
+00FC  0000      	NOP
+00FE  2E4F      	DECFSZ delay_ms_00000_arg_del, F
+0100  D7E1      	BRA	label8
+0102  0012      	RETURN
+0104            ; } delay_ms function end
+
+0104            delay_10us_00000
+0104            ; { delay_10us ; function begin
+0104  5360      	MOVF delay_10us_00000_arg_del, F, 1
+0106  0000      	NOP
+0108  E101      	BNZ	label10
+010A  0012      	RETURN
+010C            label10
+010C  0E09      	MOVLW 0x09
+010E            label11
+010E  0FFF      	ADDLW 0xFF
+0110  A4D8      	BTFSS STATUS,Z
+0112  D7FD      	BRA	label11
+0114  0000      	NOP
+0116  2F60      	DECFSZ delay_10us_00000_arg_del, F, 1
+0118  D7F9      	BRA	label10
+011A  0012      	RETURN
+011C            ; } delay_10us function end
+
+
+0268            __div_16_1_00003
+0268            ; { __div_16_16 ; function begin
+0268  6A55      	CLRF __div_16_1_00003_1_r
+026A  6A56      	CLRF __div_16_1_00003_1_r+D'1'
+026C  6A58      	CLRF CompTempVarRet178
+026E  6A59      	CLRF CompTempVarRet178+D'1'
+0270  6A57      	CLRF __div_16_1_00003_1_i
+0272            label31
+0272  B857      	BTFSC __div_16_1_00003_1_i,4
+0274  0012      	RETURN
+0276  90D8      	BCF STATUS,C
+0278  3658      	RLCF CompTempVarRet178, F
+027A  3659      	RLCF CompTempVarRet178+D'1', F
+027C  364F      	RLCF __div_16_1_00003_arg_a, F
+027E  3650      	RLCF __div_16_1_00003_arg_a+D'1', F
+0280  3655      	RLCF __div_16_1_00003_1_r, F
+0282  3656      	RLCF __div_16_1_00003_1_r+D'1', F
+0284  5051      	MOVF __div_16_1_00003_arg_b, W
+0286  5C55      	SUBWF __div_16_1_00003_1_r, W
+0288  5052      	MOVF __div_16_1_00003_arg_b+D'1', W
+028A  6256      	CPFSEQ __div_16_1_00003_1_r+D'1'
+028C  5C56      	SUBWF __div_16_1_00003_1_r+D'1', W
+028E  E305      	BNC	label32
+0290  5051      	MOVF __div_16_1_00003_arg_b, W
+0292  5E55      	SUBWF __div_16_1_00003_1_r, F
+0294  5052      	MOVF __div_16_1_00003_arg_b+D'1', W
+0296  5A56      	SUBWFB __div_16_1_00003_1_r+D'1', F
+0298  8058      	BSF CompTempVarRet178,0
+029A            label32
+029A  2A57      	INCF __div_16_1_00003_1_i, F
+029C  D7EA      	BRA	label31
+029E            ; } __div_16_16 function end
+
+
+0A74            _startup
+0A74  0ED5      	MOVLW 0xD5
+0A76  6E19      	MOVWF gbl_14_LSR
+0A78  0EC4      	MOVLW 0xC4
+0A7A  6E1A      	MOVWF gbl_14_LSR+D'1'
+0A7C  0EBB      	MOVLW 0xBB
+0A7E  6E1B      	MOVWF gbl_14_LSR+D'2'
+0A80  0EDC      	MOVLW 0xDC
+0A82  6E1C      	MOVWF gbl_14_LSR+D'3'
+0A84  6A1D      	CLRF gbl_15_gbl_aSig
+0A86  6A1E      	CLRF gbl_15_gbl_aSig+D'1'
+0A88  6A1F      	CLRF gbl_15_gbl_aSig+D'2'
+0A8A  6A20      	CLRF gbl_15_gbl_aSig+D'3'
+0A8C  6A21      	CLRF gbl_15_gbl_bSig
+0A8E  6A22      	CLRF gbl_15_gbl_bSig+D'1'
+0A90  6A23      	CLRF gbl_15_gbl_bSig+D'2'
+0A92  6A24      	CLRF gbl_15_gbl_bSig+D'3'
+0A94  6A25      	CLRF gbl_15_gbl_zSig
+0A96  6A26      	CLRF gbl_15_gbl_zSig+D'1'
+0A98  6A27      	CLRF gbl_15_gbl_zSig+D'2'
+0A9A  6A28      	CLRF gbl_15_gbl_zSig+D'3'
+0A9C  6A32      	CLRF gbl_15_gbl_aExp
+0A9E  6A33      	CLRF gbl_15_gbl_bExp
+0AA0  6A2D      	CLRF gbl_15_gbl_zExp
+0AA2  6A2E      	CLRF gbl_15_gbl_zExp+D'1'
+0AA4  6A34      	CLRF gbl_15_gbl_aSign
+0AA6  6A35      	CLRF gbl_15_gbl_bSign
+0AA8  6A36      	CLRF gbl_15_gbl_zSign
+0AAA  6A37      	CLRF gbl_15_gbl_zSigZero
+0AAC  6A29      	CLRF gbl_15_gbl_ret
+0AAE  6A2A      	CLRF gbl_15_gbl_ret+D'1'
+0AB0  6A2B      	CLRF gbl_15_gbl_ret+D'2'
+0AB2  6A2C      	CLRF gbl_15_gbl_ret+D'3'
+0AB4  6A30      	CLRF gbl_float_rounding_mode
+0AB6  6A31      	CLRF gbl_float_exception_flags
+0AB8  6A2F      	CLRF gbl_float_detect_tininess
+
+0ADE  EF75F003  	GOTO	main
+
+300000  0E3B      	DW 0x0E3B
+300002  0E08      	DW 0x0E08
+300004  01FF      	DW 0x01FF
+300006  FF85      	DW 0xFF85
+300008  C00F      	DW 0xC00F
+30000A  E00F      	DW 0xE00F
+30000C  400F      	DW 0x400F

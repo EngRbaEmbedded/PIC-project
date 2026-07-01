@@ -1,0 +1,953 @@
+CCS PCM C Compiler, Version 4.084, 41302               26-dez-09 11:29
+
+               Filename: D:\CDs Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 16F877A\I2C\I2C.lst
+
+               ROM used: 841 words (10%)
+                         Largest free fragment is 2048
+               RAM used: 9 (2%) at main() level
+                         17 (5%) worst case
+               Stack:    4 locations
+
+*
+0000:  MOVLW  00
+0001:  MOVWF  0A
+0002:  GOTO   2DE
+0003:  NOP
+.................... /******************************************************************************* 
+.................... *                     Kit de desenvolvimento ACEPIC PRO V2.0                   * 
+.................... *                      ACEPIC Tecnologia e Treinamento LTDA                    * 
+.................... *                               www.acepic.com.br                              *  
+.................... *                                                                              * 
+.................... *Objetivo: Escrever e eler na memória EEPROM externa via I2C                   * 
+.................... *Obs.:     Ligar a chave 2 e 4 do DIP DP3                                      * 
+.................... ********************************************************************************/ 
+.................... #include<16F877A.h>  
+.................... //////// Standard Header file for the PIC16F877A device //////////////// 
+.................... #device PIC16F877A 
+.................... #list 
+....................  
+.................... #use delay (clock=8000000)         
+*
+0069:  MOVLW  25
+006A:  MOVWF  04
+006B:  BCF    03.7
+006C:  MOVF   00,W
+006D:  BTFSC  03.2
+006E:  GOTO   07C
+006F:  MOVLW  02
+0070:  MOVWF  78
+0071:  CLRF   77
+0072:  DECFSZ 77,F
+0073:  GOTO   072
+0074:  DECFSZ 78,F
+0075:  GOTO   071
+0076:  MOVLW  97
+0077:  MOVWF  77
+0078:  DECFSZ 77,F
+0079:  GOTO   078
+007A:  DECFSZ 00,F
+007B:  GOTO   06F
+007C:  RETLW  00
+.................... #fuses HS, NOWDT, PUT, BROWNOUT, NOLVP  
+....................  
+.................... #include "LCD8B.c" 
+.................... #define EN PIN_E1			//Definimos o pino 1 da porta E como EN 
+.................... #define RS PIN_E0			//Definimos o pino 0 da porta E como RS 
+.................... #define DATA OUTPUT_D		//Definimos a saída para a porta D como DATA 
+....................  
+....................  
+.................... void lcd_cmd(byte cmd)		//Função para envio de comandos para o LCD 
+.................... { 
+....................  DATA(cmd);				//Coloca o conteúdo da variável cmd na porta D 
+007D:  BSF    03.5
+007E:  CLRF   08
+007F:  BCF    03.5
+0080:  MOVF   2A,W
+0081:  MOVWF  08
+....................  OUTPUT_HIGH(EN);			//Pulso alto (1) no pino EN (Pino 1 da porta E) 
+0082:  BSF    03.5
+0083:  BCF    09.1
+0084:  BCF    03.5
+0085:  BSF    09.1
+....................  OUTPUT_LOW(EN);			//Retorna a nível baixo (0) em EN 
+0086:  BSF    03.5
+0087:  BCF    09.1
+0088:  BCF    03.5
+0089:  BCF    09.1
+.................... } 
+008A:  RETLW  00
+....................  
+....................  
+.................... void lcd_envia_byte(boolean nivel,byte dado) 	//Função para envio de dados ou escrita para o  
+....................  												//LCD 
+.................... { 
+....................  OUTPUT_LOW(RS);			//Coloca em nível baixo o pino RS (Pino 0 da porta E) 
+*
+00C7:  BSF    03.5
+00C8:  BCF    09.0
+00C9:  BCF    03.5
+00CA:  BCF    09.0
+....................  OUTPUT_BIT(RS,nivel);		//Coloca o pino RS no nível da variável nivel 
+00CB:  MOVF   28,F
+00CC:  BTFSS  03.2
+00CD:  GOTO   0D0
+00CE:  BCF    09.0
+00CF:  GOTO   0D1
+00D0:  BSF    09.0
+00D1:  BSF    03.5
+00D2:  BCF    09.0
+....................  delay_us(100);				//Atraso de 100 us 
+00D3:  MOVLW  42
+00D4:  MOVWF  77
+00D5:  DECFSZ 77,F
+00D6:  GOTO   0D5
+00D7:  NOP
+....................  OUTPUT_LOW(EN);			//Coloca em nível baixo o pino EN 
+00D8:  BCF    09.1
+00D9:  BCF    03.5
+00DA:  BCF    09.1
+....................  lcd_cmd(dado);				//Chama a função lcd_cmd já com os dados a serem enviados    
+00DB:  MOVF   29,W
+00DC:  MOVWF  2A
+00DD:  CALL   07D
+....................  							//para a porta D 
+.................... } 
+00DE:  RETLW  00
+....................  
+....................  
+....................  
+.................... void lcd_pos_xy(byte x, byte y)	//Função de posicionamento do cursor			 
+.................... { 
+....................  byte endereco;		 		//Variável de informação para o endereço do cursor  
+....................  if (y!=1)			 		//Se o valor de y for 2 
+*
+00F9:  DECFSZ 26,W
+00FA:  GOTO   0FC
+00FB:  GOTO   0FF
+....................          endereco = 0xC0;	 	//então endereco vai ser igual a 0xC0 (endereço da segunda linha) 
+00FC:  MOVLW  C0
+00FD:  MOVWF  27
+....................  else				 		//Senão 
+00FE:  GOTO   101
+....................          endereco = 0x80;	 	//endereço vai ser igual a 0x80 (endereço da primeira linha)  
+00FF:  MOVLW  80
+0100:  MOVWF  27
+....................  endereco += x-1;         	 	//Aqui decrementa o valor da variável x e o resultado é somado com 
+0101:  MOVLW  01
+0102:  SUBWF  25,W
+0103:  ADDWF  27,F
+....................  				 			//a variável endereço... 
+....................  lcd_envia_byte(0,endereco);  //Chama a função lcd_envia_byte, com o valor 0, informando para 
+0104:  CLRF   28
+0105:  MOVF   27,W
+0106:  MOVWF  29
+0107:  CALL   0C7
+....................  				  			  //o LCD que será enviado um dado e o dado está contido na 
+.................... 				  			  //variável endereço...		 
+....................  } 
+....................   
+.................... void lcd_escreve(char c)		//Função para envio dos caracteres e/ou dados para o LCD 
+.................... { 
+....................  switch(c)						//comando switch com a variável c 
+....................  { 
+*
+00DF:  MOVF   24,W
+00E0:  XORLW  0C
+00E1:  BTFSC  03.2
+00E2:  GOTO   0ED
+00E3:  XORLW  06
+00E4:  BTFSC  03.2
+00E5:  GOTO   0F5
+00E6:  XORLW  07
+00E7:  BTFSC  03.2
+00E8:  GOTO   0F5
+00E9:  XORLW  05
+00EA:  BTFSC  03.2
+00EB:  GOTO   109
+00EC:  GOTO   10E
+....................   case '\f' : lcd_envia_byte(0,1);	//Caso c seja ‘\f’, o dado 1 será enviado ao LCD para  
+00ED:  CLRF   28
+00EE:  MOVLW  01
+00EF:  MOVWF  29
+00F0:  CALL   0C7
+.................... 								//limpar todo o seu conteúdo. 
+....................                   delay_ms(2);		//Atraso de 2 ms 
+00F1:  MOVLW  02
+00F2:  MOVWF  25
+00F3:  CALL   069
+....................                   break;				//Comando break, terminou o processo acima, já não testa  
+00F4:  GOTO   114
+....................  								//nenhum outro caso...  
+....................   case '\n' : 					//Caso c seja ‘\n’ 
+....................   case '\r' : lcd_pos_xy(1,2);		//ou ‘\r’, muda o cursor para a segunda linha do LCD 
+00F5:  MOVLW  01
+00F6:  MOVWF  25
+00F7:  MOVLW  02
+00F8:  MOVWF  26
+....................                   break;				//Comando break 
+*
+0108:  GOTO   114
+....................   case '\b' : lcd_envia_byte(0,0x10); //Caso c seja ‘\b’ então desloca o cursor para a esquerda 
+0109:  CLRF   28
+010A:  MOVLW  10
+010B:  MOVWF  29
+010C:  CALL   0C7
+....................                    break;				//Comando break 
+010D:  GOTO   114
+....................   default    : lcd_envia_byte(1,c);	//caso seja um caractere qualquer, então este será escrito no  
+010E:  MOVLW  01
+010F:  MOVWF  28
+0110:  MOVF   24,W
+0111:  MOVWF  29
+0112:  CALL   0C7
+....................  									//LCD pela função lcd_envia_byte… 
+....................                    break;				//Comando break 
+0113:  GOTO   114
+....................  } 
+.................... }   
+0114:  RETLW  00
+....................  
+....................  
+....................  
+.................... void lcd_ini()						//Função de inicialização do LCD 
+.................... { 
+....................  byte conta;						//Variável de contagem  
+....................  	 
+....................  DATA(0x00);						//Coloca na porta D o valor 0x00 
+*
+008B:  BSF    03.5
+008C:  CLRF   08
+008D:  BCF    03.5
+008E:  CLRF   08
+....................  OUTPUT_LOW(RS);					//Coloca em nível baixo o pino RS 
+008F:  BSF    03.5
+0090:  BCF    09.0
+0091:  BCF    03.5
+0092:  BCF    09.0
+....................  OUTPUT_LOW(EN);					//Coloca em nível baixo o pino EN 
+0093:  BSF    03.5
+0094:  BCF    09.1
+0095:  BCF    03.5
+0096:  BCF    09.1
+....................   
+....................  delay_ms(15);						//Atraso de 15ms 
+0097:  MOVLW  0F
+0098:  MOVWF  25
+0099:  CALL   069
+....................   
+....................  for (conta=1;conta<=3;conta++)	//Para conta = 1 até conta = 3, ou seja executará 3 vezes os   
+009A:  MOVLW  01
+009B:  MOVWF  22
+009C:  MOVF   22,W
+009D:  SUBLW  03
+009E:  BTFSS  03.0
+009F:  GOTO   0A8
+....................  									//comandos abaixo 
+....................       { 
+....................       lcd_cmd(0x30);					//Envia o comando 0x30 para o LCD 
+00A0:  MOVLW  30
+00A1:  MOVWF  2A
+00A2:  CALL   07D
+....................       delay_ms(5);					//Atraso de 5ms 
+00A3:  MOVLW  05
+00A4:  MOVWF  25
+00A5:  CALL   069
+....................       } 
+00A6:  INCF   22,F
+00A7:  GOTO   09C
+....................   
+....................  lcd_cmd(0x38); 		//Escreve comando para interface de 8 vias de dados 
+00A8:  MOVLW  38
+00A9:  MOVWF  2A
+00AA:  CALL   07D
+....................  lcd_cmd(0x01); 		//Escreve comando para limpar todo o display 
+00AB:  MOVLW  01
+00AC:  MOVWF  2A
+00AD:  CALL   07D
+....................   
+....................  delay_ms(1);			//Atraso de 1ms 
+00AE:  MOVLW  01
+00AF:  MOVWF  25
+00B0:  CALL   069
+....................   
+....................  lcd_cmd(0x0C); 		//Escreve comando para ligar o display sem cursor 
+00B1:  MOVLW  0C
+00B2:  MOVWF  2A
+00B3:  CALL   07D
+....................  lcd_cmd(0x06); 		//Escreve comando para incrementar automaticamente à direita 
+00B4:  MOVLW  06
+00B5:  MOVWF  2A
+00B6:  CALL   07D
+.................... }  
+00B7:  BCF    0A.3
+00B8:  BCF    0A.4
+00B9:  GOTO   2ED (RETURN)
+....................  
+.................... #include "2404.c" 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////   Library for a MicroChip 24LC04B                                 //// 
+.................... ////                                                                   //// 
+.................... ////   init_ext_eeprom();    Call before the other functions are used  //// 
+.................... ////                                                                   //// 
+.................... ////   write_ext_eeprom(a, d);  Write the byte d to the address a      //// 
+.................... ////                                                                   //// 
+.................... ////   d = read_ext_eeprom(a);  Read the byte d from the address a     //// 
+.................... ////                                                                   //// 
+.................... ////   b = ext_eeprom_ready();  Returns TRUE if the eeprom is ready    //// 
+.................... ////                            to receive opcodes                     //// 
+.................... ////                                                                   //// 
+.................... ////   The main program may define EEPROM_SDA                          //// 
+.................... ////   and EEPROM_SCL to override the defaults below.                  //// 
+.................... ////                                                                   //// 
+.................... ////                            Pin Layout                             //// 
+.................... ////   -----------------------------------------------------------     //// 
+.................... ////   |                                                         |     //// 
+.................... ////   | 1: NC   Not Connected | 8: VCC   +5V                    |     //// 
+.................... ////   |                       |                                 |     //// 
+.................... ////   | 2: NC   Not Connected | 7: WP    GND                    |     //// 
+.................... ////   |                       |                                 |     //// 
+.................... ////   | 3: NC   Not Connected | 6: SCL   EEPROM_SCL and Pull-Up |     //// 
+.................... ////   |                       |                                 |     //// 
+.................... ////   | 4: VSS  GND           | 5: SDA   EEPROM_SDA and Pull-Up |     //// 
+.................... ////   -----------------------------------------------------------     //// 
+.................... ////                                                                   //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+.................... ////        (C) Copyright 1996, 2003 Custom Computer Services          //// 
+.................... //// This source code may only be used by licensed users of the CCS C  //// 
+.................... //// compiler.  This source code may only be distributed to other      //// 
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction //// 
+.................... //// or distribution is permitted without written permission.          //// 
+.................... //// Derivative programs created using this software in object code    //// 
+.................... //// form are not restricted in any way.                               //// 
+.................... /////////////////////////////////////////////////////////////////////////// 
+....................  
+....................  
+.................... #ifndef EEPROM_SDA 
+....................  
+.................... #define EEPROM_SDA  PIN_C4 
+.................... #define EEPROM_SCL  PIN_C3 
+....................  
+.................... #endif 
+....................  
+....................  
+.................... #use i2c(master, sda=EEPROM_SDA, scl=EEPROM_SCL) 
+*
+0115:  MOVLW  08
+0116:  MOVWF  78
+0117:  NOP
+0118:  BCF    07.3
+0119:  BCF    20.3
+011A:  MOVF   20,W
+011B:  BSF    03.5
+011C:  MOVWF  07
+011D:  NOP
+011E:  BCF    03.5
+011F:  RLF    27,F
+0120:  BCF    07.4
+0121:  BTFSS  03.0
+0122:  GOTO   129
+0123:  BSF    20.4
+0124:  MOVF   20,W
+0125:  BSF    03.5
+0126:  MOVWF  07
+0127:  GOTO   12D
+0128:  BCF    03.5
+0129:  BCF    20.4
+012A:  MOVF   20,W
+012B:  BSF    03.5
+012C:  MOVWF  07
+012D:  NOP
+012E:  BCF    03.5
+012F:  BSF    20.3
+0130:  MOVF   20,W
+0131:  BSF    03.5
+0132:  MOVWF  07
+0133:  BCF    03.5
+0134:  BTFSS  07.3
+0135:  GOTO   134
+0136:  DECFSZ 78,F
+0137:  GOTO   117
+0138:  NOP
+0139:  BCF    07.3
+013A:  BCF    20.3
+013B:  MOVF   20,W
+013C:  BSF    03.5
+013D:  MOVWF  07
+013E:  NOP
+013F:  BCF    03.5
+0140:  BSF    20.4
+0141:  MOVF   20,W
+0142:  BSF    03.5
+0143:  MOVWF  07
+0144:  NOP
+0145:  NOP
+0146:  BCF    03.5
+0147:  BSF    20.3
+0148:  MOVF   20,W
+0149:  BSF    03.5
+014A:  MOVWF  07
+014B:  BCF    03.5
+014C:  BTFSS  07.3
+014D:  GOTO   14C
+014E:  CLRF   78
+014F:  NOP
+0150:  BTFSC  07.4
+0151:  BSF    78.0
+0152:  BCF    07.3
+0153:  BCF    20.3
+0154:  MOVF   20,W
+0155:  BSF    03.5
+0156:  MOVWF  07
+0157:  BCF    03.5
+0158:  BCF    07.4
+0159:  BCF    20.4
+015A:  MOVF   20,W
+015B:  BSF    03.5
+015C:  MOVWF  07
+015D:  BCF    03.5
+015E:  RETLW  00
+*
+025A:  MOVLW  08
+025B:  MOVWF  26
+025C:  MOVF   77,W
+025D:  MOVWF  27
+025E:  BSF    20.4
+025F:  MOVF   20,W
+0260:  BSF    03.5
+0261:  MOVWF  07
+0262:  NOP
+0263:  BCF    03.5
+0264:  BSF    20.3
+0265:  MOVF   20,W
+0266:  BSF    03.5
+0267:  MOVWF  07
+0268:  BCF    03.5
+0269:  BTFSS  07.3
+026A:  GOTO   269
+026B:  BTFSC  07.4
+026C:  BSF    03.0
+026D:  BTFSS  07.4
+026E:  BCF    03.0
+026F:  RLF    78,F
+0270:  NOP
+0271:  BCF    20.3
+0272:  MOVF   20,W
+0273:  BSF    03.5
+0274:  MOVWF  07
+0275:  BCF    03.5
+0276:  BCF    07.3
+0277:  DECFSZ 26,F
+0278:  GOTO   25E
+0279:  BSF    20.4
+027A:  MOVF   20,W
+027B:  BSF    03.5
+027C:  MOVWF  07
+027D:  NOP
+027E:  BCF    03.5
+027F:  BCF    07.4
+0280:  MOVF   27,W
+0281:  BTFSC  03.2
+0282:  GOTO   288
+0283:  BCF    20.4
+0284:  MOVF   20,W
+0285:  BSF    03.5
+0286:  MOVWF  07
+0287:  BCF    03.5
+0288:  NOP
+0289:  BSF    20.3
+028A:  MOVF   20,W
+028B:  BSF    03.5
+028C:  MOVWF  07
+028D:  BCF    03.5
+028E:  BTFSS  07.3
+028F:  GOTO   28E
+0290:  NOP
+0291:  BCF    07.3
+0292:  BCF    20.3
+0293:  MOVF   20,W
+0294:  BSF    03.5
+0295:  MOVWF  07
+0296:  NOP
+0297:  BCF    03.5
+0298:  BCF    07.4
+0299:  BCF    20.4
+029A:  MOVF   20,W
+029B:  BSF    03.5
+029C:  MOVWF  07
+....................  
+.................... #define EEPROM_ADDRESS long int 
+.................... #define EEPROM_SIZE    512 
+....................  
+.................... void init_ext_eeprom() { 
+....................    output_float(EEPROM_SCL); 
+*
+00BA:  BSF    20.3
+00BB:  MOVF   20,W
+00BC:  BSF    03.5
+00BD:  MOVWF  07
+....................    output_float(EEPROM_SDA); 
+00BE:  BCF    03.5
+00BF:  BSF    20.4
+00C0:  MOVF   20,W
+00C1:  BSF    03.5
+00C2:  MOVWF  07
+.................... } 
+00C3:  BCF    03.5
+00C4:  BCF    0A.3
+00C5:  BCF    0A.4
+00C6:  GOTO   2EE (RETURN)
+....................  
+.................... BOOLEAN ext_eeprom_ready() { 
+....................    int1 ack; 
+....................    i2c_start();            // If the write command is acknowledged, 
+*
+015F:  BSF    20.4
+0160:  MOVF   20,W
+0161:  BSF    03.5
+0162:  MOVWF  07
+0163:  NOP
+0164:  BCF    03.5
+0165:  BSF    20.3
+0166:  MOVF   20,W
+0167:  BSF    03.5
+0168:  MOVWF  07
+0169:  NOP
+016A:  BCF    03.5
+016B:  BCF    07.4
+016C:  BCF    20.4
+016D:  MOVF   20,W
+016E:  BSF    03.5
+016F:  MOVWF  07
+0170:  NOP
+0171:  BCF    03.5
+0172:  BCF    07.3
+0173:  BCF    20.3
+0174:  MOVF   20,W
+0175:  BSF    03.5
+0176:  MOVWF  07
+....................    ack = i2c_write(0xa0);  // then the device is ready. 
+0177:  MOVLW  A0
+0178:  BCF    03.5
+0179:  MOVWF  27
+017A:  CALL   115
+017B:  MOVF   78,W
+017C:  BCF    25.0
+017D:  BTFSC  78.0
+017E:  BSF    25.0
+....................    i2c_stop(); 
+017F:  BCF    20.4
+0180:  MOVF   20,W
+0181:  BSF    03.5
+0182:  MOVWF  07
+0183:  NOP
+0184:  BCF    03.5
+0185:  BSF    20.3
+0186:  MOVF   20,W
+0187:  BSF    03.5
+0188:  MOVWF  07
+0189:  BCF    03.5
+018A:  BTFSS  07.3
+018B:  GOTO   18A
+018C:  NOP
+018D:  GOTO   18E
+018E:  NOP
+018F:  BSF    20.4
+0190:  MOVF   20,W
+0191:  BSF    03.5
+0192:  MOVWF  07
+0193:  NOP
+....................    return !ack; 
+0194:  MOVLW  00
+0195:  BCF    03.5
+0196:  BTFSS  25.0
+0197:  MOVLW  01
+0198:  MOVWF  78
+.................... } 
+0199:  RETLW  00
+....................  
+.................... void write_ext_eeprom(long int address, BYTE data) { 
+....................    while(!ext_eeprom_ready()); 
+019A:  CALL   15F
+019B:  MOVF   78,F
+019C:  BTFSC  03.2
+019D:  GOTO   19A
+....................    i2c_start(); 
+019E:  BSF    20.4
+019F:  MOVF   20,W
+01A0:  BSF    03.5
+01A1:  MOVWF  07
+01A2:  NOP
+01A3:  BCF    03.5
+01A4:  BSF    20.3
+01A5:  MOVF   20,W
+01A6:  BSF    03.5
+01A7:  MOVWF  07
+01A8:  NOP
+01A9:  BCF    03.5
+01AA:  BCF    07.4
+01AB:  BCF    20.4
+01AC:  MOVF   20,W
+01AD:  BSF    03.5
+01AE:  MOVWF  07
+01AF:  NOP
+01B0:  BCF    03.5
+01B1:  BCF    07.3
+01B2:  BCF    20.3
+01B3:  MOVF   20,W
+01B4:  BSF    03.5
+01B5:  MOVWF  07
+....................    i2c_write((0xa0|(BYTE)(address>>7))&0xfe); 
+01B6:  BCF    03.5
+01B7:  RRF    23,W
+01B8:  MOVWF  7A
+01B9:  RRF    22,W
+01BA:  MOVWF  79
+01BB:  RRF    7A,F
+01BC:  RRF    79,F
+01BD:  RRF    7A,F
+01BE:  RRF    79,F
+01BF:  RRF    7A,F
+01C0:  RRF    79,F
+01C1:  RRF    7A,F
+01C2:  RRF    79,F
+01C3:  RRF    7A,F
+01C4:  RRF    79,F
+01C5:  RRF    7A,F
+01C6:  RRF    79,F
+01C7:  MOVLW  01
+01C8:  ANDWF  7A,F
+01C9:  MOVF   79,W
+01CA:  IORLW  A0
+01CB:  ANDLW  FE
+01CC:  MOVWF  26
+01CD:  MOVWF  27
+01CE:  CALL   115
+....................    i2c_write(address); 
+01CF:  MOVF   22,W
+01D0:  MOVWF  27
+01D1:  CALL   115
+....................    i2c_write(data); 
+01D2:  MOVF   24,W
+01D3:  MOVWF  27
+01D4:  CALL   115
+....................    i2c_stop(); 
+01D5:  BCF    20.4
+01D6:  MOVF   20,W
+01D7:  BSF    03.5
+01D8:  MOVWF  07
+01D9:  NOP
+01DA:  BCF    03.5
+01DB:  BSF    20.3
+01DC:  MOVF   20,W
+01DD:  BSF    03.5
+01DE:  MOVWF  07
+01DF:  BCF    03.5
+01E0:  BTFSS  07.3
+01E1:  GOTO   1E0
+01E2:  NOP
+01E3:  GOTO   1E4
+01E4:  NOP
+01E5:  BSF    20.4
+01E6:  MOVF   20,W
+01E7:  BSF    03.5
+01E8:  MOVWF  07
+01E9:  NOP
+.................... } 
+01EA:  BCF    03.5
+01EB:  BCF    0A.3
+01EC:  BCF    0A.4
+01ED:  GOTO   311 (RETURN)
+....................  
+....................  
+.................... BYTE read_ext_eeprom(long int address) { 
+....................    BYTE data; 
+....................  
+....................    while(!ext_eeprom_ready()); 
+01EE:  CALL   15F
+01EF:  MOVF   78,F
+01F0:  BTFSC  03.2
+01F1:  GOTO   1EE
+....................    i2c_start(); 
+01F2:  BSF    20.4
+01F3:  MOVF   20,W
+01F4:  BSF    03.5
+01F5:  MOVWF  07
+01F6:  NOP
+01F7:  BCF    03.5
+01F8:  BSF    20.3
+01F9:  MOVF   20,W
+01FA:  BSF    03.5
+01FB:  MOVWF  07
+01FC:  NOP
+01FD:  BCF    03.5
+01FE:  BCF    07.4
+01FF:  BCF    20.4
+0200:  MOVF   20,W
+0201:  BSF    03.5
+0202:  MOVWF  07
+0203:  NOP
+0204:  BCF    03.5
+0205:  BCF    07.3
+0206:  BCF    20.3
+0207:  MOVF   20,W
+0208:  BSF    03.5
+0209:  MOVWF  07
+....................    i2c_write((0xa0|(BYTE)(address>>7))&0xfe); 
+020A:  BCF    03.5
+020B:  RRF    23,W
+020C:  MOVWF  7A
+020D:  RRF    22,W
+020E:  MOVWF  79
+020F:  RRF    7A,F
+0210:  RRF    79,F
+0211:  RRF    7A,F
+0212:  RRF    79,F
+0213:  RRF    7A,F
+0214:  RRF    79,F
+0215:  RRF    7A,F
+0216:  RRF    79,F
+0217:  RRF    7A,F
+0218:  RRF    79,F
+0219:  RRF    7A,F
+021A:  RRF    79,F
+021B:  MOVLW  01
+021C:  ANDWF  7A,F
+021D:  MOVF   79,W
+021E:  IORLW  A0
+021F:  ANDLW  FE
+0220:  MOVWF  26
+0221:  MOVWF  27
+0222:  CALL   115
+....................    i2c_write(address); 
+0223:  MOVF   22,W
+0224:  MOVWF  27
+0225:  CALL   115
+....................    i2c_start(); 
+0226:  BSF    20.4
+0227:  MOVF   20,W
+0228:  BSF    03.5
+0229:  MOVWF  07
+022A:  NOP
+022B:  BCF    03.5
+022C:  BSF    20.3
+022D:  MOVF   20,W
+022E:  BSF    03.5
+022F:  MOVWF  07
+0230:  NOP
+0231:  BCF    03.5
+0232:  BTFSS  07.3
+0233:  GOTO   232
+0234:  BCF    07.4
+0235:  BCF    20.4
+0236:  MOVF   20,W
+0237:  BSF    03.5
+0238:  MOVWF  07
+0239:  NOP
+023A:  BCF    03.5
+023B:  BCF    07.3
+023C:  BCF    20.3
+023D:  MOVF   20,W
+023E:  BSF    03.5
+023F:  MOVWF  07
+....................    i2c_write((0xa0|(BYTE)(address>>7))|1); 
+0240:  BCF    03.5
+0241:  RRF    23,W
+0242:  MOVWF  7A
+0243:  RRF    22,W
+0244:  MOVWF  79
+0245:  RRF    7A,F
+0246:  RRF    79,F
+0247:  RRF    7A,F
+0248:  RRF    79,F
+0249:  RRF    7A,F
+024A:  RRF    79,F
+024B:  RRF    7A,F
+024C:  RRF    79,F
+024D:  RRF    7A,F
+024E:  RRF    79,F
+024F:  RRF    7A,F
+0250:  RRF    79,F
+0251:  MOVLW  01
+0252:  ANDWF  7A,F
+0253:  MOVF   79,W
+0254:  IORLW  A0
+0255:  IORLW  01
+0256:  MOVWF  26
+0257:  MOVWF  27
+0258:  CALL   115
+....................    data=i2c_read(0); 
+0259:  CLRF   77
+*
+029D:  MOVF   78,W
+029E:  BCF    03.5
+029F:  MOVWF  24
+....................    i2c_stop(); 
+02A0:  BCF    20.4
+02A1:  MOVF   20,W
+02A2:  BSF    03.5
+02A3:  MOVWF  07
+02A4:  NOP
+02A5:  BCF    03.5
+02A6:  BSF    20.3
+02A7:  MOVF   20,W
+02A8:  BSF    03.5
+02A9:  MOVWF  07
+02AA:  BCF    03.5
+02AB:  BTFSS  07.3
+02AC:  GOTO   2AB
+02AD:  NOP
+02AE:  GOTO   2AF
+02AF:  NOP
+02B0:  BSF    20.4
+02B1:  MOVF   20,W
+02B2:  BSF    03.5
+02B3:  MOVWF  07
+02B4:  NOP
+....................    return(data); 
+02B5:  BCF    03.5
+02B6:  MOVF   24,W
+02B7:  MOVWF  78
+.................... } 
+02B8:  BCF    0A.3
+02B9:  BCF    0A.4
+02BA:  GOTO   332 (RETURN)
+....................  
+....................  
+.................... void main() 
+.................... { 
+*
+02DE:  CLRF   04
+02DF:  BCF    03.7
+02E0:  MOVLW  1F
+02E1:  ANDWF  03,F
+02E2:  BSF    03.5
+02E3:  BSF    1F.0
+02E4:  BSF    1F.1
+02E5:  BSF    1F.2
+02E6:  BCF    1F.3
+02E7:  MOVLW  07
+02E8:  MOVWF  1C
+....................   byte rd; 
+....................  
+....................   lcd_ini(); 
+*
+02EC:  GOTO   08B
+....................   init_ext_eeprom(); 
+02ED:  GOTO   0BA
+....................    
+....................   printf(lcd_escreve,"\f   PIC16F877A"); 
+02EE:  CLRF   22
+02EF:  MOVF   22,W
+02F0:  CALL   004
+02F1:  INCF   22,F
+02F2:  MOVWF  77
+02F3:  MOVWF  24
+02F4:  CALL   0DF
+02F5:  MOVLW  0E
+02F6:  SUBWF  22,W
+02F7:  BTFSS  03.2
+02F8:  GOTO   2EF
+....................   printf(lcd_escreve,"\nEEPROM I2C TESTE"); 
+02F9:  CLRF   22
+02FA:  MOVF   22,W
+02FB:  CALL   017
+02FC:  INCF   22,F
+02FD:  MOVWF  77
+02FE:  MOVWF  24
+02FF:  CALL   0DF
+0300:  MOVLW  11
+0301:  SUBWF  22,W
+0302:  BTFSS  03.2
+0303:  GOTO   2FA
+....................  
+....................   delay_ms(1500); 
+0304:  MOVLW  06
+0305:  MOVWF  22
+0306:  MOVLW  FA
+0307:  MOVWF  25
+0308:  CALL   069
+0309:  DECFSZ 22,F
+030A:  GOTO   306
+....................    
+....................   write_ext_eeprom(0x10,0x43); 
+030B:  CLRF   23
+030C:  MOVLW  10
+030D:  MOVWF  22
+030E:  MOVLW  43
+030F:  MOVWF  24
+0310:  GOTO   19A
+....................  
+....................   printf(lcd_escreve,"\fEscrevendo: 0x43"); 
+0311:  CLRF   22
+0312:  MOVF   22,W
+0313:  CALL   02D
+0314:  INCF   22,F
+0315:  MOVWF  77
+0316:  MOVWF  24
+0317:  CALL   0DF
+0318:  MOVLW  11
+0319:  SUBWF  22,W
+031A:  BTFSS  03.2
+031B:  GOTO   312
+....................   printf(lcd_escreve,"\nAguarde..."); 
+031C:  CLRF   22
+031D:  MOVF   22,W
+031E:  CALL   043
+031F:  INCF   22,F
+0320:  MOVWF  77
+0321:  MOVWF  24
+0322:  CALL   0DF
+0323:  MOVLW  0B
+0324:  SUBWF  22,W
+0325:  BTFSS  03.2
+0326:  GOTO   31D
+....................    
+....................   delay_ms(1500); 
+0327:  MOVLW  06
+0328:  MOVWF  22
+0329:  MOVLW  FA
+032A:  MOVWF  25
+032B:  CALL   069
+032C:  DECFSZ 22,F
+032D:  GOTO   329
+....................    
+....................   rd = read_ext_eeprom(0x10); 
+032E:  CLRF   23
+032F:  MOVLW  10
+0330:  MOVWF  22
+0331:  GOTO   1EE
+0332:  MOVF   78,W
+0333:  MOVWF  21
+....................    
+....................   printf(lcd_escreve,"\fLeitura em 0x10:"); 
+0334:  CLRF   22
+0335:  MOVF   22,W
+0336:  CALL   053
+0337:  INCF   22,F
+0338:  MOVWF  77
+0339:  MOVWF  24
+033A:  CALL   0DF
+033B:  MOVLW  11
+033C:  SUBWF  22,W
+033D:  BTFSS  03.2
+033E:  GOTO   335
+....................   printf(lcd_escreve,"\n%x",rd); 
+033F:  MOVLW  0A
+0340:  MOVWF  24
+0341:  CALL   0DF
+0342:  MOVF   21,W
+0343:  MOVWF  22
+0344:  MOVLW  57
+0345:  MOVWF  23
+0346:  GOTO   2BB
+....................      
+....................    
+....................      
+....................   while(TRUE);  
+0347:  GOTO   347
+....................  
+.................... } 
+0348:  SLEEP
+
+Configuration Fuses:
+   Word  1: 3F72   HS NOWDT PUT NODEBUG NOPROTECT BROWNOUT NOLVP NOCPD NOWRT

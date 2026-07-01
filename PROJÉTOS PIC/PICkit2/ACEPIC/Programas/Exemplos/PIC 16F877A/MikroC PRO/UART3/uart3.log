@@ -1,0 +1,13 @@
+Line	MessageNo	File Name
+0	1	mikroCPIC1618.exe -MSF -DBG -pP16F877A -DL -O11111114 -fo8 -N"D:\Curso MikroC Novo\ACEPIC PRO\UART3\uart3.mcppi" -SP"C:\Arquivos de programas\Mikroelektronika\mikroC PRO for PIC\defs\" -SP"C:\Arquivos de programas\Mikroelektronika\mikroC PRO for PIC\Uses\P16\" -SP"D:\Curso MikroC Novo\ACEPIC PRO\UART3\" "uart3.c" "__Lib_Math.mcl" "__Lib_MathDouble.mcl" "__Lib_System.mcl" "__Lib_Delays.mcl" "__Lib_UART_c67.mcl"	 
+diagnostics: 0	125	All files Preprocessed in 16 ms	 
+diagnostics: 0	121	Compilation Started	uart3.c
+warning: 4	1509	Generated baud rate is 9615 bps (error = 0.16 percent)	uart3.c
+diagnostics: 11	122	Compiled Successfully	uart3.c
+diagnostics: 0	126	All files Compiled in 62 ms	 
+hint: 0	1140	Used RAM (bytes): 14 (4%)  Free RAM (bytes): 338 (96%)	Used RAM (bytes): 14 (4%)  Free RAM (bytes): 338 (96%)
+hint: 0	1140	Used ROM (program words): 119 (1%)  Free ROM (program words): 8073 (99%)	Used ROM (program words): 119 (1%)  Free ROM (program words): 8073 (99%)
+diagnostics: 0	124	Project Linked Successfully	uart3.mcppi
+diagnostics: 0	127	Linked in 235 ms	 
+diagnostics: 0	128	Project 'uart3.mcppi' completed: 469 ms	 
+diagnostics: 0	103	Finished successfully: 26 jun 2009, 15:44:30	uart3.mcppi

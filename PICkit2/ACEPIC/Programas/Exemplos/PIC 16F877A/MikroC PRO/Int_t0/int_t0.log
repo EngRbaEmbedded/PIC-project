@@ -1,0 +1,12 @@
+Line	MessageNo	File Name
+0	1	mikroCPIC1618.exe -MSF -DBG -pP16F877A -DL -O11111114 -fo8 -N"D:\Curso MikroC Novo\ACEPIC PRO\Int_t0\int_t0.mcppi" -SP"C:\Arquivos de programas\Mikroelektronika\mikroC PRO for PIC\defs\" -SP"C:\Arquivos de programas\Mikroelektronika\mikroC PRO for PIC\Uses\P16\" -SP"D:\Curso MikroC Novo\ACEPIC PRO\Int_t0\" "int_t0.c" "__Lib_Math.mcl" "__Lib_MathDouble.mcl" "__Lib_System.mcl" "__Lib_Delays.mcl"	 
+diagnostics: 0	125	All files Preprocessed in 31 ms	 
+diagnostics: 0	121	Compilation Started	int_t0.c
+diagnostics: 49	122	Compiled Successfully	int_t0.c
+diagnostics: 0	126	All files Compiled in 47 ms	 
+hint: 0	1140	Used RAM (bytes): 6 (2%)  Free RAM (bytes): 346 (98%)	Used RAM (bytes): 6 (2%)  Free RAM (bytes): 346 (98%)
+hint: 0	1140	Used ROM (program words): 87 (1%)  Free ROM (program words): 8105 (99%)	Used ROM (program words): 87 (1%)  Free ROM (program words): 8105 (99%)
+diagnostics: 0	124	Project Linked Successfully	int_t0.mcppi
+diagnostics: 0	127	Linked in 219 ms	 
+diagnostics: 0	128	Project 'int_t0.mcppi' completed: 438 ms	 
+diagnostics: 0	103	Finished successfully: 24 jun 2009, 10:23:10	int_t0.mcppi

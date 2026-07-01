@@ -1,0 +1,43 @@
+
+ROM used: 176 (1%)
+          176 (1%) including unused fragments
+
+          0 Average locations per line
+          7 Average locations per statement
+
+RAM used: 7 (0%) at main() level
+          8 (1%) worst case
+
+Stack used: 1 worst case (out of 31 total available)
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   49    24 100  Leds.c
+  333     0   0  C:\Arquivos de programas\PICC\devices\18F452.h
+----- -----
+  382    24 Total
+
+Page ROM  %  RAM   Vol Diff  Functions:
+---- --- --- ---   --- ----  ----------
+0     38  11   1             @delay_ms1
+0    134  38   2   743  4.8  main
+
+Program metrics:
+    Functions               1
+    Statements              24
+    Comments                100
+    Volume (V)              746
+    Difficilty (D)          4.7
+    Effort to implement (E) 3534
+    Time to implement (T)   3 minutes
+    Est Delivered Bugs (B)  0
+    Cyclomatic Complexity   3
+    Maintainability (MI)    95
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-07FFE   172  32592  
+
+
+

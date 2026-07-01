@@ -1,0 +1,50 @@
+004-005 @READ_PROGRAM_MEMORY8.P1
+00B.2   T0IF
+015     CCP_1_HIGH
+015     CCP_1
+015     CCP_1_LOW
+01F.6   C1OUT
+01F.7   C2OUT
+020     leds
+077     @SCRATCH
+078     @SCRATCH
+078     _RETURN_
+079     @SCRATCH
+07A     @SCRATCH
+07B     @SCRATCH
+10D-10E @READ_PROGRAM_MEMORY8.P1
+
+ROM Allocation:
+0004  main
+0004  @cinit
+
+
+User Memory space: 
+
+Project Directory:
+    D:\CDS Kits ACEPIC\CD ACEPIC 18_28\PIC 16F628A\INT_T0\
+
+Project Files:
+    int_t0.c
+    C:\Arquivos de programas\PICC\devices\16F628A.h
+
+Units:
+    D:\CDS Kits ACEPIC\CD ACEPIC 18_28\PIC 16F628A\INT_T0\int_t0.c (main)
+
+Compiler Settings:
+    Processor:      PIC16F628A
+    Pointer Size:   16
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+
+Output Files:
+    Errors:      int_t0.err
+    Ext Symbols: int_t0.esym
+    INHX8:       int_t0.hex
+    Symbols:     int_t0.sym
+    List:        int_t0.lst
+    Debug/COFF:  int_t0.cof
+    Project:     int_t0.PJT
+    Call Tree:   int_t0.tre
+    Statistics:  int_t0.sta

@@ -1,0 +1,41 @@
+[PROJECT]
+Target=ADC_Aq.HEX
+Development_Mode=2
+Processor=0x4550
+Processor_Text=PIC18F4550
+ToolSuite=CCS
+
+[Directories]
+Include=
+Library=
+LinkerScript=
+
+[Target Data]
+FileList=D:\CDs Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4550\ADC_Aq\ADC_Aq.c
+BuildTool=C-COMPILER
+OptionString=+FH
+AdditionalOptionString=
+BuildRequired=1
+
+[ADC_Aq.c]
+Type=4
+Path=
+FileList=
+BuildTool=
+OptionString=
+AdditionalOptionString=
+
+[mru-list]
+1=ADC_Aq.c
+
+[Windows]
+0=0000 ADC_Aq.c 0 0 796 451 3 0
+
+[Opened Files]
+1=ADC_Aq.c
+2=
+3=..\Botao\Botao.c
+4=
+[Units]
+Count=1
+1=ADC_Aq (main)

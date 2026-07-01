@@ -1,0 +1,95 @@
+CCS PCH C Compiler, Version 4.057, 16769               25-fev-12 02:22
+
+               Filename: C:\Documents and Settings\antonio\Desktop\Projéto Simulador\SW\PROJÉTOS PIC\PICkit2\ACEPIC\Programas\Exemplos\PIC 18F4520\Compilador CCS\Botao\Botao.lst
+
+               ROM used: 78 bytes (0%)
+                         Largest free fragment is 31858
+               RAM used: 5 (0%) at main() level
+                         5 (0%) worst case
+               Stack:    0 locations
+
+*
+0000:  GOTO   0004
+.................... /******************************************************************************* 
+.................... *                     Kit de desenvolvimento ACEPIC PRO V2.0                   * 
+.................... *                      ACEPIC Tecnologia e Treinamento LTDA                    * 
+.................... *                               www.acepic.com.br                              *  
+.................... *                                                                              * 
+.................... *Objetivo: Acionamento dos botões A,B,C e D do teclado matricial               * 
+.................... *Obs.:     Ligar chave 2 do DIP DP2                                            * 
+.................... ********************************************************************************/ 
+.................... #include<18F4520.h>  
+.................... //////// Standard Header file for the PIC18F4520 device //////////////// 
+.................... #device PIC18F4520 
+.................... #list 
+....................  
+.................... #use delay (clock=8000000)         
+.................... #fuses HS, NOWDT, PUT, BROWNOUT, NOLVP  
+....................  
+.................... void main() 
+.................... { 
+0004:  CLRF   FF8
+0006:  BCF    FD0.7
+0008:  CLRF   FEA
+000A:  CLRF   FE9
+000C:  MOVF   FC1,W
+000E:  ANDLW  C0
+0010:  IORLW  0F
+0012:  MOVWF  FC1
+0014:  MOVLW  07
+0016:  MOVWF  FB4
+.................... PORT_B_PULLUPS(true);      //Habilita resistores de Pull-Up 
+0018:  BCF    FF1.7
+.................... SET_TRIS_B(0X0F);         /*Configura os 4 bits menos significativos como entrada 
+001A:  MOVLW  0F
+001C:  MOVWF  F93
+....................                      ... e os 4 bits mais significativos como saída para a porta B*/ 
+....................  
+.................... OUTPUT_B(0X0F);         //Limpa Porta B          
+001E:  CLRF   F93
+0020:  MOVWF  F8A
+....................  
+....................  
+.................... while (true)               //Loop principal 
+....................       { 
+....................    if (!input(PIN_B0)) OUTPUT_HIGH(PIN_D0);    /*Se botão pino B0 pressionado 
+0022:  BSF    F93.0
+0024:  BTFSC  F81.0
+0026:  BRA    002C
+0028:  BCF    F95.0
+002A:  BSF    F8C.0
+....................                                     ...acende led no pino D0*/ 
+....................    if (!input(PIN_B1)) OUTPUT_HIGH(PIN_D1);   /*Se botão pino B1 pressionado 
+002C:  BSF    F93.1
+002E:  BTFSC  F81.1
+0030:  BRA    0036
+0032:  BCF    F95.1
+0034:  BSF    F8C.1
+....................                                     ...acende led no pino D1*/ 
+....................    if (!input(PIN_B2)) OUTPUT_HIGH(PIN_D2);   /*Se botão pino B2 pressionado 
+0036:  BSF    F93.2
+0038:  BTFSC  F81.2
+003A:  BRA    0040
+003C:  BCF    F95.2
+003E:  BSF    F8C.2
+....................                                     ...acende led no pino D2*/ 
+....................    if (!input(PIN_B3)) OUTPUT_HIGH(PIN_D3);   /*Se botão pino B3 pressionado 
+0040:  BSF    F93.3
+0042:  BTFSC  F81.3
+0044:  BRA    004A
+0046:  BCF    F95.3
+0048:  BSF    F8C.3
+....................                                     ...acende led no pino D3*/ 
+....................       }    
+004A:  BRA    0022
+.................... }   
+004C:  BRA    004C
+
+Configuration Fuses:
+   Word  1: 0200   HS NOIESO NOFCMEN RESERVED
+   Word  2: 1E19   NOBROWNOUT NOWDT BORV25 NOPUT WDT32768
+   Word  3: 8300   PBADEN CCP2C1 NOLPT1OSC MCLR RESERVED
+   Word  4: 0000   NOSTVREN DEBUG NOLVP NOXINST RESERVED
+   Word  5: C00F   NOPROTECT NOCPD NOCPB
+   Word  6: E00F   NOWRT NOWRTD NOWRTC NOWRTB
+   Word  7: 400F   NOEBTR NOEBTRB

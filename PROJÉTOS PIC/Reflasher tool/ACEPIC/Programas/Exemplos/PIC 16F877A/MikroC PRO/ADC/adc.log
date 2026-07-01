@@ -1,0 +1,12 @@
+Line	MessageNo	File Name
+0	1	mikroCPIC1618.exe -MSF -DBG -pP16F877A -DL -O11111114 -fo8 -N"D:\Curso MikroC Novo\ACEPIC PRO\ADC\adc.mcppi" -SP"C:\Arquivos de programas\Mikroelektronika\mikroC PRO for PIC\defs\" -SP"C:\Arquivos de programas\Mikroelektronika\mikroC PRO for PIC\Uses\P16\" -SP"D:\Curso MikroC Novo\ACEPIC PRO\ADC\" "adc.c" "__Lib_Math.mcl" "__Lib_MathDouble.mcl" "__Lib_System.mcl" "__Lib_Delays.mcl" "__Lib_Conversions.mcl" "__Lib_ADC_A_C.mcl" "__Lib_LcdConsts.mcl" "__Lib_Lcd.mcl"	 
+diagnostics: 0	125	All files Preprocessed in 15 ms	 
+diagnostics: 0	121	Compilation Started	adc.c
+diagnostics: 52	122	Compiled Successfully	adc.c
+diagnostics: 0	126	All files Compiled in 94 ms	 
+hint: 0	1140	Used RAM (bytes): 50 (14%)  Free RAM (bytes): 302 (86%)	Used RAM (bytes): 50 (14%)  Free RAM (bytes): 302 (86%)
+hint: 0	1140	Used ROM (program words): 624 (8%)  Free ROM (program words): 7568 (92%)	Used ROM (program words): 624 (8%)  Free ROM (program words): 7568 (92%)
+diagnostics: 0	124	Project Linked Successfully	adc.mcppi
+diagnostics: 0	127	Linked in 516 ms	 
+diagnostics: 0	128	Project 'adc.mcppi' completed: 844 ms	 
+diagnostics: 0	103	Finished successfully: 25 jun 2009, 15:39:16	adc.mcppi

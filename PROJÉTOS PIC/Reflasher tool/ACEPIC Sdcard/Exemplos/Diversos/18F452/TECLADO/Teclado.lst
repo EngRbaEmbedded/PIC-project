@@ -1,0 +1,680 @@
+CCS PCH C Compiler, Version 4.057, 38218               12-fev-08 14:23
+
+               Filename: F:\ACE PIC 40\CD KIT\Exemplos\18F452\TECLADO\Teclado.lst
+
+               ROM used: 1406 bytes (4%)
+                         Largest free fragment is 31362
+               RAM used: 9 (1%) at main() level
+                         16 (1%) worst case
+               Stack:    4 locations
+
+*
+0000:  GOTO   0412
+.................... /////////////////////////////////////////////////////////////////////////////// 
+.................... //                                                                           //  
+.................... //                    Placa de desenvolvimento ACE PIC 40                    //  
+.................... //                                                                           // 
+.................... // Projeto:    Escrever mensagem no display                                  // 
+.................... //             Escrita e leitura I2C                                         // 
+.................... //                                                                           // 
+.................... // Compilador: CCS C                                                         // 
+.................... //                                                                           // 
+.................... /////////////////////////////////////////////////////////////////////////////// 
+....................  
+.................... #include <18F452.h> 
+.................... //////// Standard Header file for the PIC18F452 device //////////////// 
+.................... #device PIC18F452 
+.................... #list 
+....................  
+.................... #fuses HS,NOWDT,NOPROTECT,NOLVP 
+.................... #use delay(clock=8000000) 
+01F8:  CLRF   FEA
+01FA:  MOVLW  0A
+01FC:  MOVWF  FE9
+01FE:  MOVF   FEF,W
+0200:  BZ    021C
+0202:  MOVLW  02
+0204:  MOVWF  01
+0206:  CLRF   00
+0208:  DECFSZ 00,F
+020A:  BRA    0208
+020C:  DECFSZ 01,F
+020E:  BRA    0206
+0210:  MOVLW  97
+0212:  MOVWF  00
+0214:  DECFSZ 00,F
+0216:  BRA    0214
+0218:  DECFSZ FEF,F
+021A:  BRA    0202
+021C:  RETLW  00
+.................... #use rs232(baud=9600, xmit = PIN_C6, rcv = PIN_C7) 
+....................  
+.................... #include "LCD_8B.c" 
+.................... #define EN PIN_E1 
+.................... #define RS PIN_E0 
+.................... //#define RW PIN_E2 
+.................... #define DATA OUTPUT_D 
+....................  
+.................... void lcd_cmd(byte cmd) 
+.................... { 
+....................  DATA(cmd); 
+021E:  CLRF   F95
+0220:  MOVFF  0F,F8C
+....................  OUTPUT_HIGH(EN); 
+0224:  BCF    F96.1
+0226:  BSF    F8D.1
+....................  OUTPUT_LOW(EN); 
+0228:  BCF    F96.1
+022A:  BCF    F8D.1
+.................... } 
+022C:  RETLW  00
+....................  
+.................... void lcd_envia_byte(boolean endereco,byte dado) 
+.................... { 
+....................  OUTPUT_LOW(RS); 
+*
+027C:  BCF    F96.0
+027E:  BCF    F8D.0
+....................  OUTPUT_BIT(RS,endereco); 
+0280:  MOVF   0D,F
+0282:  BNZ   0288
+0284:  BCF    F8D.0
+0286:  BRA    028A
+0288:  BSF    F8D.0
+028A:  BCF    F96.0
+....................  delay_us(100); 
+028C:  MOVLW  42
+028E:  MOVWF  00
+0290:  DECFSZ 00,F
+0292:  BRA    0290
+0294:  NOP   
+....................  OUTPUT_LOW(EN); 
+0296:  BCF    F96.1
+0298:  BCF    F8D.1
+....................  lcd_cmd(dado); 
+029A:  MOVFF  0E,0F
+029E:  RCALL  021E
+.................... } 
+02A0:  RETLW  00
+....................  
+.................... void lcd_pos_xy(byte x, byte y) 
+.................... { 
+....................  byte endereco; 
+....................  if (y!=1) 
+02A2:  DECFSZ 0B,W
+02A4:  BRA    02A8
+02A6:  BRA    02AE
+....................          endereco = 0xC0; 
+02A8:  MOVLW  C0
+02AA:  MOVWF  0C
+....................  else 
+02AC:  BRA    02B2
+....................          endereco = 0x80; 
+02AE:  MOVLW  80
+02B0:  MOVWF  0C
+....................  endereco += x-1;          
+02B2:  MOVLW  01
+02B4:  SUBWF  0A,W
+02B6:  ADDWF  0C,F
+....................  lcd_envia_byte(0,endereco); 
+02B8:  CLRF   0D
+02BA:  MOVFF  0C,0E
+02BE:  RCALL  027C
+....................  } 
+02C0:  GOTO   0308 (RETURN)
+....................   
+.................... void lcd_escreve(char c) 
+.................... { 
+....................  switch(c) 
+....................  { 
+02C4:  MOVF   09,W
+02C6:  XORLW  0C
+02C8:  BZ    02D8
+02CA:  XORLW  06
+02CC:  BZ    02E8
+02CE:  XORLW  07
+02D0:  BZ    02E8
+02D2:  XORLW  05
+02D4:  BZ    02F2
+02D6:  BRA    02FC
+....................   case '\f' : lcd_envia_byte(0,1); 
+02D8:  CLRF   0D
+02DA:  MOVLW  01
+02DC:  MOVWF  0E
+02DE:  RCALL  027C
+....................               delay_ms(2); 
+02E0:  MOVLW  02
+02E2:  MOVWF  0A
+02E4:  RCALL  01F8
+....................               break; 
+02E6:  BRA    0308
+....................   case '\n' :  
+....................   case '\r' : lcd_pos_xy(1,2); 
+02E8:  MOVLW  01
+02EA:  MOVWF  0A
+02EC:  MOVLW  02
+02EE:  MOVWF  0B
+02F0:  BRA    02A2
+....................               break; 
+....................   case '\b' : lcd_envia_byte(0,0x10); 
+02F2:  CLRF   0D
+02F4:  MOVLW  10
+02F6:  MOVWF  0E
+02F8:  RCALL  027C
+....................               break; 
+02FA:  BRA    0308
+....................   default    : lcd_envia_byte(1,c); 
+02FC:  MOVLW  01
+02FE:  MOVWF  0D
+0300:  MOVFF  09,0E
+0304:  RCALL  027C
+....................               break; 
+0306:  BRA    0308
+....................  } 
+.................... }   
+0308:  RETLW  00
+....................  
+.................... void lcd_ini() 
+.................... { 
+....................  byte conta; 
+....................   
+....................  DATA(0x00); 
+*
+022E:  CLRF   F95
+0230:  CLRF   F8C
+....................  OUTPUT_LOW(RS); 
+0232:  BCF    F96.0
+0234:  BCF    F8D.0
+....................  //OUTPUT_LOW(RW); 
+....................  OUTPUT_LOW(EN); 
+0236:  BCF    F96.1
+0238:  BCF    F8D.1
+....................   
+....................  delay_ms(15); 
+023A:  MOVLW  0F
+023C:  MOVWF  0A
+023E:  RCALL  01F8
+....................   
+....................  for (conta=1;conta<=3;conta++) 
+0240:  MOVLW  01
+0242:  MOVWF  08
+0244:  MOVF   08,W
+0246:  SUBLW  03
+0248:  BNC   025A
+....................       { 
+....................       lcd_cmd(0x30); 
+024A:  MOVLW  30
+024C:  MOVWF  0F
+024E:  RCALL  021E
+....................       delay_ms(5); 
+0250:  MOVLW  05
+0252:  MOVWF  0A
+0254:  RCALL  01F8
+....................       } 
+0256:  INCF   08,F
+0258:  BRA    0244
+....................   
+....................  lcd_cmd(0x38); //Escreve comando para interface de 8 vias de dados 
+025A:  MOVLW  38
+025C:  MOVWF  0F
+025E:  RCALL  021E
+....................  lcd_cmd(0x01); //Escreve comando para limpar todo o display 
+0260:  MOVLW  01
+0262:  MOVWF  0F
+0264:  RCALL  021E
+....................   
+....................  delay_ms(1); 
+0266:  MOVLW  01
+0268:  MOVWF  0A
+026A:  RCALL  01F8
+....................   
+....................  lcd_cmd(0x0C); //Escreve comando para ligar o display sem cursor 
+026C:  MOVLW  0C
+026E:  MOVWF  0F
+0270:  RCALL  021E
+....................  lcd_cmd(0x06); //Escreve comando para incrementar automaticamente á direita 
+0272:  MOVLW  06
+0274:  MOVWF  0F
+0276:  RCALL  021E
+.................... }  
+0278:  GOTO   0432 (RETURN)
+....................   
+....................  
+....................  
+.................... #include "12Keys.c" 
+.................... //Definições da matriz do teclado 
+.................... #define COL1   pin_b4 
+.................... #define COL2   pin_b5 
+.................... #define COL3   pin_b6 
+.................... #define COL4   pin_b7 
+.................... #define LIN1   pin_b0 
+.................... #define LIN2   pin_b1 
+.................... #define LIN3   pin_b2 
+.................... #define LIN4   pin_b3 
+....................  
+.................... char tecla; 
+.................... boolean tecla_pres; 
+....................  
+.................... char varre_teclas(void) 
+.................... { 
+.................... char key = ' '; 
+*
+030A:  MOVLW  20
+030C:  MOVWF  09
+.................... //boolean shift; 
+.................... //shift = 0; 
+.................... output_high(COL4); 
+030E:  BCF    F93.7
+0310:  BSF    F8A.7
+.................... output_high(COL3); 
+0312:  BCF    F93.6
+0314:  BSF    F8A.6
+.................... output_high(COL2); 
+0316:  BCF    F93.5
+0318:  BSF    F8A.5
+.................... output_low(COL1); //Ativa a primeira coluna 
+031A:  BCF    F93.4
+031C:  BCF    F8A.4
+.................... if (!input(LIN1)) key = '1'; 
+031E:  BSF    F93.0
+0320:  BTFSC  F81.0
+0322:  BRA    0328
+0324:  MOVLW  31
+0326:  MOVWF  09
+.................... if (!input(LIN2)) key = '4'; 
+0328:  BSF    F93.1
+032A:  BTFSC  F81.1
+032C:  BRA    0332
+032E:  MOVLW  34
+0330:  MOVWF  09
+.................... if (!input(LIN3)) key = '7'; 
+0332:  BSF    F93.2
+0334:  BTFSC  F81.2
+0336:  BRA    033C
+0338:  MOVLW  37
+033A:  MOVWF  09
+.................... if (!input(LIN4)) key = '*'; 
+033C:  BSF    F93.3
+033E:  BTFSC  F81.3
+0340:  BRA    0346
+0342:  MOVLW  2A
+0344:  MOVWF  09
+.................... output_high(COL1); 
+0346:  BCF    F93.4
+0348:  BSF    F8A.4
+.................... output_low(COL2); //Ativa a segunda coluna 
+034A:  BCF    F93.5
+034C:  BCF    F8A.5
+.................... if (!input(LIN1)) key = '2'; 
+034E:  BSF    F93.0
+0350:  BTFSC  F81.0
+0352:  BRA    0358
+0354:  MOVLW  32
+0356:  MOVWF  09
+.................... if (!input(LIN2)) key = '5'; 
+0358:  BSF    F93.1
+035A:  BTFSC  F81.1
+035C:  BRA    0362
+035E:  MOVLW  35
+0360:  MOVWF  09
+.................... if (!input(LIN3)) key = '8'; 
+0362:  BSF    F93.2
+0364:  BTFSC  F81.2
+0366:  BRA    036C
+0368:  MOVLW  38
+036A:  MOVWF  09
+.................... if (!input(LIN4)) key = '0'; 
+036C:  BSF    F93.3
+036E:  BTFSC  F81.3
+0370:  BRA    0376
+0372:  MOVLW  30
+0374:  MOVWF  09
+.................... output_high(COL2); 
+0376:  BCF    F93.5
+0378:  BSF    F8A.5
+.................... output_low(COL3); //Ativa a terceira coluna 
+037A:  BCF    F93.6
+037C:  BCF    F8A.6
+.................... if (!input(LIN1)) key = '3'; 
+037E:  BSF    F93.0
+0380:  BTFSC  F81.0
+0382:  BRA    0388
+0384:  MOVLW  33
+0386:  MOVWF  09
+.................... if (!input(LIN2)) key = '6'; 
+0388:  BSF    F93.1
+038A:  BTFSC  F81.1
+038C:  BRA    0392
+038E:  MOVLW  36
+0390:  MOVWF  09
+.................... if (!input(LIN3)) key = '9'; 
+0392:  BSF    F93.2
+0394:  BTFSC  F81.2
+0396:  BRA    039C
+0398:  MOVLW  39
+039A:  MOVWF  09
+.................... if (!input(LIN4)) key = '#'; 
+039C:  BSF    F93.3
+039E:  BTFSC  F81.3
+03A0:  BRA    03A6
+03A2:  MOVLW  23
+03A4:  MOVWF  09
+.................... output_high(COL3); 
+03A6:  BCF    F93.6
+03A8:  BSF    F8A.6
+.................... output_low(COL4); 
+03AA:  BCF    F93.7
+03AC:  BCF    F8A.7
+.................... if (!input(LIN1)) key = 'A'; 
+03AE:  BSF    F93.0
+03B0:  BTFSC  F81.0
+03B2:  BRA    03B8
+03B4:  MOVLW  41
+03B6:  MOVWF  09
+.................... if (!input(LIN2)) key = 'B'; 
+03B8:  BSF    F93.1
+03BA:  BTFSC  F81.1
+03BC:  BRA    03C2
+03BE:  MOVLW  42
+03C0:  MOVWF  09
+.................... if (!input(LIN3)) key = 'C'; 
+03C2:  BSF    F93.2
+03C4:  BTFSC  F81.2
+03C6:  BRA    03CC
+03C8:  MOVLW  43
+03CA:  MOVWF  09
+.................... if (!input(LIN4)) key = 'D'; 
+03CC:  BSF    F93.3
+03CE:  BTFSC  F81.3
+03D0:  BRA    03D6
+03D2:  MOVLW  44
+03D4:  MOVWF  09
+.................... output_high(COL4); 
+03D6:  BCF    F93.7
+03D8:  BSF    F8A.7
+....................  
+.................... //if ((shift) && (tecla!=13)) key_press += 32; 
+.................... //tecla_pres = 0; 
+.................... return(key); 
+03DA:  MOVFF  09,01
+.................... } 
+03DE:  RETLW  00
+....................  
+.................... char trata_teclas(void) 
+.................... { 
+.................... int t; 
+....................  
+.................... t=varre_teclas();  //Verifica se há uma tecla pressionada 
+03E0:  RCALL  030A
+03E2:  MOVFF  01,08
+.................... if((t != ' ') && (!tecla_pres)) //Se há tecla pressionada e o flag está apagado 
+03E6:  MOVF   08,W
+03E8:  SUBLW  20
+03EA:  BZ    040C
+03EC:  BTFSC  06.0
+03EE:  BRA    040C
+.................... { 
+....................    tecla_pres = 1; //ativa o flag 
+03F0:  BSF    06.0
+....................    if (t != tecla) 
+03F2:  MOVF   05,W
+03F4:  SUBWF  08,W
+03F6:  BZ    040C
+....................     // Se a tecla atual é diferente da anterior 
+....................    { 
+....................       //filtra o ruído de contato 
+....................       delay_ms(10); 
+03F8:  MOVLW  0A
+03FA:  MOVWF  0A
+03FC:  RCALL  01F8
+....................       // Lê novamente as teclas e verifica  
+....................       // se a mesma tecla ainda está pressionada 
+....................       // caso positivo, retorna a tecla 
+....................       if (varre_teclas() == t) return (t); 
+03FE:  RCALL  030A
+0400:  MOVF   08,W
+0402:  SUBWF  01,W
+0404:  BNZ   040C
+0406:  MOVFF  08,01
+040A:  BRA    040E
+....................    } 
+.................... } 
+.................... tecla_pres = 0; // se não há tecla, retorna 0 
+040C:  BCF    06.0
+.................... } 
+040E:  GOTO   0562 (RETURN)
+....................  
+....................  
+.................... void main() { 
+0412:  CLRF   FF8
+0414:  BCF    FD0.7
+0416:  CLRF   FEA
+0418:  CLRF   FE9
+041A:  MOVLW  0C
+041C:  MOVWF  FAF
+041E:  MOVLW  A2
+0420:  MOVWF  FAC
+0422:  MOVLW  90
+0424:  MOVWF  FAB
+0426:  BSF    FC1.0
+0428:  BSF    FC1.1
+042A:  BSF    FC1.2
+042C:  BCF    FC1.3
+....................   byte rd; 
+....................    
+....................   //set_tris_b(0xF0); 
+....................   port_b_pullups(True); 
+042E:  BCF    FF1.7
+....................    
+....................   lcd_ini(); 
+0430:  BRA    022E
+....................      
+....................   printf("TESTE DE FUNCIONAMENTO DO TECLADO\n\r"); 
+0432:  CLRF   08
+0434:  MOVF   08,W
+0436:  RCALL  0004
+0438:  INCF   08,F
+043A:  MOVWF  00
+043C:  MOVF   00,W
+043E:  BTFSS  F9E.4
+0440:  BRA    043E
+0442:  MOVWF  FAD
+0444:  MOVLW  23
+0446:  SUBWF  08,W
+0448:  BNZ   0434
+....................   printf("=============================\n\r"); 
+044A:  CLRF   08
+044C:  MOVF   08,W
+044E:  RCALL  0038
+0450:  INCF   08,F
+0452:  MOVWF  00
+0454:  MOVF   00,W
+0456:  BTFSS  F9E.4
+0458:  BRA    0456
+045A:  MOVWF  FAD
+045C:  MOVLW  1F
+045E:  SUBWF  08,W
+0460:  BNZ   044C
+....................   printf("\n\rPlaca de desenvolvimento ACEPIC 40\r\n"); 
+0462:  CLRF   08
+0464:  MOVF   08,W
+0466:  RCALL  0068
+0468:  INCF   08,F
+046A:  MOVWF  00
+046C:  MOVF   00,W
+046E:  BTFSS  F9E.4
+0470:  BRA    046E
+0472:  MOVWF  FAD
+0474:  MOVLW  26
+0476:  SUBWF  08,W
+0478:  BNZ   0464
+....................   printf("\n\rMicrocontrolador PIC 16F877A;\r\n"); 
+047A:  CLRF   08
+047C:  MOVF   08,W
+047E:  RCALL  00A0
+0480:  INCF   08,F
+0482:  MOVWF  00
+0484:  MOVF   00,W
+0486:  BTFSS  F9E.4
+0488:  BRA    0486
+048A:  MOVWF  FAD
+048C:  MOVLW  21
+048E:  SUBWF  08,W
+0490:  BNZ   047C
+....................   printf("Baudrate = 9600 BPS;\r\n"); 
+0492:  CLRF   08
+0494:  MOVF   08,W
+0496:  RCALL  00D2
+0498:  INCF   08,F
+049A:  MOVWF  00
+049C:  MOVF   00,W
+049E:  BTFSS  F9E.4
+04A0:  BRA    049E
+04A2:  MOVWF  FAD
+04A4:  MOVLW  16
+04A6:  SUBWF  08,W
+04A8:  BNZ   0494
+....................   printf("DataBits = 8.\r\n"); 
+04AA:  CLRF   08
+04AC:  MOVF   08,W
+04AE:  RCALL  00FA
+04B0:  INCF   08,F
+04B2:  MOVWF  00
+04B4:  MOVF   00,W
+04B6:  BTFSS  F9E.4
+04B8:  BRA    04B6
+04BA:  MOVWF  FAD
+04BC:  MOVLW  0F
+04BE:  SUBWF  08,W
+04C0:  BNZ   04AC
+....................   printf("\r\n"); 
+04C2:  MOVLW  0D
+04C4:  BTFSS  F9E.4
+04C6:  BRA    04C4
+04C8:  MOVWF  FAD
+04CA:  MOVLW  0A
+04CC:  BTFSS  F9E.4
+04CE:  BRA    04CC
+04D0:  MOVWF  FAD
+....................   printf("\r\nFaz a leitura da tecla digitada no teclado\r\n"); 
+04D2:  CLRF   08
+04D4:  MOVF   08,W
+04D6:  RCALL  011A
+04D8:  INCF   08,F
+04DA:  MOVWF  00
+04DC:  MOVF   00,W
+04DE:  BTFSS  F9E.4
+04E0:  BRA    04DE
+04E2:  MOVWF  FAD
+04E4:  MOVLW  2E
+04E6:  SUBWF  08,W
+04E8:  BNZ   04D4
+....................   printf("mostrando no Display e na serial.\r\n"); 
+04EA:  CLRF   08
+04EC:  MOVF   08,W
+04EE:  RCALL  015A
+04F0:  INCF   08,F
+04F2:  MOVWF  00
+04F4:  MOVF   00,W
+04F6:  BTFSS  F9E.4
+04F8:  BRA    04F6
+04FA:  MOVWF  FAD
+04FC:  MOVLW  23
+04FE:  SUBWF  08,W
+0500:  BNZ   04EC
+....................    
+....................   printf(lcd_escreve,"\f   PIC16F877A"); 
+0502:  CLRF   08
+0504:  MOVF   08,W
+0506:  RCALL  018E
+0508:  INCF   08,F
+050A:  MOVWF  00
+050C:  MOVWF  09
+050E:  RCALL  02C4
+0510:  MOVLW  0E
+0512:  SUBWF  08,W
+0514:  BNZ   0504
+....................   printf(lcd_escreve,"\n    Teclado."); 
+0516:  CLRF   08
+0518:  MOVF   08,W
+051A:  RCALL  01AE
+051C:  INCF   08,F
+051E:  MOVWF  00
+0520:  MOVWF  09
+0522:  RCALL  02C4
+0524:  MOVLW  0D
+0526:  SUBWF  08,W
+0528:  BNZ   0518
+....................    
+....................   delay_ms(1000); 
+052A:  MOVLW  04
+052C:  MOVWF  08
+052E:  MOVLW  FA
+0530:  MOVWF  0A
+0532:  RCALL  01F8
+0534:  DECFSZ 08,F
+0536:  BRA    052E
+....................    
+....................   lcd_escreve("\f"); 
+0538:  CLRF   08
+053A:  MOVF   08,W
+053C:  RCALL  01CC
+053E:  IORLW  00
+0540:  BZ    054A
+0542:  INCF   08,F
+0544:  MOVWF  09
+0546:  RCALL  02C4
+0548:  BRA    053A
+....................   printf(lcd_escreve,"Digite:\n"); 
+054A:  CLRF   08
+054C:  MOVF   08,W
+054E:  RCALL  01DE
+0550:  INCF   08,F
+0552:  MOVWF  00
+0554:  MOVWF  09
+0556:  RCALL  02C4
+0558:  MOVLW  08
+055A:  SUBWF  08,W
+055C:  BNZ   054C
+....................    
+....................    
+....................   tecla_pres=0; 
+055E:  BCF    06.0
+....................     
+....................   while(TRUE) { 
+....................                tecla = trata_teclas(); 
+0560:  BRA    03E0
+0562:  MOVFF  01,05
+....................                if (tecla_pres) 
+0566:  BTFSS  06.0
+0568:  BRA    0578
+....................                               { 
+....................                               printf(Lcd_escreve,"%c", tecla); 
+056A:  MOVFF  05,09
+056E:  RCALL  02C4
+....................                               printf("%c",tecla); 
+0570:  MOVF   05,W
+0572:  BTFSS  F9E.4
+0574:  BRA    0572
+0576:  MOVWF  FAD
+....................                                
+....................                               } 
+....................                tecla_pres = 0;                
+0578:  BCF    06.0
+....................                                     
+....................                                     
+....................               } 
+057A:  BRA    0560
+....................  
+.................... } 
+....................  
+057C:  SLEEP 
+
+Configuration Fuses:
+   Word  1: 2200   HS NOOSCSEN
+   Word  2: 0E0E   BROWNOUT WDT128 NOWDT BORV20 PUT
+   Word  3: 0100   CCP2C1
+   Word  4: 0081   STVREN NODEBUG NOLVP
+   Word  5: C00F   NOPROTECT NOCPD NOCPB
+   Word  6: E00F   NOWRT NOWRTD NOWRTB NOWRTC
+   Word  7: 400F   NOEBTR NOEBTRB

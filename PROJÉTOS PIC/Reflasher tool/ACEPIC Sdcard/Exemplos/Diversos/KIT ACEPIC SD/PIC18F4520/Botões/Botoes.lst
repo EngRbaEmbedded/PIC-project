@@ -1,0 +1,190 @@
+CCS PCH C Compiler, Version 4.057, 63712               19-set-09 11:32
+
+               Filename: G:\CDS Kits ACEPIC\CD ACEPIC SD\Exemplos\PIC18F4520\Botões\Botoes.lst
+
+               ROM used: 246 bytes (1%)
+                         Largest free fragment is 32522
+               RAM used: 7 (0%) at main() level
+                         8 (1%) worst case
+               Stack:    1 locations
+
+*
+0000:  GOTO   002A
+.................... #include <18F4520.h> 
+.................... //////// Standard Header file for the PIC18F4520 device //////////////// 
+.................... #device PIC18F4520 
+.................... #list 
+....................  
+.................... #fuses HS,NOWDT,NOPROTECT,NOLVP 
+.................... #use delay(clock=8000000) 
+0004:  CLRF   FEA
+0006:  MOVLW  07
+0008:  MOVWF  FE9
+000A:  MOVF   FEF,W
+000C:  BZ    0028
+000E:  MOVLW  02
+0010:  MOVWF  01
+0012:  CLRF   00
+0014:  DECFSZ 00,F
+0016:  BRA    0014
+0018:  DECFSZ 01,F
+001A:  BRA    0012
+001C:  MOVLW  97
+001E:  MOVWF  00
+0020:  DECFSZ 00,F
+0022:  BRA    0020
+0024:  DECFSZ FEF,F
+0026:  BRA    000E
+0028:  RETLW  00
+....................  
+.................... boolean led1, led2, led3, led4; 
+....................  
+.................... void main() { 
+002A:  CLRF   FF8
+002C:  BCF    FD0.7
+002E:  CLRF   FEA
+0030:  CLRF   FE9
+0032:  MOVF   FC1,W
+0034:  ANDLW  C0
+0036:  IORLW  0F
+0038:  MOVWF  FC1
+003A:  MOVLW  07
+003C:  MOVWF  FB4
+....................   
+....................   output_b(0x00); 
+003E:  CLRF   F93
+0040:  CLRF   F8A
+....................   led1 = 0; 
+0042:  BCF    05.0
+....................   led2 = 0; 
+0044:  BCF    05.1
+....................   led3 = 0; 
+0046:  BCF    05.2
+....................   led4 = 0; 
+0048:  BCF    05.3
+....................  
+....................   while(TRUE) { 
+....................                if (!input(PIN_A2)) 
+004A:  BSF    F92.2
+004C:  BTFSC  F80.2
+004E:  BRA    0074
+....................                   { 
+....................                   led1= ~led1; 
+0050:  BTFSS  05.0
+0052:  BRA    0058
+0054:  BCF    05.0
+0056:  BRA    005A
+0058:  BSF    05.0
+....................                   OUTPUT_BIT(PIN_B2,led1); 
+005A:  BTFSC  05.0
+005C:  BRA    0062
+005E:  BCF    F8A.2
+0060:  BRA    0064
+0062:  BSF    F8A.2
+0064:  BCF    F93.2
+....................                   delay_ms(500); 
+0066:  MOVLW  02
+0068:  MOVWF  06
+006A:  MOVLW  FA
+006C:  MOVWF  07
+006E:  RCALL  0004
+0070:  DECFSZ 06,F
+0072:  BRA    006A
+....................                   } 
+....................                if (!input(PIN_A4)) 
+0074:  BSF    F92.4
+0076:  BTFSC  F80.4
+0078:  BRA    009E
+....................                   { 
+....................                   led2= ~led2; 
+007A:  BTFSS  05.1
+007C:  BRA    0082
+007E:  BCF    05.1
+0080:  BRA    0084
+0082:  BSF    05.1
+....................                   OUTPUT_BIT(PIN_B3,led2); 
+0084:  BTFSC  05.1
+0086:  BRA    008C
+0088:  BCF    F8A.3
+008A:  BRA    008E
+008C:  BSF    F8A.3
+008E:  BCF    F93.3
+....................                   delay_ms(500); 
+0090:  MOVLW  02
+0092:  MOVWF  06
+0094:  MOVLW  FA
+0096:  MOVWF  07
+0098:  RCALL  0004
+009A:  DECFSZ 06,F
+009C:  BRA    0094
+....................                   } 
+....................                if (!input(PIN_C0)) 
+009E:  BSF    F94.0
+00A0:  BTFSC  F82.0
+00A2:  BRA    00C8
+....................                   { 
+....................                   led3= ~led3; 
+00A4:  BTFSS  05.2
+00A6:  BRA    00AC
+00A8:  BCF    05.2
+00AA:  BRA    00AE
+00AC:  BSF    05.2
+....................                   OUTPUT_BIT(PIN_B4,led3); 
+00AE:  BTFSC  05.2
+00B0:  BRA    00B6
+00B2:  BCF    F8A.4
+00B4:  BRA    00B8
+00B6:  BSF    F8A.4
+00B8:  BCF    F93.4
+....................                   delay_ms(500); 
+00BA:  MOVLW  02
+00BC:  MOVWF  06
+00BE:  MOVLW  FA
+00C0:  MOVWF  07
+00C2:  RCALL  0004
+00C4:  DECFSZ 06,F
+00C6:  BRA    00BE
+....................                   } 
+....................                if (!input(PIN_C1)) 
+00C8:  BSF    F94.1
+00CA:  BTFSC  F82.1
+00CC:  BRA    00F2
+....................                   { 
+....................                   led4= ~led4; 
+00CE:  BTFSS  05.3
+00D0:  BRA    00D6
+00D2:  BCF    05.3
+00D4:  BRA    00D8
+00D6:  BSF    05.3
+....................                   OUTPUT_BIT(PIN_B5,led4); 
+00D8:  BTFSC  05.3
+00DA:  BRA    00E0
+00DC:  BCF    F8A.5
+00DE:  BRA    00E2
+00E0:  BSF    F8A.5
+00E2:  BCF    F93.5
+....................                   delay_ms(500); 
+00E4:  MOVLW  02
+00E6:  MOVWF  06
+00E8:  MOVLW  FA
+00EA:  MOVWF  07
+00EC:  RCALL  0004
+00EE:  DECFSZ 06,F
+00F0:  BRA    00E8
+....................                   }    
+....................                                
+....................               } 
+00F2:  BRA    004A
+....................  
+.................... } 
+....................  
+00F4:  SLEEP 
+
+Configuration Fuses:
+   Word  1: 0200   HS NOIESO NOFCMEN RESERVED
+   Word  2: 1E1E   BROWNOUT NOWDT BORV25 PUT WDT32768
+   Word  3: 8300   PBADEN CCP2C1 NOLPT1OSC MCLR RESERVED
+   Word  4: 0081   STVREN NODEBUG NOLVP NOXINST RESERVED
+   Word  5: C00F   NOPROTECT NOCPD NOCPB
+   Word  6: E00F   NOWRT NOWRTD NOWRTC NOWRTB
+   Word  7: 400F   NOEBTR NOEBTRB

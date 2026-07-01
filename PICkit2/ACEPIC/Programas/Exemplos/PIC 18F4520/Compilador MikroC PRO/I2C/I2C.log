@@ -1,0 +1,15 @@
+0	1	mikroCPIC1618.exe -MSF -DBG -pP18F4520 -GC -DL -O11111114 -fo8 -N"E:\ACEPIC\Curso MikroC Pro\Projetos MikroC\I2C\I2C.mcppi" -SP"C:\Users\Public\Documents\Mikroelektronika\mikroC PRO for PIC\Defs\" -SP"C:\Users\Public\Documents\Mikroelektronika\mikroC PRO for PIC\uses\P18\" -SP"E:\ACEPIC\Curso MikroC Pro\Projetos MikroC\I2C\" "I2C.c" "__Lib_Math.mcl" "__Lib_MathDouble.mcl" "__Lib_System.mcl" "__Lib_Delays.mcl" "__Lib_I2C_c34.mcl" "__Lib_LcdConsts.mcl" "__Lib_Lcd.mcl"	 
+hint: 0	1139	Available RAM: 1515 [bytes], Available ROM: 32768 [bytes]	 
+diagnostics: 0	126	All files Preprocessed in 47 ms	 
+diagnostics: 0	122	Compilation Started	I2C.c
+warning: 38	1503	Result is not defined in function: 'Le_mem'	I2C.c
+diagnostics: 74	123	Compiled Successfully	I2C.c
+hint: 30	1164	Variable 'leitura' has been eliminated by optimizer	I2C.c
+diagnostics: 0	127	All files Compiled in 109 ms	 
+hint: 0	1144	Used RAM (bytes): 23 (2%)  Free RAM (bytes): 1492 (98%)	Used RAM (bytes): 23 (2%)  Free RAM (bytes): 1492 (98%)
+hint: 0	1144	Used ROM (bytes): 1154 (4%)  Free ROM (bytes): 31614 (96%)	Used ROM (bytes): 1154 (4%)  Free ROM (bytes): 31614 (96%)
+diagnostics: 0	125	Project Linked Successfully	I2C.mcppi
+hint: 0	1004	COFF file successfully generated	COFF file successfully generated
+diagnostics: 0	128	Linked in 343 ms	 
+diagnostics: 0	129	Project 'I2C.mcppi' completed: 515 ms	 
+diagnostics: 0	103	Finished successfully: 09 out 2010, 20:44:12	I2C.mcppi

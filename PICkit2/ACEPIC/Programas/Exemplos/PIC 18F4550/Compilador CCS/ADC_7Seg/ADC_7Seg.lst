@@ -1,0 +1,368 @@
+CCS PCH C Compiler, Version 4.104, 41302               26-jun-10 22:42
+
+               Filename: D:\CDs Kits ACEPIC\CD ACEPIC PRO V2.0\Programas\Exemplos\PIC 18F4550\ADC_7Seg\ADC_7Seg.lst
+
+               ROM used: 748 bytes (2%)
+                         Largest free fragment is 32016
+               RAM used: 45 (2%) at main() level
+                         51 (2%) worst case
+               Stack:    3 worst case (1 in main + 2 for interrupts)
+
+*
+0000:  GOTO   01C4
+*
+0008:  MOVWF  04
+000A:  MOVFF  FD8,05
+000E:  MOVFF  FE0,06
+0012:  MOVLB  0
+0014:  MOVFF  FE9,0C
+0018:  MOVFF  FEA,07
+001C:  MOVFF  FE1,08
+0020:  MOVFF  FE2,09
+0024:  MOVFF  FD9,0A
+0028:  MOVFF  FDA,0B
+002C:  MOVFF  FF3,12
+0030:  MOVFF  FF4,13
+0034:  MOVFF  FFA,14
+0038:  MOVFF  00,0E
+003C:  MOVFF  01,0F
+0040:  MOVFF  02,10
+0044:  MOVFF  03,11
+0048:  BTFSS  FF2.5
+004A:  GOTO   0054
+004E:  BTFSC  FF2.2
+0050:  GOTO   0096
+0054:  MOVFF  0E,00
+0058:  MOVFF  0F,01
+005C:  MOVFF  10,02
+0060:  MOVFF  11,03
+0064:  MOVFF  0C,FE9
+0068:  MOVFF  07,FEA
+006C:  BSF    07.7
+006E:  MOVFF  08,FE1
+0072:  MOVFF  09,FE2
+0076:  MOVFF  0A,FD9
+007A:  MOVFF  0B,FDA
+007E:  MOVFF  12,FF3
+0082:  MOVFF  13,FF4
+0086:  MOVFF  14,FFA
+008A:  MOVF   04,W
+008C:  MOVFF  06,FE0
+0090:  MOVFF  05,FD8
+0094:  RETFIE 0
+.................... /******************************************************************************* 
+.................... *                     Kit de desenvolvimento ACEPIC PRO V2.0                   * 
+.................... *                      ACEPIC Tecnologia e Treinamento LTDA                    * 
+.................... *                               www.acepic.com.br                              *  
+.................... *                                                                              * 
+.................... *Objetivo: Teste Display 7 segmentos + conversoses Analógicos Digitais AN0 e AN1 
+.................... *Obs.:     Ligar chave 1 do DIP DP1 e chaves 5, 6, 7 e 8 do DIP DP2            *  
+.................... *          Após a gravação, tire o cabo serial                                 *  
+.................... ********************************************************************************/ 
+.................... #include<18F4550.h>  
+.................... //////// Standard Header file for the PIC18F4550 device //////////////// 
+.................... #device PIC18F4550 
+.................... #list 
+....................  
+.................... #device ADC = 10 
+.................... #use delay (clock=8000000)         
+019C:  CLRF   FEA
+019E:  MOVLW  2C
+01A0:  MOVWF  FE9
+01A2:  MOVF   FEF,W
+01A4:  BZ    01C0
+01A6:  MOVLW  02
+01A8:  MOVWF  01
+01AA:  CLRF   00
+01AC:  DECFSZ 00,F
+01AE:  BRA    01AC
+01B0:  DECFSZ 01,F
+01B2:  BRA    01AA
+01B4:  MOVLW  97
+01B6:  MOVWF  00
+01B8:  DECFSZ 00,F
+01BA:  BRA    01B8
+01BC:  DECFSZ FEF,F
+01BE:  BRA    01A6
+01C0:  GOTO   02E8 (RETURN)
+.................... #fuses HS, NOWDT, PUT, BROWNOUT, NOLVP, CPUDIV1  
+....................  
+.................... #use fast_io(a)             
+....................  
+.................... int conta=0; 
+.................... int16 adc, d1, d2, d3, d4; 
+....................  
+.................... /*Matriz de 10 posições contendo o valor a ser enviado para a porta D a fim de 
+....................    mostrar o dígito referente nos displays */ 
+.................... int digito[10] = 
+....................                {0b00111111,    //Dígito 0 
+....................                 0b00000110,    //Dígito 1 
+....................                 0b01011011,    //Dígito 2 
+....................                 0b01001111,    //Dígito 3 
+....................                 0b01100110,    //Dígito 4 
+....................                 0b01101101,    //Dígito 5 
+....................                 0b01111101,    //Dígito 6 
+....................                 0b00000111,    //Dígito 7 
+....................                 0b01111111,    //Dígito 8 
+....................                 0b01101111     //Dígito 9 
+....................                }; 
+....................  
+.................... #INT_RTCC               //Identificação da interrupção do Timer 0 
+.................... void trata_t0()            //função de tratamento da interrupção do Timer 0    
+.................... { 
+.................... Conta++;                     //Incrementa a variável conta 
+*
+0096:  INCF   16,F
+.................... if (conta>4) conta = 1;         //Se conta > 4, faz conta = 1 
+0098:  MOVF   16,W
+009A:  SUBLW  04
+009C:  BC    00A2
+009E:  MOVLW  01
+00A0:  MOVWF  16
+....................  
+.................... switch(conta)               //’Chaveia’ o valor da variável conta 
+....................           { 
+00A2:  MOVLW  01
+00A4:  SUBWF  16,W
+00A6:  ADDLW  FC
+00A8:  BC    012C
+00AA:  ADDLW  04
+00AC:  GOTO   0138
+....................          case 1: OUTPUT_D(digito[d1]);   //Coloca na Porta D o valor referente ao dígito 0 
+00B0:  MOVLW  21
+00B2:  ADDWF  19,W
+00B4:  MOVWF  FE9
+00B6:  MOVLW  00
+00B8:  ADDWFC 1A,W
+00BA:  MOVWF  FEA
+00BC:  MOVFF  FEF,32
+00C0:  CLRF   F95
+00C2:  MOVFF  32,F8C
+....................                        OUTPUT_A(0x00);  
+00C6:  CLRF   F89
+....................                        OUTPUT_E(0X01);      //Liga o Display 1 e desliga os demais  
+00C8:  CLRF   F96
+00CA:  MOVLW  01
+00CC:  MOVWF  F8D
+....................                        break;  
+00CE:  BRA    012C
+....................       case 2: OUTPUT_D(digito[d2]);   //Coloca na Porta D o valor referente ao dígito 1 
+00D0:  MOVLW  21
+00D2:  ADDWF  1B,W
+00D4:  MOVWF  FE9
+00D6:  MOVLW  00
+00D8:  ADDWFC 1C,W
+00DA:  MOVWF  FEA
+00DC:  MOVFF  FEF,32
+00E0:  CLRF   F95
+00E2:  MOVFF  32,F8C
+....................                        OUTPUT_E(0X02);      //Liga o Display 2 e desliga os demais 
+00E6:  CLRF   F96
+00E8:  MOVLW  02
+00EA:  MOVWF  F8D
+....................                        break;  
+00EC:  BRA    012C
+....................       case 3: OUTPUT_D(digito[d3]);   //Coloca na Porta D o valor referente ao dígito 2 
+00EE:  MOVLW  21
+00F0:  ADDWF  1D,W
+00F2:  MOVWF  FE9
+00F4:  MOVLW  00
+00F6:  ADDWFC 1E,W
+00F8:  MOVWF  FEA
+00FA:  MOVFF  FEF,32
+00FE:  CLRF   F95
+0100:  MOVFF  32,F8C
+....................                        OUTPUT_E(0X04);      //Liga o Display 3 e desliga os demais 
+0104:  CLRF   F96
+0106:  MOVLW  04
+0108:  MOVWF  F8D
+....................                        break;  
+010A:  BRA    012C
+....................       case 4: OUTPUT_D(digito[d4]);   //Coloca na Porta D o valor referente ao dígito 2 
+010C:  MOVLW  21
+010E:  ADDWF  1F,W
+0110:  MOVWF  FE9
+0112:  MOVLW  00
+0114:  ADDWFC 20,W
+0116:  MOVWF  FEA
+0118:  MOVFF  FEF,32
+011C:  CLRF   F95
+011E:  MOVFF  32,F8C
+....................                        OUTPUT_E(0x00);  
+0122:  CLRF   F96
+0124:  CLRF   F8D
+....................                        OUTPUT_A(0X20);      //Liga o Display 4 e desliga os demais 
+0126:  MOVLW  20
+0128:  MOVWF  F89
+....................                        break;  
+012A:  BRA    012C
+....................           }  
+....................  
+.................... SET_TIMER0(100); 
+012C:  CLRF   FD7
+012E:  MOVLW  64
+0130:  MOVWF  FD6
+....................    
+.................... } 
+....................  
+....................  
+0132:  BCF    FF2.2
+0134:  GOTO   0054
+.................... void main() 
+.................... { 
+*
+01C4:  CLRF   FF8
+01C6:  BCF    FD0.7
+01C8:  BSF    07.7
+01CA:  CLRF   FEA
+01CC:  CLRF   FE9
+01CE:  CLRF   16
+01D0:  MOVF   FC1,W
+01D2:  ANDLW  C0
+01D4:  IORLW  0F
+01D6:  MOVWF  FC1
+01D8:  MOVLW  07
+01DA:  MOVWF  FB4
+01DC:  MOVLW  3F
+01DE:  MOVWF  21
+01E0:  MOVLW  06
+01E2:  MOVWF  22
+01E4:  MOVLW  5B
+01E6:  MOVWF  23
+01E8:  MOVLW  4F
+01EA:  MOVWF  24
+01EC:  MOVLW  66
+01EE:  MOVWF  25
+01F0:  MOVLW  6D
+01F2:  MOVWF  26
+01F4:  MOVLW  7D
+01F6:  MOVWF  27
+01F8:  MOVLW  07
+01FA:  MOVWF  28
+01FC:  MOVLW  7F
+01FE:  MOVWF  29
+0200:  MOVLW  6F
+0202:  MOVWF  2A
+.................... SET_TRIS_A(0x01);    //Direciona o RA0 como entrada e o restante como saída.                   
+0204:  MOVLW  01
+0206:  MOVWF  F92
+....................  
+.................... ENABLE_INTERRUPTS(GLOBAL|INT_TIMER0);   //Habilita as interrupções Global e do Timer 0/ 
+0208:  MOVLW  E0
+020A:  IORWF  FF2,F
+.................... SETUP_TIMER_0(RTCC_INTERNAL | RTCC_DIV_16 | RTCC_8_BIT); //Seleciona o prescaler de 1:16 
+020C:  MOVLW  C3
+020E:  MOVWF  FD5
+.................... SET_TIMER0(100);                  //Inicia o registrador TMR0 
+0210:  CLRF   FD7
+0212:  MOVLW  64
+0214:  MOVWF  FD6
+....................  
+.................... SETUP_ADC_PORTS(AN0);       //Configurada a entrada analógica, somente a entrada RA0 
+0216:  MOVF   FC1,W
+0218:  ANDLW  C0
+021A:  IORLW  0E
+021C:  MOVWF  FC1
+.................... SETUP_ADC(ADC_CLOCK_INTERNAL);    //Configurado o conversor AD interno    
+021E:  BSF    FC0.0
+0220:  BSF    FC0.1
+0222:  BSF    FC0.2
+0224:  BSF    FC0.7
+0226:  BSF    FC2.0
+.................... SET_ADC_CHANNEL(0);            //Configurado o canal de leitura 0 
+0228:  MOVLW  00
+022A:  MOVWF  01
+022C:  MOVF   FC2,W
+022E:  ANDLW  C3
+0230:  IORWF  01,W
+0232:  MOVWF  FC2
+.................... delay_us(10); 
+0234:  MOVLW  06
+0236:  MOVWF  00
+0238:  DECFSZ 00,F
+023A:  BRA    0238
+023C:  NOP   
+....................  
+....................    
+.................... while(true)                     //Loop principal 
+....................         { 
+....................         adc = READ_ADC(); 
+023E:  BSF    FC2.1
+0240:  BTFSC  FC2.1
+0242:  BRA    0240
+0244:  MOVFF  FC3,17
+0248:  MOVFF  FC4,18
+....................         d1 = adc / 1000; 
+024C:  MOVFF  18,2E
+0250:  MOVFF  17,2D
+0254:  MOVLW  03
+0256:  MOVWF  30
+0258:  MOVLW  E8
+025A:  MOVWF  2F
+025C:  RCALL  015A
+025E:  MOVFF  02,1A
+0262:  MOVFF  01,19
+....................         d2 = (adc/100) % 10; 
+0266:  MOVFF  18,2E
+026A:  MOVFF  17,2D
+026E:  CLRF   30
+0270:  MOVLW  64
+0272:  MOVWF  2F
+0274:  RCALL  015A
+0276:  MOVFF  02,2C
+027A:  MOVFF  01,2B
+027E:  MOVFF  02,2E
+0282:  MOVFF  01,2D
+0286:  CLRF   30
+0288:  MOVLW  0A
+028A:  MOVWF  2F
+028C:  RCALL  015A
+028E:  MOVFF  00,1B
+0292:  MOVFF  03,1C
+....................         d3 = (adc/10) % 10; 
+0296:  MOVFF  18,2E
+029A:  MOVFF  17,2D
+029E:  CLRF   30
+02A0:  MOVLW  0A
+02A2:  MOVWF  2F
+02A4:  RCALL  015A
+02A6:  MOVFF  02,2C
+02AA:  MOVFF  01,2B
+02AE:  MOVFF  02,2E
+02B2:  MOVFF  01,2D
+02B6:  CLRF   30
+02B8:  MOVLW  0A
+02BA:  MOVWF  2F
+02BC:  RCALL  015A
+02BE:  MOVFF  00,1D
+02C2:  MOVFF  03,1E
+....................         d4 = (adc/1) % 10; 
+02C6:  MOVFF  18,2E
+02CA:  MOVFF  17,2D
+02CE:  CLRF   30
+02D0:  MOVLW  0A
+02D2:  MOVWF  2F
+02D4:  RCALL  015A
+02D6:  MOVFF  00,1F
+02DA:  MOVFF  03,20
+....................         delay_ms(500);           
+02DE:  MOVLW  02
+02E0:  MOVWF  2B
+02E2:  MOVLW  FA
+02E4:  MOVWF  2C
+02E6:  BRA    019C
+02E8:  DECFSZ 2B,F
+02EA:  BRA    02E2
+....................         } 
+02EC:  BRA    023E
+.................... } 
+02EE:  SLEEP 
+
+Configuration Fuses:
+   Word  1: CC27   IESO FCMEN HS PLL12 CPUDIV1 USBDIV
+   Word  2: 1E3E   BROWNOUT NOWDT BORV20 PUT WDT32768 VREGEN
+   Word  3: 8700   PBADEN CCP2C1 MCLR LPT1OSC
+   Word  4: 0081   STVREN NODEBUG NOLVP NOXINST NOICPRT
+   Word  5: C00F   NOPROTECT NOCPD NOCPB
+   Word  6: E00F   NOWRT NOWRTD NOWRTC NOWRTB
+   Word  7: 400F   NOEBTR NOEBTRB

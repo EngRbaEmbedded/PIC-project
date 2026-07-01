@@ -1,0 +1,149 @@
+CCS PCM C Compiler, Version 4.084, 36728               10-nov-09 10:59
+
+               Filename: D:\CDS Kits ACEPIC\CD ACEPIC 18_28\PIC16F886\INT_EXT\int_ext.lst
+
+               ROM used: 93 words (1%)
+                         Largest free fragment is 2048
+               RAM used: 15 (4%) at main() level
+                         15 (4%) worst case
+               Stack:    1 worst case (0 in main + 1 for interrupts)
+
+*
+0000:  MOVLW  00
+0001:  MOVWF  0A
+0002:  GOTO   041
+0003:  NOP
+0004:  MOVWF  7F
+0005:  SWAPF  03,W
+0006:  CLRF   03
+0007:  MOVWF  21
+0008:  MOVF   0A,W
+0009:  MOVWF  20
+000A:  CLRF   0A
+000B:  MOVF   04,W
+000C:  MOVWF  22
+000D:  MOVF   77,W
+000E:  MOVWF  23
+000F:  MOVF   78,W
+0010:  MOVWF  24
+0011:  MOVF   79,W
+0012:  MOVWF  25
+0013:  MOVF   7A,W
+0014:  MOVWF  26
+0015:  MOVF   7B,W
+0016:  MOVWF  27
+0017:  BCF    03.7
+0018:  BCF    03.5
+0019:  BTFSS  0B.4
+001A:  GOTO   01D
+001B:  BTFSC  0B.1
+001C:  GOTO   030
+001D:  MOVF   22,W
+001E:  MOVWF  04
+001F:  MOVF   23,W
+0020:  MOVWF  77
+0021:  MOVF   24,W
+0022:  MOVWF  78
+0023:  MOVF   25,W
+0024:  MOVWF  79
+0025:  MOVF   26,W
+0026:  MOVWF  7A
+0027:  MOVF   27,W
+0028:  MOVWF  7B
+0029:  MOVF   20,W
+002A:  MOVWF  0A
+002B:  SWAPF  21,W
+002C:  MOVWF  03
+002D:  SWAPF  7F,F
+002E:  SWAPF  7F,W
+002F:  RETFIE
+0030:  BCF    0A.3
+0031:  BCF    0A.4
+0032:  GOTO   033
+.................... //****************************************************************************** 
+.................... //Kit de desenvolvimento ACEPIC 18_28 
+.................... //Projeto: int_etx.c 
+.................... //Descrição: Ao pressionar o botão RB0, será gerada a interrupção externa  
+.................... //           fazendo com que o LED L8 se alterne entre aceso e apagado dependendo 
+.................... //           do pressionamento do botão;    
+.................... //Desenvolvimento: Eng.: Carlos Eduardo Sandrini Luz 
+.................... //                 ACEPIC Tecnologia e Treinamento LTDA 
+.................... // 
+.................... //Obs.: Colocar em ON as chaves 6 (MCL1-MCLR) e 8 (LED) do DIP SW2 
+.................... //****************************************************************************** 
+....................  
+.................... #include <16F886.h> 
+.................... //////// Standard Header file for the PIC16F886 device //////////////// 
+.................... #device PIC16F886 
+.................... #list 
+....................  
+.................... #use delay(clock=4000000) 
+.................... #fuses INTRC_IO,NOWDT,PUT,NOBROWNOUT,NOLVP 
+....................  
+.................... boolean led; 
+....................  
+.................... #INT_EXT 
+.................... void trata_ext() 
+.................... { 
+.................... led = ~led; 
+0033:  MOVLW  01
+0034:  XORWF  28,F
+.................... OUTPUT_BIT(PIN_B7,led); 
+0035:  BTFSC  28.0
+0036:  GOTO   039
+0037:  BCF    06.7
+0038:  GOTO   03A
+0039:  BSF    06.7
+003A:  BSF    03.5
+003B:  BCF    06.7
+.................... } 
+....................  
+003C:  BCF    03.5
+003D:  BCF    0B.1
+003E:  BCF    0A.3
+003F:  BCF    0A.4
+0040:  GOTO   01D
+.................... void main() 
+.................... { 
+0041:  CLRF   04
+0042:  BCF    03.7
+0043:  MOVLW  1F
+0044:  ANDWF  03,F
+0045:  BSF    03.5
+0046:  BSF    03.6
+0047:  MOVF   09,W
+0048:  ANDLW  C0
+0049:  MOVWF  09
+004A:  BCF    03.6
+004B:  BCF    1F.4
+004C:  BCF    1F.5
+004D:  MOVLW  00
+004E:  BSF    03.6
+004F:  MOVWF  08
+0050:  BCF    03.5
+0051:  CLRF   07
+0052:  CLRF   08
+0053:  CLRF   09
+.................... led = false; 
+0054:  BCF    03.6
+0055:  BCF    28.0
+....................  
+.................... EXT_INT_EDGE(H_TO_L); 
+0056:  BSF    03.5
+0057:  BCF    01.6
+.................... ENABLE_INTERRUPTS(GLOBAL | INT_EXT); 
+0058:  MOVLW  D0
+0059:  BCF    03.5
+005A:  IORWF  0B,F
+....................  
+....................  
+.................... while(true) 
+....................      { 
+....................      } 
+005B:  GOTO   05B
+.................... }  
+005C:  SLEEP
+
+Configuration Fuses:
+   Word  1: 2CE4   INTRC_IO NOWDT PUT MCLR NOPROTECT NOCPD NOBROWNOUT IESO FCMEN NOLVP NODEBUG
+   Word  2: 3FFF   NOWRT BORV40
